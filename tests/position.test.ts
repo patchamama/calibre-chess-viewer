@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { squaresOf } from '../src/chess/fen'
 import { recognizeGames } from '../src/chess/shared'
 import { childrenOf, listOf, nextOf, previousOf, type Item } from '../src/chess/tree'
-import { fenOfDiagram, findNode, turnIn } from '../src/content/position'
+import { fenOfDiagram, findNode, nameOf, turnIn } from '../src/content/position'
 import { placementOf, seenFromBlack } from '../src/content/readPieces'
 
 const text = '1.e4 e5 2.Nf3 d6 3.d4 Bg4\nThe solid move is 3...exd4 4.Nxd4 Nf6.\n4.dxe5 Bxf3 5.Qxf3 dxe5\n'
@@ -48,5 +48,15 @@ describe('the position of a diagram', () => {
     expect(seenFromBlack(squaresOf(fen))).toBe(false)
     expect(seenFromBlack(upside)).toBe(true)
     expect(placementOf(upside)).toBe(fen)
+  })
+})
+
+describe('the name of a game', () => {
+  it('is the line of its players, although the place comes after them', () => {
+    expect(nameOf('Some text before it.\n♔ Anderssen – ♚ Dufresne\nBerlin, 1852\nThe position comes from a popular opening. Black is lost.\n')).toBe('Anderssen – Dufresne')
+  })
+  it('is a short title, and nothing when only prose or moves are before it', () => {
+    expect(nameOf('Text.\nThe opera game\n')).toBe('The opera game')
+    expect(nameOf('We saw 12. Nf3 – Bg4 here and it was good.\n')).toBe('')
   })
 })

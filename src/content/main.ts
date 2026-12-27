@@ -3,7 +3,7 @@ import type { FromText, ToText } from '../chess/protocol'
 import { DIAGRAM_MARK, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
 import { squaresOf } from '../chess/fen'
 import { boardsIn, type Box } from './findBoards'
-import { fenOfDiagram, findNode, turnIn } from './position'
+import { fenOfDiagram, findNode, turnIn, nameOf } from './position'
 import { placementOf, readPicture, seenFromBlack } from './readPieces'
 
 /**
@@ -126,11 +126,11 @@ function read() {
     }
   }, { rootMargin: '100%' })
   pictures.forEach((image) => watch.observe(image))
-  const lines = (g: RecognizedGame) => text.slice(0, g.charStart).split('\n').filter((l) => l.trim() && !l.includes(DIAGRAM_MARK)).slice(-1)[0]?.trim() ?? ''
+  const named = (g: RecognizedGame) => nameOf(text.slice(0, g.charStart).replaceAll(DIAGRAM_MARK, ''))
   const style = document.createElement('style')
   style.textContent = STYLE
   document.head.appendChild(style)
-  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => lines(g).slice(0, 90)) })
+  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => named(g)) })
 }
 
 function mark(key: string) {
