@@ -4,3 +4,4 @@ public/read/
 public/stockfish/
 .codegraph/
 .DS_Store
+__pycache__/
