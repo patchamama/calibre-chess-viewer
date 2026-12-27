@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from 'react'
+import { t } from '../i18n'
+import { getBook, listBooks, type BookCard } from '../server/store'
+import { VERSION } from '../version'
+
+interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void }
+
+export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove }: Props) {
+  const input = useRef<HTMLInputElement>(null)
+  const [books, setBooks] = useState<BookCard[] | null>(null)
+  useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
+  return (
+    <main className="shelf">
+      <header>
+        <h1>{t.lead}</h1>
+        <p>{t.how} {t.private}</p>
+        <div className="actions">
+          <button type="button" className="main" disabled={busy} onClick={() => input.current?.click()}>{busy ? t.adding : t.open}</button>
+          <button type="button" disabled={busy} onClick={onSample}>{t.sample}</button>
+          <span>{t.drop}</span>
+        </div>
+        <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
+        {error && <p role="alert" className="error">{error}</p>}
+      </header>
+      <section aria-labelledby="books">
+        <h2 id="books">{t.shelf}</h2>
+        {books?.length === 0 && <p>{t.empty}</p>}
+        <ul>{books?.map((b) => <Book key={b.id} book={b} onOpen={() => onOpen(b)} onRemove={() => onRemove(b)} />)}</ul>
+      </section>
+      <footer>{t.credits} <a href="https://github.com/patchamama/calibre-chess-viewer">{t.source}</a> <a href="https://calibre-ebook.com">calibre</a> <span>v{VERSION}</span></footer>
+    </main>
+  )
+}
+
+function Book({ book, onOpen, onRemove }: { book: BookCard; onOpen: () => void; onRemove: () => void }) {
+  const [cover, setCover] = useState<string | null>(null)
+  const [asking, setAsking] = useState(false)
+  useEffect(() => {
+    let url: string | null = null
+    let on = true
+    getBook(book.id).then((b) => { if (on && b?.cover) { url = URL.createObjectURL(b.cover); setCover(url) } }, () => {})
+    return () => { on = false; if (url) URL.revokeObjectURL(url) }
+  }, [book.id])
+  return (
+    <li>
+      <button type="button" className="cover" onClick={onOpen}>
+        {cover ? <img src={cover} alt="" /> : <span className="plain" aria-hidden="true">{book.title}</span>}
+        <strong>{book.title}</strong>
+        {book.author && <span>{book.author}</span>}
+      </button>
+      {asking ? (
+        <div role="group" aria-label={t.removeAsk} className="ask"><p>{t.removeAsk}</p><button type="button" onClick={onRemove}>{t.yes}</button> <button type="button" onClick={() => setAsking(false)}>{t.no}</button></div>
+      ) : <button type="button" className="remove" aria-label={`${t.remove}: ${book.title}`} onClick={() => setAsking(true)}>{t.remove}</button>}
+    </li>
+  )
+}

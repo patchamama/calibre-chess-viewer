@@ -1,0 +1,42 @@
+{
+  "name": "calibre-chess-viewer",
+  "version": "0.1.0",
+  "description": "The e-book viewer of calibre as a page that needs no server, with a chess board that follows the text",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "reader": "node scripts/build-reader.mjs",
+    "dev": "npm run reader && vite",
+    "build": "npm run reader && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "chess.js": "1.4",
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stockfish": "^18.0.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

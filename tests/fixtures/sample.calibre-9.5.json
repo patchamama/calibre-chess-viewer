@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "toc": {
+  "title": null,
+  "dest": null,
+  "frag": null,
+  "children": [
+   {
+    "title": "The opera game",
+    "dest": "OEBPS/opera.xhtml",
+    "frag": null,
+    "children": [
+     {
+      "title": "The sacrifice",
+      "dest": "OEBPS/opera.xhtml",
+      "frag": "sacrifice",
+      "children": [],
+      "id": 0
+     }
+    ],
+    "id": 1
+   },
+   {
+    "title": "An ending to know",
+    "dest": "OEBPS/endings.xhtml",
+    "frag": null,
+    "children": [],
+    "id": 2
+   }
+  ],
+  "id": 3
+ },
+ "book_format": "EPUB",
+ "spine": [
+  "OEBPS/opera.xhtml",
+  "OEBPS/endings.xhtml"
+ ],
+ "link_uid": "YNUUzohoOfbbhtWWgSNwnB",
+ "book_hash": null,
+ "is_comic": false,
+ "raster_cover_name": null,
+ "title_page_name": null,
+ "has_maths": false,
+ "total_length": 8960,
+ "spine_length": 6440,
+ "toc_anchor_map": {
+  "OEBPS/opera.xhtml": [
+   {
+    "id": 1,
+    "frag": null
+   },
+   {
+    "id": 0,
+    "frag": "sacrifice"
+   }
+  ],
+  "OEBPS/endings.xhtml": [
+   {
+    "id": 2,
+    "frag": null
+   }
+  ]
+ },
+ "landmarks": [],
+ "link_to_map": {
+  "OEBPS/endings.xhtml": {
+   "lucena": [
+    "OEBPS/opera.xhtml"
+   ],
+   "": [
+    "OEBPS/nav.xhtml"
+   ]
+  },
+  "OEBPS/opera.xhtml": {
+   "": [
+    "OEBPS/nav.xhtml"
+   ],
+   "sacrifice": [
+    "OEBPS/nav.xhtml"
+   ]
+  }
+ },
+ "page_progression_direction": null,
+ "page_list": [],
+ "page_list_anchor_map": {},
+ "has_smil": false,
+ "files": {
+  "OEBPS/images/after-12.svg": {
+   "size": 16408,
+   "is_virtualized": false,
+   "mimetype": "image/svg+xml",
+   "is_html": false
+  },
+  "OEBPS/content.opf": {
+   "size": 1007,
+   "is_virtualized": false,
+   "mimetype": "application/oebps-package+xml",
+   "is_html": false
+  },
+  "OEBPS/images/after-6.svg": {
+   "size": 17502,
+   "is_virtualized": false,
+   "mimetype": "image/svg+xml",
+   "is_html": false
+  },
+  "OEBPS/endings.xhtml": {
+   "size": 1147,
+   "is_virtualized": true,
+   "mimetype": "application/xhtml+xml",
+   "is_html": true,
+   "length": 2520,
+   "has_maths": false,
+   "anchor_map": [
+    "lucena"
+   ]
+  },
+  "OEBPS/images/lucena.svg": {
+   "size": 6730,
+   "is_virtualized": false,
+   "mimetype": "image/svg+xml",
+   "is_html": false
+  },
+  "OEBPS/opera.xhtml": {
+   "size": 2434,
+   "is_virtualized": true,
+   "mimetype": "application/xhtml+xml",
+   "is_html": true,
+   "length": 3920,
+   "has_maths": false,
+   "anchor_map": [
+    "sacrifice"
+   ]
+  },
+  "OEBPS/nav.xhtml": {
+   "size": 942,
+   "is_virtualized": true,
+   "mimetype": "application/xhtml+xml",
+   "is_html": true,
+   "length": 2520,
+   "has_maths": false,
+   "anchor_map": []
+  },
+  "OEBPS/style.css": {
+   "size": 389,
+   "is_virtualized": false,
+   "mimetype": "text/css",
+   "is_html": false
+  }
+ },
+ "texts": {
+  "OEBPS/endings.xhtml": "{\"version\":1,\"tree\":{\"n\":\"html\",\"a\":[[\"lang\",\"en\"]],\"c\":[{\"n\":\"head\",\"l\":\"\\n\",\"c\":[{\"n\":\"title\",\"x\":\"An ending to know\"},{\"n\":\"link\",\"a\":[[\"rel\",\"stylesheet\"],[\"type\",\"text/css\"],[\"href\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvc3R5bGUuY3Nz|\"]]}]},{\"n\":\"body\",\"c\":[{\"n\":\"h1\",\"x\":\"An ending to know\",\"l\":\"\\n\"},{\"n\":\"h2\",\"x\":\"The bridge\",\"l\":\"\\n\",\"a\":[[\"id\",\"lucena\"]]},{\"n\":\"p\",\"x\":\"White has a pawn about to be crowned, and a king that is in its way. This diagram carries its position in the text of the picture, so the board reads it from there.\",\"l\":\"\\n\"},{\"n\":\"div\",\"l\":\"\\n\",\"a\":[[\"class\",\"diagram\"]],\"c\":[{\"n\":\"img\",\"a\":[[\"src\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvaW1hZ2VzL2x1Y2VuYS5zdmc=|\"],[\"alt\",\"1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1\"],[\"data-calibre-src\",\"OEBPS/images/lucena.svg\"]]}]},{\"n\":\"p\",\"x\":\"The rook drives the king away with a check on d1, and then builds a bridge on the fourth rank to stop the checks from behind.\",\"l\":\"\\n\"},{\"n\":\"table\",\"c\":[{\"n\":\"tr\",\"c\":[{\"n\":\"td\",\"x\":\"Result\"},{\"n\":\"td\",\"x\":\"White wins\"}]},{\"n\":\"tr\",\"c\":[{\"n\":\"td\",\"x\":\"Idea\"},{\"n\":\"td\",\"x\":\"A rook on the fourth rank\"}]}]}]}]},\"ns_map\":[\"http://www.w3.org/1999/xhtml\"]}",
+  "OEBPS/opera.xhtml": "{\"version\":1,\"tree\":{\"n\":\"html\",\"a\":[[\"lang\",\"en\"]],\"c\":[{\"n\":\"head\",\"l\":\"\\n\",\"c\":[{\"n\":\"title\",\"x\":\"The opera game\"},{\"n\":\"link\",\"a\":[[\"rel\",\"stylesheet\"],[\"type\",\"text/css\"],[\"href\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvc3R5bGUuY3Nz|\"]]}]},{\"n\":\"body\",\"c\":[{\"n\":\"h1\",\"x\":\"The opera game\",\"l\":\"\\n\"},{\"n\":\"p\",\"x\":\"In 1858 Paul Morphy played this game in a box of the Paris opera, against two amateurs who consulted each other. Press any move and the board on the side will show it.\",\"l\":\"\\n\"},{\"n\":\"h2\",\"x\":\"Paul Morphy – Duke Karl and Count Isouard\",\"l\":\"\\n\"},{\"n\":\"p\",\"l\":\"\\n\",\"c\":[{\"n\":\"em\",\"x\":\"Paris 1858. Philidor Defence\"}]},{\"n\":\"p\",\"x\":\"1.e4 e5 2.Nf3 d6 3.d4 Bg4\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"p\",\"x\":\"The pin looks natural, but it costs a bishop. The solid move is 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7, and Black only has to finish developing.\",\"l\":\"\\n\"},{\"n\":\"p\",\"x\":\"4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"div\",\"l\":\"\\n\",\"a\":[[\"class\",\"diagram\"]],\"c\":[{\"n\":\"img\",\"a\":[[\"src\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvaW1hZ2VzL2FmdGVyLTYuc3Zn|\"],[\"alt\",\"Position after 6...Nf6\"],[\"data-calibre-src\",\"OEBPS/images/after-6.svg\"]]}]},{\"n\":\"p\",\"x\":\"7.Qb3\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"p\",\"x\":\"One move, two threats: the pawns on b7 and f7.\",\"l\":\"\\n\"},{\"n\":\"p\",\"x\":\"7...Qe7 8.Nc3\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"p\",\"x\":\"Morphy does not take the pawn. After 8.Qxb7 Qb4+ 9.Qxb4 Bxb4+ White is a pawn up, but the attack is over.\",\"l\":\"\\n\"},{\"n\":\"p\",\"x\":\"8...c6 9.Bg5 b5\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"h2\",\"x\":\"The sacrifice\",\"l\":\"\\n\",\"a\":[[\"id\",\"sacrifice\"]]},{\"n\":\"p\",\"x\":\"10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"div\",\"l\":\"\\n\",\"a\":[[\"class\",\"diagram\"]],\"c\":[{\"n\":\"img\",\"a\":[[\"src\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvaW1hZ2VzL2FmdGVyLTEyLnN2Zw==|\"],[\"alt\",\"Position after 12...Rd8\"],[\"data-calibre-src\",\"OEBPS/images/after-12.svg\"]]}]},{\"n\":\"p\",\"x\":\"Every white piece plays; the black king's rook and bishop have not moved.\",\"l\":\"\\n\"},{\"n\":\"p\",\"x\":\"13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8#\",\"l\":\"\\n\",\"a\":[[\"class\",\"moves\"]]},{\"n\":\"p\",\"x\":\"The last two pieces give the mate. See also \",\"c\":[{\"n\":\"a\",\"x\":\"the ending of the next chapter\",\"l\":\".\",\"a\":[[\"href\",\"javascript:void(0)\"],[\"data-YNUUzohoOfbbhtWWgSNwnB\",\"{\\\"name\\\": \\\"OEBPS/endings.xhtml\\\", \\\"frag\\\": \\\"lucena\\\"}\"]]}]}]}]},\"ns_map\":[\"http://www.w3.org/1999/xhtml\"]}",
+  "OEBPS/nav.xhtml": "{\"version\":1,\"tree\":{\"n\":\"html\",\"a\":[[\"lang\",\"en\"]],\"c\":[{\"n\":\"head\",\"l\":\"\\n\",\"c\":[{\"n\":\"title\",\"x\":\"Contents\"},{\"n\":\"link\",\"a\":[[\"rel\",\"stylesheet\"],[\"type\",\"text/css\"],[\"href\",\"YNUUzohoOfbbhtWWgSNwnB|T0VCUFMvc3R5bGUuY3Nz|\"]]}]},{\"n\":\"body\",\"c\":[{\"n\":\"nav\",\"a\":[[\"type\",\"toc\",1]],\"c\":[{\"n\":\"h1\",\"x\":\"Contents\"},{\"n\":\"ol\",\"c\":[{\"n\":\"li\",\"c\":[{\"n\":\"a\",\"x\":\"The opera game\",\"a\":[[\"href\",\"javascript:void(0)\"],[\"data-YNUUzohoOfbbhtWWgSNwnB\",\"{\\\"name\\\": \\\"OEBPS/opera.xhtml\\\", \\\"frag\\\": \\\"\\\"}\"]]},{\"n\":\"ol\",\"c\":[{\"n\":\"li\",\"c\":[{\"n\":\"a\",\"x\":\"The sacrifice\",\"a\":[[\"href\",\"javascript:void(0)\"],[\"data-YNUUzohoOfbbhtWWgSNwnB\",\"{\\\"name\\\": \\\"OEBPS/opera.xhtml\\\", \\\"frag\\\": \\\"sacrifice\\\"}\"]]}]}]}]},{\"n\":\"li\",\"c\":[{\"n\":\"a\",\"x\":\"An ending to know\",\"a\":[[\"href\",\"javascript:void(0)\"],[\"data-YNUUzohoOfbbhtWWgSNwnB\",\"{\\\"name\\\": \\\"OEBPS/endings.xhtml\\\", \\\"frag\\\": \\\"\\\"}\"]]}]}]}]}]}]},\"ns_map\":[\"http://www.w3.org/1999/xhtml\",\"http://www.idpf.org/2007/ops\"]}",
+  "OEBPS/style.css": "@charset \"UTF-8\";\n@page { margin: 5pt }\nbody { margin: 1em; line-height: 1.5 }\nh1 { font-size: 1.6666666666666665rem; break-after: avoid ; -webkit-column-break-after: avoid }\np.moves { font-weight: bold; font-size: 0.875rem }\n.diagram { text-align: center; break-inside: avoid ; -webkit-column-break-inside: avoid }\n.diagram img { width: 260px }\ntd { padding: 2px 8px; border: 1px solid }\n"
+ }
+}
