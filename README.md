@@ -1,0 +1,63 @@
+# Calibre Chess Viewer
+
+The e-book viewer of [calibre](https://calibre-ebook.com)'s content server as a page that needs no server, with a chess board that follows the text. Open an EPUB, press a move or a diagram, and the board goes there.
+
+The book stays in the browser. Nothing is uploaded.
+
+## What it does
+
+- **Reads any EPUB** without DRM with calibre's own viewer: contents, search, themes, fonts, bookmarks, highlights and the place where you stopped.
+- **Finds the games in the text**, in figurines or in letters, English or Spanish, with their variations. Every move can be pressed.
+- **Plays the lines** on the board: forward, back, branches, automatic playing, and your own moves.
+- **Reads the diagrams**, even when they are only a picture: it goes to that move of the game, or sets up the position with the side to move that the text says.
+- **Studies the position** with Stockfish 18 in the browser: evaluation bar, best lines and arrows.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes `dist/`, that can be served from any folder. `npm test` and `npm run lint` check it.
+
+## How it works
+
+`npm run reader` takes the page that calibre ships (`vendor/calibre/index-generated.html`, calibre 9.5) and adds two scripts to it:
+
+| Script | What it does |
+| --- | --- |
+| `src/server` | Answers the requests of the viewer in the browser. `render.ts` is a port of calibre's `srv/render_book.py`: it turns each page of the EPUB into the JSON tree that the viewer expects. |
+| `src/content` | Runs in the frame of the text. It recognises the games, makes the moves links, and finds and reads the diagrams. |
+
+`src/shell` is the page around it: the shelf, the board and the engine. The parts speak with window messages (`src/chess/protocol.ts`).
+
+### Checked against calibre
+
+`tests/render.test.ts` compares the port with what calibre itself writes for the sample book. To do it with your own books:
+
+```bash
+calibre-debug scripts/calibre-render.py -- book.epub /tmp/out
+python3 scripts/pack-render.py /tmp/out /tmp/books/book.json   # next to /tmp/books/book.epub
+BOOKS=/tmp/books npx vitest run tests/books.test.ts
+```
+
+### The reader of diagrams
+
+`findBoards.ts` looks for the 64 squares that are light and dark by turns. `readPieces.ts` runs a small network of 33 KB on each square. `training/` has the scripts that made it. The books it learned from are not in this repository. With two books and a set of pieces left out of the training, it read every board of one book, 75% of the boards of the other without a mistake (99.6% of its squares), and 40% of the boards with the most unusual pieces (92% of the squares). `findBoards.ts` found the 7,738 diagrams of 17 books.
+
+## Limits
+
+- EPUB only. Convert other formats with calibre first.
+- No page lists or audio books (SMIL).
+- A diagram drawn with unusual pieces can be misread: "Set up position" corrects it.
+- Annotations stay in this browser: there is no server to synchronise them with.
+
+## Licence and credits
+
+GPL-3.0, as calibre is.
+
+- The viewer is calibre's, © Kovid Goyal (`vendor/calibre/COPYRIGHT`). Its source is in [kovidgoyal/calibre, v9.5.0](https://github.com/kovidgoyal/calibre/tree/v9.5.0/src/pyj).
+- The recogniser of games comes from ChessReader (GPL-3.0).
+- [Stockfish](https://github.com/nmrugg/stockfish.js) 18 (GPL-3.0), pieces by Colin M.L. Burnett (GPL), [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause).
+- `public/sample.epub` is written for this project; its game was played in 1858.

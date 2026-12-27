@@ -1,7 +1,10 @@
-import { extractProseText, nodeBeforeOffset, piecesByTextNode, planMoveTargets, type MoveTarget } from '../chess/proseText'
+import { extractProseText, piecesByTextNode, planMoveTargets, type MoveTarget } from '../chess/proseText'
 import type { FromText, ToText } from '../chess/protocol'
 import { DIAGRAM_MARK, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
+import { squaresOf } from '../chess/fen'
 import { boardsIn, type Box } from './findBoards'
+import { fenOfDiagram, findNode, turnIn } from './position'
+import { placementOf, readPicture, seenFromBlack } from './readPieces'
 
 /**
  * Runs in the frame where calibre shows the text. Reads the games of each page and makes its
@@ -18,6 +21,7 @@ a.cv-diagram{cursor:pointer}a.cv-diagram img:hover,a.cv-diagram image:hover{outl
 
 let marks: HTMLElement[] = []
 let games: RecognizedGame[] = []
+let text = ''
 
 function link(className: string, open: (e: MouseEvent) => void): HTMLAnchorElement {
   const a = document.createElement('a')
@@ -29,9 +33,9 @@ function link(className: string, open: (e: MouseEvent) => void): HTMLAnchorEleme
 }
 
 function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['map']) {
-  for (const [text, pieces] of piecesByTextNode(map, targets)) {
+  for (const [node, pieces] of piecesByTextNode(map, targets)) {
     // Each text is changed once for all its moves: a page can have thousands.
-    const whole = text.data
+    const whole = node.data
     const parts: Node[] = []
     let done = 0
     for (const { start, end, target } of pieces) {
@@ -49,26 +53,26 @@ function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['
       marks.push(a)
     }
     if (done < whole.length) parts.push(document.createTextNode(whole.slice(done)))
-    text.replaceWith(...parts)
+    node.replaceWith(...parts)
   }
 }
 
-function openDiagram(image: Element, at: number, box: Box) {
-  const said = [image.getAttribute('data-fen'), image.getAttribute('alt'), image.getAttribute('title')].map((t) => FEN.exec(t ?? '')?.[0]).find(Boolean) ?? null
-  // Else the position of the game that surrounds it.
-  const index = games.reduce((best, g, i) => (g.charStart <= at && (best < 0 || g.charStart > games[best].charStart) ? i : best), -1)
-  const node = index < 0 ? null : nodeBeforeOffset(games[index].tree, at)
-  let picture: string | null = null
-  try {
-    const source = image as HTMLImageElement
-    const canvas = document.createElement('canvas')
-    const { naturalWidth: w, naturalHeight: h } = source
-    canvas.width = Math.round(w * box.width)
-    canvas.height = Math.round(h * box.height)
-    canvas.getContext('2d')!.drawImage(source, -w * box.x, -h * box.y, w, h)
-    picture = canvas.width ? canvas.toDataURL('image/png') : null
-  } catch { /* an SVG drawing, or a picture that cannot be read */ }
-  say({ chessViewer: 'diagram', fen: said, guess: node?.fen ?? null, picture, game: index, node: node?.id ?? null })
+function openDiagram(image: HTMLImageElement, at: number, box: Box) {
+  const said = [image.dataset.fen, image.alt, image.title].map((t) => FEN.exec(t ?? '')?.[0]).find(Boolean) ?? null
+  const reading = readPicture(image, box)
+  const turned = !!reading && seenFromBlack(reading.squares)
+  const squares = reading && squaresOf(placementOf(reading.squares))
+  const canvas = document.createElement('canvas')
+  const { naturalWidth: w, naturalHeight: h } = image
+  canvas.width = Math.round(w * box.width)
+  canvas.height = Math.round(h * box.height)
+  canvas.getContext('2d')!.drawImage(image, -w * box.x, -h * box.y, w, h)
+  const picture = canvas.toDataURL('image/png')
+  if (said) { say({ chessViewer: 'diagram', fen: said, source: 'text', turned, picture, game: -1, node: null }); return }
+  // A square or two can be badly printed or badly read: the game says what they are.
+  const place = squares && (findNode(games, squares, at) ?? findNode(games, squares, at, reading.sure > 0.9 ? 1 : 2))
+  if (place) { mark(`${place.game}:${place.node}`); say({ chessViewer: 'diagram', fen: null, source: 'game', turned, picture, ...place }); return }
+  say({ chessViewer: 'diagram', fen: squares && fenOfDiagram(squares, turnIn(text.slice(0, at), text.slice(at))), source: 'picture', turned, picture, game: -1, node: null })
 }
 
 function read() {
@@ -76,7 +80,9 @@ function read() {
   const root = document.body
   if (!root) return
   performance.mark('cv-read')
-  const { text, map } = extractProseText(root)
+  const prose = extractProseText(root)
+  const { map } = prose
+  text = prose.text
   const pictures = [...root.querySelectorAll('img')].filter((i) => !i.closest('a'))
   games = recognizeGames(text, { algorithm: 2 })
   const range = document.createRange()

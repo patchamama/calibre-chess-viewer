@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Chess, type Square } from 'chess.js'
+import { squaresOf } from './fen'
 
 const PIECES = import.meta.glob<string>('./pieces/*.svg', { eager: true, query: '?url', import: 'default' })
 export const pieceUrl = (fenLetter: string) => PIECES[`./pieces/${fenLetter === fenLetter.toUpperCase() ? 'w' : 'b'}${fenLetter.toUpperCase()}.svg`]
@@ -19,8 +20,6 @@ interface Props {
   onSquare?: (square: string) => void
 }
 
-/** The board of a FEN: letter of each square, "" when empty, from a8 to h1. */
-export const squaresOf = (fen: string) => fen.split(' ')[0].split('/').flatMap((row) => [...row].flatMap((c) => (/\d/.test(c) ? Array<string>(Number(c)).fill('') : [c])))
 const nameOf = (i: number) => `${'abcdefgh'[i % 8]}${8 - (i >> 3)}`
 
 export function Board({ fen, flipped = false, last, arrows = [], marked, onMove, onSquare }: Props) {

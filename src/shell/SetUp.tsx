@@ -1,18 +1,10 @@
 import { useState } from 'react'
-import { Board, pieceUrl, squaresOf } from '../chess/Board'
+import { Board, pieceUrl } from '../chess/Board'
+import { fenOf, squaresOf } from '../chess/fen'
 import { engineSafeFen } from '../chess/safeFen'
 import { t } from '../i18n'
 
 const PIECES = [...'KQRBNPkqrbnp']
-
-const boardFen = (squares: string[]) => Array.from({ length: 8 }, (_, r) => squares.slice(r * 8, r * 8 + 8).map((s) => s || '1').join('').replace(/1+/g, (ones) => String(ones.length))).join('/')
-
-/** The castlings that the places of kings and rooks still allow. */
-export function fenOf(squares: string[], turn: 'w' | 'b'): string {
-  const can = [['K', 60, 63], ['Q', 60, 56], ['k', 4, 7], ['q', 4, 0]] as const
-  const rights = can.filter(([c, king, rook]) => { const white = c < 'a'; return squares[king] === (white ? 'K' : 'k') && squares[rook] === (white ? 'R' : 'r') }).map(([c]) => c).join('')
-  return `${boardFen(squares)} ${turn} ${rights || '-'} - 0 1`
-}
 
 interface Props { fen: string; picture: string | null; flipped: boolean; onDone: (fen: string) => void; onCancel: () => void }
 

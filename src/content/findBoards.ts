@@ -7,7 +7,7 @@ const MOST = 3
 
 /**
  * The boards that a grey picture shows, from left to right. A board is a square of 64 whose corners,
- * that the pieces leave free, are light and dark by turns; around it there may be letters, numbers or paper.
+ * some of which the pieces leave free, are light and dark by turns; around it there may be letters, numbers or paper.
  */
 export function findBoards(grey: ArrayLike<number>, width: number, height: number): Box[] {
   // Sums of rectangles, so that each place that is tried costs the same whatever its size.
@@ -30,13 +30,14 @@ export function findBoards(grey: ArrayLike<number>, width: number, height: numbe
       const y0 = Math.round(top + (i >> 3) * cell) + near
       const x1 = Math.round(left + ((i % 8) + 1) * cell) - near
       const y1 = Math.round(top + ((i >> 3) + 1) * cell) - near
-      const v = (sum(x0, y0, x0 + patch, y0 + patch) + sum(x1 - patch, y0, x1, y0 + patch) + sum(x0, y1 - patch, x0 + patch, y1) + sum(x1 - patch, y1 - patch, x1, y1)) / (4 * patch * patch)
+      // A piece may reach some corner of its square: the lightest one is the paper.
+      const v = Math.max(sum(x0, y0, x0 + patch, y0 + patch), sum(x1 - patch, y0, x1, y0 + patch), sum(x0, y1 - patch, x0 + patch, y1), sum(x1 - patch, y1 - patch, x1, y1)) / (patch * patch)
       values[i] = v
       if (((i >> 3) + i) % 2) dark += v
       else light += v
     }
     const gap = (light - dark) / 32
-    if (gap < 14) return 0
+    if (gap < 4) return 0
     const middle = (light + dark) / 64
     let good = 0
     // The mean of the distances to the middle breaks the ties: the exact place has the clearest squares.

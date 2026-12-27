@@ -15,6 +15,9 @@ export interface Chosen { message: Pressed; onPage: boolean; at: number }
 interface Place { game: RecognizedGame | null; index: number; node: string | null; fen: string; mine: Move[] }
 const NOWHERE: Place = { game: null, index: -1, node: null, fen: START, mine: [] }
 
+/** A FEN with all its parts, from one that may give only the board. */
+const whole = (fen: string) => { const [board, turn = 'w', castling = '-', passing = '-', half = '0', move = '1'] = fen.split(' '); return [board, turn, castling, passing, half, move].join(' ') }
+
 interface Props {
   page: Extract<FromText, { chessViewer: 'games' }> | null
   chosen: Chosen | null
@@ -68,8 +71,9 @@ export function Panel({ page, chosen, onShow, onHide }: Props) {
     setDiagram(m.chessViewer === 'diagram' ? m : null)
     if (m.chessViewer === 'open' && game) setPlace({ game, index: m.game, node: m.node, fen: fenAt(game.tree, m.node), mine: [] })
     if (m.chessViewer === 'diagram') {
-      if (m.fen) setPlace({ ...NOWHERE, fen: m.fen.split(' ').length >= 4 ? m.fen : `${m.fen.split(' ')[0]} ${m.fen.split(' ')[1] ?? 'w'} - - 0 1` })
-      else if (m.guess && game) setPlace({ game, index: m.game, node: m.node, fen: m.guess, mine: [] })
+      if (m.turned !== flipped) setFlipped(m.turned)
+      if (m.fen) setPlace({ ...NOWHERE, fen: whole(m.fen) })
+      else if (game) setPlace({ game, index: m.game, node: m.node, fen: fenAt(game.tree, m.node), mine: [] })
       else setSetting(true)
     }
   }
@@ -136,7 +140,7 @@ export function Panel({ page, chosen, onShow, onHide }: Props) {
   const arrows: Arrow[] = (evaluation?.lines ?? []).filter((l) => l.pv[0]).slice(0, 2).map((l, i) => ({ from: l.pv[0].slice(0, 2), to: l.pv[0].slice(2, 4), kind: i ? 'other' : 'best' }))
   const list = useMemo(() => (tree ? listOf(tree) : []), [tree])
 
-  if (setting) return <aside className="panel"><SetUp fen={diagram?.fen ?? diagram?.guess ?? fen} picture={diagram?.picture ?? null} flipped={flipped} onCancel={() => setSetting(false)} onDone={(f) => { setPlace({ ...NOWHERE, fen: f }); setSetting(false) }} /></aside>
+  if (setting) return <aside className="panel"><SetUp fen={fen} picture={diagram?.picture ?? null} flipped={flipped} onCancel={() => setSetting(false)} onDone={(f) => { setPlace({ ...NOWHERE, fen: f }); setSetting(false) }} /></aside>
   return (
     <aside className="panel" aria-label={t.title}>
       <div className="top">
@@ -162,7 +166,7 @@ export function Panel({ page, chosen, onShow, onHide }: Props) {
       {diagram && (
         <div className="diagram">
           {diagram.picture && <img src={diagram.picture} alt={t.diagram} />}
-          <p>{diagram.fen ? t.printed : t.guessed} <button type="button" onClick={() => setSetting(true)}>{t.setUp}</button></p>
+          <p>{diagram.source === 'text' ? t.printed : diagram.source === 'game' ? t.guessed : t.read} <button type="button" onClick={() => setSetting(true)}>{t.setUp}</button></p>
         </div>
       )}
       {next.length > 1 && <div className="branches" role="group" aria-label={t.which}>{next.map((n) => <button key={n.id} type="button" onClick={() => go(n.id)}>{n.color === 'white' ? `${n.moveNumber}.` : `${n.moveNumber}…`}{n.san}</button>)}</div>}
