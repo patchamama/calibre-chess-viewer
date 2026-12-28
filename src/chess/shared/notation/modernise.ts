@@ -277,9 +277,19 @@ export function modernise(text: string, lang: OldLang, options: ModerniseOptions
   let line: Told[] = [];
   let outer: Told[][] = [];
   let intro: Told[] = [];
+  let replies = false;
   for (const run of runs) {
-    if (done.has(run.items[0])) { const told = run.items.map((i) => done.get(i)).filter((t) => t !== undefined); line = told; intro = told; outer = []; continue; }
+    if (done.has(run.items[0])) { replies = false; const told = run.items.map((i) => done.get(i)).filter((t) => t !== undefined); line = told; intro = told; outer = []; continue; }
     const at = run.items[0].start;
+    if (run.items.length === 1 && run.items[0].ply !== undefined && run.items[0].ply % 2 === 0) {
+      const opens = text.lastIndexOf('\n', at - 1);
+      const own = opens >= 0 && /^[\s\d.]*$/.test(text.slice(opens, at));
+      // "Black may play—", and a numbered list: replies to choose from, not a line.
+      replies = own && (replies || (/[—–:-]\s*$/.test(text.slice(Math.max(0, opens - 4), opens)) && sideAt(text, opens) === 'b'));
+      if (replies) continue;
+      // "… is for Black to reply 2. Kt-QB3".
+      if (!own && /\b(?:Black|negras)\b[^.;:,()\n]{0,40}\b\d+\s*\.?\s*$/.test(text.slice(Math.max(0, at - 60), at))) run.items[0].ply += 1;
+    } else replies = false;
     if (run.first) {
       const head = text.slice(text.lastIndexOf('\n', at - 1) + 1, at);
       const label = /^\s*\(?(\d|[a-zA-Z])\d?\)/.exec(head);

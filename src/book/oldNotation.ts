@@ -14,7 +14,7 @@ import { pictureOf, placeOf } from './diagrams'
 
 /** The moves of a book in the old notation ("P-K4", "P4R"), by page, with the modern ones. No pages: the book does not use it. */
 export interface Old { version: number; pages: Record<string, OldMove[]>; told: number; left: number }
-export const VERSION = 7
+export const VERSION = 8
 
 const PIECES: Record<string, string> = { '♔': 'K', '♕': 'Q', '♖': 'R', '♗': 'B', '♘': 'N' }
 function after(fen: string | undefined, figurine: string): string | undefined {
