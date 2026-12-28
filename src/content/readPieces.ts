@@ -52,14 +52,22 @@ export function readSquare(grey: ArrayLike<number>): { letter: string; sure: num
 
 export interface Reading { squares: string[]; sure: number }
 
+/** How far from the darkest point of the board, in parts of its contrast, the darkest point of a black piece may be. */
+const FAINT = 0.3
+
 /** What a board in grey, of 192 × 192, shows from its upper left corner. */
 export function readBoard(grey: ArrayLike<number>): Reading {
   const side = CELL * 8
   const cell = new Float32Array(CELL * CELL)
   let sure = 1
+  let low = 255
+  let high = 0
+  for (let i = 0; i < grey.length; i++) { low = Math.min(low, grey[i]); high = Math.max(high, grey[i]) }
   const squares = Array.from({ length: 64 }, (_, i) => {
     for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) cell[y * CELL + x] = grey[((i >> 3) * CELL + y) * side + (i % 8) * CELL + x]
     const read = readSquare(cell)
+    // The grain of a wooden square can look like a pawn, but it is not black.
+    if (/[a-z]/.test(read.letter) && Math.min(...cell) > low + (high - low) * FAINT) return ''
     sure = Math.min(sure, read.sure)
     return read.letter === '.' ? '' : read.letter
   })
