@@ -1,4 +1,5 @@
 import { keepLang, lang, LANGS, t } from '../i18n'
+import { OLD_STYLES } from '../chess/notation'
 import { FIRST_CUSTOM, fontOf, SKINS, type Mode, type Palette, type Skin } from '../chess/looks'
 import { MODES, type Change, type Options } from './useOptions'
 
@@ -29,6 +30,11 @@ export function OwnLook({ options, mode, onChange }: { options: Options; mode: M
       <button type="button" onClick={() => onChange({ custom: FIRST_CUSTOM })}>{t.lightBlue}</button>
     </fieldset>
   )
+}
+
+/** A book in the old notation, as printed or in the modern one. */
+export function OldToggle({ options, onChange }: { options: Options; onChange: Change }) {
+  return <label className="old">{t.oldNotation} <select value={options.old} onChange={(e) => onChange({ old: e.target.value as Options['old'] })}>{OLD_STYLES.map((o) => <option key={o} value={o}>{t.oldStyles[o]}</option>)}</select></label>
 }
 
 /** By day, by night, or as the device is. */

@@ -1,3 +1,4 @@
+import type { Old } from '../book/oldNotation'
 import { Epub } from './epub'
 
 /** The books the reader has opened, kept in the browser (IndexedDB). Nothing is sent anywhere. */
@@ -7,12 +8,14 @@ interface Stored extends BookCard { cover: Blob | null }
 const NAME = 'calibre-chess-viewer'
 let opening: Promise<IDBDatabase> | null = null
 const db = () => (opening ??= new Promise((resolve, reject) => {
-  const r = indexedDB.open(NAME, 2)
+  const r = indexedDB.open(NAME, 3)
   r.onupgradeneeded = () => { 
     const had = r.result.objectStoreNames
     if (!had.contains('books')) r.result.createObjectStore('books', { keyPath: 'id', autoIncrement: true })
     if (!had.contains('files')) r.result.createObjectStore('files')
     // The chapters recorded: [book, chapter, voice].
+    // What the moves of a book in the old notation are in the modern one.
+    if (!had.contains('old')) r.result.createObjectStore('old')
     if (!had.contains('audio')) r.result.createObjectStore('audio')
   }
   r.onsuccess = () => resolve(r.result)
@@ -57,8 +60,19 @@ export async function addBook(bytes: Uint8Array, file: string): Promise<BookCard
 }
 
 export async function removeBook(id: number): Promise<void> {
-  await run(['books', 'files', 'audio'], 'readwrite', (t) => { t.objectStore('books').delete(id); t.objectStore('audio').delete(IDBKeyRange.bound([id], [id, []])); return t.objectStore('files').delete(id) })
+  await run(['books', 'files', 'audio', 'old'], 'readwrite', (t) => { t.objectStore('old').delete(id); t.objectStore('books').delete(id); t.objectStore('audio').delete(IDBKeyRange.bound([id], [id, []])); return t.objectStore('files').delete(id) })
 }
 
 export const keepAudio = (book: number, chapter: number, voice: string, mp3: Uint8Array) => run(['audio'], 'readwrite', (t) => t.objectStore('audio').put(mp3, [book, chapter, voice]))
 export const getAudio = (book: number, chapter: number, voice: string) => run<Uint8Array | undefined>(['audio'], 'readonly', (t) => t.objectStore('audio').get([book, chapter, voice]))
+
+export const keepOld = (book: number, old: Old) => run(['old'], 'readwrite', (t) => t.objectStore('old').put(old, book))
+export const getOld = (book: number) => run<Old | undefined>(['old'], 'readonly', (t) => t.objectStore('old').get(book))
+/** A book ready to be read, with what is known of its old notation. */
+export async function openBook(id: number): Promise<{ card: Stored; epub: Epub } | null> {
+  const [card, bytes, old] = await Promise.all([getBook(id), getFile(id), getOld(id)])
+  if (!card || !bytes) return null
+  const epub = new Epub(bytes)
+  epub.old = old?.pages ?? {}
+  return { card, epub }
+}

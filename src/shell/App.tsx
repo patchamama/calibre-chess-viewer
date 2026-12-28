@@ -3,6 +3,7 @@ import { t } from '../i18n'
 import type { FromText, ToText } from '../chess/protocol'
 import { addBook, getBook, removeBook, type BookCard } from '../server/store'
 import { Games, type Written } from './Games'
+import { Ready } from './Ready'
 import { Panel, type Chosen, type Steer } from './Panel'
 import { Shelf } from './Shelf'
 import { Divider } from './Divider'
@@ -86,15 +87,15 @@ export function App() {
   const kept = styleFrom(localStorage.getItem('diagrams'))
   if (open?.as === 'video') return <>
     <Rough />
-    <Player key={open.id} id={open.id} options={options} voice={voice} onVoice={setVoice} onSettings={() => setSetting(true)} onClose={leave} />
+    <Ready key={open.id} id={open.id}><Player id={open.id} options={options} voice={voice} onVoice={setVoice} onSettings={() => setSetting(true)} onClose={leave} /></Ready>
     {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
   </>
-  if (open) return <Reader key={open.id} id={open.id} aloud={open.as === 'aloud'} mode={mode} options={options} onOptions={setOptions} voice={voice} onVoice={setVoice} />
+  if (open) return <Ready key={open.id} id={open.id}><Reader id={open.id} aloud={open.as === 'aloud'} mode={mode} options={options} onOptions={setOptions} voice={voice} onVoice={setVoice} /></Ready>
   return <>
     <Rough />
     {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
-    {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
-    <Shelf onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+    {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} old={options.old} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
+    <Shelf onBook={add} onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
 }
 
@@ -168,7 +169,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
       {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
       {written && <Games {...written} book={title} onClose={() => { setWritten(null); toText() }} />}
-      {setting && <Settings mode={mode} options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} voice={voice} onVoice={onVoice} /></Settings>}
+      {setting && <Settings mode={mode} options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} old={options.old} voice={voice} onVoice={onVoice} /></Settings>}
     </div>
   )
 }

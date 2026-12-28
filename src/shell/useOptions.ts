@@ -1,5 +1,5 @@
 import { customFrom, FIRST_CUSTOM, fontOf, SKINS, type Custom, type Mode, type Skin } from '../chess/looks'
-import { LETTERS, LINES, MAINS, type Letters, type LineStyle, type MainStyle } from '../chess/notation'
+import { LETTERS, LINES, MAINS, OLD_STYLES, type Letters, type LineStyle, type MainStyle, type OldStyle } from '../chess/notation'
 import { FIRST_MINI, miniFrom, type Mini } from '../chess/mini'
 import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
@@ -34,10 +34,12 @@ export interface Options {
   lines: LineStyle
   main: MainStyle
   letters: Letters
+  /** The moves of a book in the old notation. */
+  old: OldStyle
   /** The small boards over the moves. */
   mini: Mini
 }
-export const FIRST: Options = { skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', letters: 'asis', mini: FIRST_MINI }
+export const FIRST: Options = { skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', letters: 'asis', old: 'printed', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -54,6 +56,7 @@ export function optionsFrom(kept: string | null): Options {
   if (LINES.includes(said.lines as LineStyle)) out.lines = said.lines!
   if (MAINS.includes(said.main as MainStyle)) out.main = said.main!
   if (typeof said.letters === 'string' && Object.hasOwn(LETTERS, said.letters)) out.letters = said.letters
+  if (OLD_STYLES.includes(said.old as OldStyle)) out.old = said.old!
   if (DEPTHS.includes(said.depth as number)) out.depth = said.depth!
   out.mini = miniFrom(said.mini)
   out.split = within(said.split, 0.2, 0.75, FIRST.split)

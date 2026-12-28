@@ -82,6 +82,8 @@ export function extractProseText(root: Node): ProseText {
       for (let i = 0; i < v.length; i++) {
         const ch = v[i]
         if (/\s/.test(ch)) { want('space'); continue }
+        // "2. ........" is "2. ..."
+        if (ch === '.' && pending === 'none' && out.at(-1) === '.' && out.at(-2) === '.' && out.at(-3) === '.') continue
         flush()
         out.push(ch)
         map.push({ node: t, offset: i })
@@ -105,9 +107,21 @@ export function extractProseText(root: Node): ProseText {
       }
       return
     }
-    const block = BLOCK_TAGS.has(tag)
+    // A move in the old notation is read as the modern one that was found for it.
+    const san = el.getAttribute('data-san')
+    const printed = san ? el.ownerDocument.createTreeWalker(el, 4).nextNode() as Text | null : null
+    if (san && printed?.data) {
+      flush()
+      for (let i = 0; i < san.length; i++) { out.push(san[i]); map.push({ node: printed, offset: i === san.length - 1 ? printed.data.length - 1 : Math.min(i, printed.data.length - 1) }) }
+      return
+    }
+    // The moves of White and Black in the cells of a row are one line: "1. e4 | e5".
+    const beside = (tag === 'TD' || tag === 'TH') && (el.textContent ?? '').trim().length < 24
+    const block = BLOCK_TAGS.has(tag) && !beside
+    if (beside) want('space')
     if (block) want('newline')
     for (let c = el.firstChild; c; c = c.nextSibling) walk(c)
+    if (beside) want('space')
     if (block) want('newline')
   }
 

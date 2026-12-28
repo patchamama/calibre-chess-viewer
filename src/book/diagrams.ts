@@ -5,6 +5,7 @@ import { recognizeGames } from '../chess/shared'
 import { boardsIn } from '../content/findBoards'
 import { knownOf, look as readBoard } from '../content/look'
 import { layout, redraw, type Words } from '../content/redraw'
+import { settleOld } from './markOld'
 import { named, type Epub } from '../server/epub'
 
 /** Points that a board takes on the page. */
@@ -29,12 +30,22 @@ export async function pictureOf(book: Epub, name: string): Promise<HTMLImageElem
 
 /** How many characters of the text are before an element. */
 export function placeOf(map: ReturnType<typeof extractProseText>['map'], e: Element): number {
-  const at = map.findIndex((m) => m && (e.compareDocumentPosition(m.node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0)
-  return at < 0 ? map.length : at
+  let low = 0
+  let high = map.length
+  while (low < high) {
+    const mid = (low + high) >> 1
+    let k = mid
+    while (k < high && !map[k]) k++
+    if (k < high && !(e.compareDocumentPosition(map[k]!.node) & Node.DOCUMENT_POSITION_FOLLOWING)) low = k + 1
+    else high = mid
+  }
+  // As the first letter after it.
+  while (low < map.length && !map[low]) low++
+  return low
 }
 
 /** Every page of the book, with its diagrams drawn again as the reader chose. Those not read for sure stay as printed. */
-export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLook, words: Words, study: (fen: string) => Promise<Opinion | null>, progress: (part: number) => void, signal: AbortSignal): Promise<Drawn> {
+export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLook, words: Words, study: (fen: string) => Promise<Opinion | null>, progress: (part: number) => void, signal: AbortSignal, modern = false): Promise<Drawn> {
   const out: Drawn = { pages: [], pictures: new Map(), done: 0, left: 0 }
   const folder = book.opfName.includes('/') ? book.opfName.slice(0, book.opfName.lastIndexOf('/') + 1) : ''
   for (const [n, { name }] of book.spine.entries()) {
@@ -79,6 +90,8 @@ export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLoo
       page.changed = true
     }
   }
+  // The old notation, as printed or already turned into the modern one.
+  for (const p of out.pages) if (settleOld(p.doc, modern) && modern) p.changed = true
   progress(1)
   return out
 }

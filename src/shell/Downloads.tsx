@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { drawBook } from '../book/diagrams'
 import { Told } from '../book/pages'
 import { writeEpub, writeMarkdown } from '../book/write'
-import type { Letters } from '../chess/notation'
+import type { Letters, OldStyle } from '../chess/notation'
 import type { DiagramLook } from '../chess/looks'
 import type { DiagramStyle } from '../chess/protocol'
 import { t } from '../i18n'
-import { Epub } from '../server/epub'
-import { getAudio, getBook, getFile, keepAudio } from '../server/store'
+import type { Epub } from '../server/epub'
+import { getAudio, keepAudio, openBook } from '../server/store'
 import { askNames, ready, recordAll, type VoiceSettings } from '../voice/api'
 import { makeMp4 } from '../voice/mp4'
 import { bytesOf, joinMp3, readMp3, secondsOf } from '../voice/mp3'
@@ -22,9 +22,10 @@ const nameOf = (v: VoiceSettings, chapter: number) => [v.speaks, voiceOf(v, chap
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
 
 /** The book to take away: EPUB and Markdown with its diagrams drawn again, and an audiobook, chapter by chapter or whole. */
-export function Downloads({ id, style, look, letters, voice, onVoice }: { id: number; letters: Letters; style: DiagramStyle; look: DiagramLook; voice: VoiceSettings; onVoice: VoiceChange }) {
+export function Downloads({ id, style, look, letters, old, voice, onVoice }: { id: number; letters: Letters; /** How the moves in the old notation are shown. */ old: OldStyle; style: DiagramStyle; look: DiagramLook; voice: VoiceSettings; onVoice: VoiceChange }) {
   const [book, setBook] = useState<{ epub: Epub; told: Told; title: string; author: string; cover: Blob | null } | null>(null)
   const [redrawn, setRedrawn] = useState(style.redraw)
+  const [modern, setModern] = useState(old === 'modern')
   const [making, setMaking] = useState<{ what: string; part: number } | null>(null)
   const [said, setSaid] = useState('')
   const [rows, setRows] = useState<Row[]>([])
@@ -33,9 +34,9 @@ export function Downloads({ id, style, look, letters, voice, onVoice }: { id: nu
   useEffect(() => {
     let on = true
     void (async () => {
-      const [card, bytes] = await Promise.all([getBook(id), getFile(id)])
-      if (!on || !card || !bytes) return
-      const epub = new Epub(bytes)
+      const book = await openBook(id)
+      if (!on || !book) return
+      const { card, epub } = book
       setBook({ epub, told: new Told(epub, voice.said), title: card.title, author: card.author, cover: card.cover })
     })().catch((e) => setSaid(String(e)))
     return () => { on = false }
@@ -62,7 +63,7 @@ export function Downloads({ id, style, look, letters, voice, onVoice }: { id: nu
     setMaking({ what: kind, part: 0 })
     const s = studio()
     try {
-      const drawn = await drawBook(epub, { ...style, redraw: redrawn }, look, { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also, letters }, s.study, (part) => setMaking({ what: kind, part }), signal)
+      const drawn = await drawBook(epub, { ...style, redraw: redrawn }, look, { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also, letters }, s.study, (part) => setMaking({ what: kind, part }), signal, modern)
       if (kind === 'epub') save(`${title}.epub`, new Blob([writeEpub(epub, drawn) as BlobPart], { type: 'application/epub+zip' }))
       else save(`${title}.zip`, new Blob([writeMarkdown(epub, drawn, title) as BlobPart], { type: 'application/zip' }))
       return redrawn ? t.drawnBook(drawn.done, drawn.left) : t.ready
@@ -123,6 +124,7 @@ export function Downloads({ id, style, look, letters, voice, onVoice }: { id: nu
     <section className="downloads">
       <h3>{t.downloads}</h3>
       <label><input type="checkbox" checked={redrawn} onChange={(e) => setRedrawn(e.target.checked)} /> {t.withDiagrams}</label>
+      {book && Object.keys(book.epub.old).length > 0 && <label><input type="checkbox" checked={modern} onChange={(e) => setModern(e.target.checked)} /> {t.withModern}</label>}
       <p><button type="button" disabled={busy} onClick={() => text('epub')}>EPUB</button> <button type="button" disabled={busy} onClick={() => text('md')}>Markdown (.zip)</button></p>
       {making && !['audio', 'names'].includes(making.what) && <progress value={making.part} max={1} aria-label={t.making} />}
       <h3>{t.audiobook}</h3>

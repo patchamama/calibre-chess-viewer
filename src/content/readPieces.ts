@@ -76,6 +76,12 @@ export function readBoard(grey: ArrayLike<number>): Reading {
 
 /** Reads the board that a picture of the page has in `box`. */
 export function readPicture(image: HTMLImageElement, box: Box): Reading | null {
+  const grey = greyOf(image, box)
+  return grey && readBoard(grey)
+}
+
+/** That board in grey, of 192 × 192. */
+export function greyOf(image: HTMLImageElement, box: Box): Float32Array | null {
   const side = CELL * 8
   const { naturalWidth: w, naturalHeight: h } = image
   // By halves until it is near, so that no line of the drawing is skipped.
@@ -100,7 +106,7 @@ export function readPicture(image: HTMLImageElement, box: Box): Reading | null {
       size = next
     }
     const { data } = c.getImageData(0, 0, side, side)
-    return readBoard(Float32Array.from({ length: side * side }, (_, i) => data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114))
+    return Float32Array.from({ length: side * side }, (_, i) => data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114)
   } catch { return null }
 }
 

@@ -1,11 +1,11 @@
-import type { Letters, LineStyle, MainStyle } from './notation'
+import type { Letters, LineStyle, MainStyle, OldStyle } from './notation'
 import type { Custom, DiagramLook, Mode, Skin } from './looks'
 import type { Mini } from './mini'
 import type { RecognizedGame } from './shared'
 
 /** What the frame of the text and the board tell each other (window messages; the page of calibre between them passes them on). */
 export type FromText =
-  | { chessViewer: 'games'; page: string; games: RecognizedGame[]; labels: string[] }
+  | { chessViewer: 'games'; page: string; games: RecognizedGame[]; labels: string[]; /** Moves of the page in the old notation. */ old: number }
   | { chessViewer: 'open'; game: number; node: string | null }
   | { chessViewer: 'square'; square: string; piece: string; game: number }
   /** `source`: the text of the picture gives the position, or it is that of the game there, or it was read from the picture. */
@@ -32,7 +32,7 @@ export interface Opinion { fen: string; score: string; share: number; lines: { s
 export type ToText =
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; letters: Letters; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }

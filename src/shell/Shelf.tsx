@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
+import { Free } from './Free'
 import { Language, Modes, Skins } from './Choose'
 import type { Change, Options } from './useOptions'
 
-interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
+interface Props { onBook: (read: () => Promise<Uint8Array>, name: string) => Promise<void>; busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
 
-export function Shelf({ busy, error, change, onFile, onSample, onOpen, onTake, onRemove, onSettings, options, onOptions }: Props) {
+export function Shelf({ onBook, busy, error, change, onFile, onSample, onOpen, onTake, onRemove, onSettings, options, onOptions }: Props) {
+  const [free, setFree] = useState(() => location.hash === '#free')
   const input = useRef<HTMLInputElement>(null)
   const [books, setBooks] = useState<BookCard[] | null>(null)
   useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
@@ -25,12 +27,14 @@ export function Shelf({ busy, error, change, onFile, onSample, onOpen, onTake, o
         <div className="actions">
           <button type="button" className="main" disabled={busy} onClick={() => input.current?.click()}>{busy ? t.adding : t.open}</button>
           <button type="button" disabled={busy} onClick={onSample}>{t.sample}</button>
+          <button type="button" aria-expanded={free} onClick={() => setFree(!free)}>{t.free}</button>
           <button type="button" onClick={onSettings}>{t.settings}</button>
           <span>{t.drop}</span>
         </div>
         <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
         {error && <p role="alert" className="error">{error}</p>}
       </header>
+      {free && <Free onBook={onBook} />}
       <section aria-labelledby="books">
         <h2 id="books">{t.shelf}</h2>
         {books?.length === 0 && <p>{t.empty}</p>}

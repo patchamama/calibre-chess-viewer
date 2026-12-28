@@ -1,3 +1,4 @@
+import { markOld, type OldMove } from '../book/markOld'
 import { strFromU8, unzipSync } from 'fflate'
 
 const XLINK = 'http://www.w3.org/1999/xlink'
@@ -33,6 +34,8 @@ export const named = (root: Document | Element, name: string): Element[] => [...
 const own = (root: Element, name: string) => [...root.children].filter((e) => e.localName === name)
 
 export class Epub {
+  /** The moves in the old notation of each page, once they have been read. */
+  old: Record<string, OldMove[]> = {}
   readonly files: Record<string, Uint8Array>
   readonly opfName: string
   readonly opf: Document
@@ -81,6 +84,13 @@ export class Epub {
 
   /** A page as a document: as XHTML when it is well written, otherwise as a browser would read it. */
   page(name: string): Document {
+    const doc = this.parsed(name)
+    const body = this.old[name]?.length ? named(doc, 'body')[0] : null
+    if (body) markOld(body, this.old[name])
+    return doc
+  }
+
+  private parsed(name: string): Document {
     const text = cleanXml(this.text(name))
     // Entities of HTML that an XML reader does not know.
     const known = text.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[\da-f]+);)([a-z]\w*);/gi, (all) => { const v = entity(all); return v === all ? all.replace('&', '&amp;') : v })

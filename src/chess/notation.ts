@@ -10,6 +10,10 @@ export type LineStyle = (typeof LINES)[number]
 export const MAINS = ['asis', 'bold', 'boldmark', 'mark', 'plain'] as const
 export type MainStyle = (typeof MAINS)[number]
 
+/** A book in the old notation ("P-K4"): as it is printed, or with the modern moves in their place. */
+export const OLD_STYLES = ['printed', 'modern'] as const
+export type OldStyle = (typeof OLD_STYLES)[number]
+
 const letter = (piece: string, to: Exclude<Letters, 'asis'>) => LETTERS[to]['KQRBN'.indexOf(piece)]
 
 /** A text whose moves are in English letters, with those of `to`. */

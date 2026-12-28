@@ -1,3 +1,4 @@
+import { OldToggle } from './Choose'
 import { spell, type Letters } from '../chess/notation'
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Chess } from 'chess.js'
@@ -222,6 +223,7 @@ export function Panel({ steer, onAsking, page, chosen, diagrams, options, onOpti
         </select>
         {!!page?.games.length && <button type="button" onClick={() => onGames(onPage ? place.index : 0)} title={t.pgnTitle}>PGN</button>}
       </div>
+      {!!page?.old && <OldToggle options={options} onChange={onOptions} />}
       {side(flipped)}
       <div className={options.bar ? 'play' : 'play bare'}>
         {options.bar && <div className="bar" role="img" aria-label={`${t.eval}: ${score?.text ?? '…'}`} data-flipped={flipped || undefined}>{engine && <><i style={{ height: `${(score?.share ?? 0.5) * 100}%` }} /><b className={(score?.share ?? 0.5) >= 0.5 ? 'white' : 'black'}>{score?.text.replace(/^[+−](?=\d)/, '').replace(/(\.\d)\d$/, '$1')}</b></>}</div>}

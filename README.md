@@ -20,6 +20,9 @@ The book stays in the browser. Nothing is uploaded.
 - **Shows a small board over each move**, of the text and of the engine lines: the last move, a light for the side to move and the captured pieces. The pointer on a move or a long press opens it; colours, size and contents are in the settings.
 - **Writes the games as PGN**, with their variations and the words of the book as comments: to copy, to save, or to a new private study of your Lichess account.
 - **Changes its look**: classic, sketch, and the styles of Windows 95, Lichess and Chess.com, for the page, the board and the text. The language and the look are chosen on the first page.
+- **Finds free chess books**: a search by pages in the Internet Archive, of books whose rights are over or with a free licence, and a few of Project Gutenberg beside the page. The chosen one opens in the viewer.
+- **Reads the old notation** ("P-K4", "Kt-KB3", "P4R"), in English and Spanish: the moves are played, from the start or from the diagrams, so the board follows them. The text shows them as printed or turned into the modern notation, and so do the EPUB and the Markdown that you take away.
+- **Has a look of your own**: the colours and the letter are kept in the browser.
 - **Studies the position** with Stockfish 18 in the browser: evaluation bar, best lines and arrows.
 
 ## Run it
@@ -30,6 +33,8 @@ npm run dev
 ```
 
 `npm run build` writes `dist/`, that can be served from any folder. `npm test` and `npm run lint` check it.
+
+`node scripts/free-books.mjs` takes the free books of Project Gutenberg to `public/free/`, since that site does not let other pages read its files. Without them the section only has the search.
 
 ## How it works
 

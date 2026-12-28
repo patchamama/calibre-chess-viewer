@@ -28,7 +28,18 @@ a.cv-move{-webkit-touch-callout:none}a.cv-diagram{cursor:pointer}a.cv-diagram im
 let marks: HTMLElement[] = []
 /** What the book says in each move, and the move that it is. */
 let printed: { a: HTMLElement; words: string; san: string }[] = []
-const write = () => { for (const { a, words, san } of printed) { const now = respell(words, san, settings?.letters ?? 'asis'); if (a.textContent !== now) a.textContent = now } }
+/** The moves printed in the old notation, with the modern ones (figurines). */
+let olds: { a: HTMLElement; words: string; san: string }[] = []
+const PIECES: Record<string, string> = { '♔': 'K', '♕': 'Q', '♖': 'R', '♗': 'B', '♘': 'N' }
+const write = () => {
+  for (const { a, words, san } of olds) {
+    const modern = respell(san, san.replace(/[♔-♙]/g, (f) => PIECES[f] ?? ''), settings?.letters ?? 'asis')
+    const now = settings?.old === 'modern' ? modern : words
+    if (a.textContent !== now) a.textContent = now
+    a.title = settings?.old === 'modern' ? words : modern
+  }
+  for (const { a, words, san } of printed) { const now = respell(words, san, settings?.letters ?? 'asis'); if (a.textContent !== now) a.textContent = now }
+}
 let games: RecognizedGame[] = []
 let text = ''
 let now: string | null = null
@@ -58,6 +69,8 @@ function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['
       const main = target.kind === 'node' && target.tree.mainline.includes(target.node.id)
       const a = link(`cv-move${target.kind === 'node' ? (main ? '' : ' cv-line') : ' cv-loose'}`, () => {
         if (target.kind === 'node') { mark(a.dataset.cv!); say({ chessViewer: 'open', game: target.gameIndex, node: target.node.id }) }
+        // A line of a remark in the old notation: where it leads was found when the book was read.
+        else if (a.closest<HTMLElement>('[data-after]')) { marks.forEach((m) => m.classList.toggle('cv-now', m === a)); say({ chessViewer: 'diagram', fen: a.closest<HTMLElement>('[data-after]')!.dataset.after!, source: 'text', turned: false, picture: '', game: -1, node: null }) }
         else if (target.kind === 'iso') say({ chessViewer: 'square', square: target.iso.square, piece: target.iso.piece, game: target.gameIndex })
       })
       if (target.kind === 'node') a.dataset.cv = `${target.gameIndex}:${target.node.id}`
@@ -151,6 +164,7 @@ function report() {
 function read() {
   marks = []
   printed = []
+  olds = []
   now = null
   for (const p of pictured) { p.turn++; if (p.url) URL.revokeObjectURL(p.url) }
   pictured = []
@@ -181,7 +195,10 @@ function read() {
   }
   const at = pictures.map(placeOf)
   const targets = planMoveTargets(text, games, unanchoredMoves(text, games))
+  const spans = [...root.querySelectorAll<HTMLElement>('[data-san]')]
   paint(targets, map)
+  olds = spans.map((s) => { const a = s.querySelector<HTMLElement>('a.cv-move') ?? s; return { a, words: a.textContent ?? '', san: s.dataset.san! } })
+  printed = printed.filter(({ a }) => !a.closest('[data-san]'))
   write()
   performance.mark('cv-paint')
   // Pictures are looked at when the reader comes near them: a page can have hundreds.
@@ -211,7 +228,7 @@ function read() {
   style.textContent = STYLE
   document.head.appendChild(style)
   wear()
-  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))) })
+  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))), old: olds.length })
 }
 
 function mark(key: string) {

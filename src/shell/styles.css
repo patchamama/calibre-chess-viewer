@@ -220,3 +220,22 @@ progress { accent-color: var(--dark); max-width: 100%; }
 }
 /* Which version this is, always in the corner. */
 .version { position: fixed; left: 4px; bottom: 2px; z-index: 5; font: 10px/1 var(--ui); color: var(--ink); opacity: 0.6; pointer-events: none; }
+
+.free { border-bottom: 1px solid var(--edge); }
+.free p { max-width: 70ch; }
+.free form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.free form input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
+.shelf .free-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem 1.4rem; list-style: none; padding: 0; }
+.free-list li { display: grid; grid-template-columns: 4.4rem 1fr; gap: 0.8rem; align-items: start; }
+.free-list img { width: 4.4rem; height: 6.4rem; object-fit: cover; background: var(--soft); border: 1px solid var(--edge); }
+.free-list div { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
+.free-list strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
+.free-list .tag { font-size: 0.82rem; padding: 0.05rem 0.45rem; border-radius: 4px; background: var(--now); color: #16231e; }
+.free-list .taking { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.free .pages { display: flex; gap: 0.6rem; align-items: center; margin: 1.2rem 0; }
+.free .places a { margin-right: 0.9rem; }
+.spin { display: inline-block; width: 1em; height: 1em; border: 2.5px solid var(--edge); border-top-color: var(--ink); border-radius: 50%; vertical-align: -0.15em; animation: turn 0.8s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.wait { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: 0.8rem; padding: 1.5rem; text-align: center; }
+.wait progress { width: min(24rem, 80vw); }
+.old { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }

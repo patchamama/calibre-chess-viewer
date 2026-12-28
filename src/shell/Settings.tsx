@@ -3,7 +3,7 @@ import { t } from '../i18n'
 import { LETTER_NAMES, LETTERS, LINES, MAINS } from '../chess/notation'
 import type { Mode } from '../chess/looks'
 import { MiniOptions } from './MiniOptions'
-import { Language, Modes, OwnLook, Skins } from './Choose'
+import { Language, Modes, OldToggle, OwnLook, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
 import { DEPTHS, type Change, type Options } from './useOptions'
@@ -36,6 +36,7 @@ export function Settings({ options, mode, onChange, diagrams, onClose, children 
         </select></label>
         <label>{t.mainLine} <select value={options.main} onChange={(e) => onChange({ main: e.target.value as Options['main'] })}>{MAINS.map((m) => <option key={m} value={m}>{t.mains[m]}</option>)}</select></label>
         <label>{t.variations} <select value={options.lines} onChange={(e) => onChange({ lines: e.target.value as Options['lines'] })}>{LINES.map((m) => <option key={m} value={m}>{t.lineStyles[m]}</option>)}</select></label>
+        <OldToggle options={options} onChange={onChange} />
       </section>
       <section>
         <h3>{t.board}</h3>

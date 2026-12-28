@@ -3,8 +3,8 @@ import { Board } from '../chess/Board'
 import { START } from '../chess/tree'
 import { sightAt, Told, type Sight } from '../book/pages'
 import { t } from '../i18n'
-import { Epub } from '../server/epub'
-import { getBook, getFile } from '../server/store'
+import type { Epub } from '../server/epub'
+import { openBook } from '../server/store'
 import { voicesOf, type VoiceSettings } from '../voice/api'
 import { byService, deviceVoices, Narrator } from '../voice/narrator'
 import type { Options } from './useOptions'
@@ -37,11 +37,11 @@ export function Player({ id, options, voice, onVoice, onSettings, onClose }: { i
     let url: string | null = null
     let on = true
     void (async () => {
-      const [card, bytes] = await Promise.all([getBook(id), getFile(id)])
+      const book = await openBook(id)
       if (!on) return
-      if (!card || !bytes) { onClose(); return }
+      if (!book) { onClose(); return }
+      const { card, epub } = book
       if (card.cover) url = URL.createObjectURL(card.cover)
-      const epub = new Epub(bytes)
       setBook({ epub, told: new Told(epub, voice.said), title: card.title, cover: url })
     })().catch((e) => setError(String(e)))
     return () => { on = false; if (url) URL.revokeObjectURL(url) }

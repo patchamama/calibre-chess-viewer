@@ -1,7 +1,6 @@
 import interfaceData from './interface-data.json'
-import { Epub } from './epub'
 import { renderBook, type Rendered } from './render'
-import { getBook, getFile } from './store'
+import { getBook, openBook } from './store'
 
 /** What the content server of calibre answers to its viewer, worked out here from the books kept in the browser. */
 export type Answer = { body: string | Uint8Array | Blob; type: string } | null
@@ -9,9 +8,10 @@ export type Answer = { body: string | Uint8Array | Blob; type: string } | null
 let last: { id: number; rendered: Promise<Rendered> } | null = null
 
 async function render(id: number): Promise<Rendered> {
-  const [card, bytes] = await Promise.all([getBook(id), getFile(id)])
-  if (!card || !bytes) throw new Error('This book is no longer in the browser')
-  return renderBook(new Epub(bytes), {
+  const book = await openBook(id)
+  if (!book) throw new Error('This book is no longer in the browser')
+  const { card, epub } = book
+  return renderBook(epub, {
     uid: crypto.randomUUID?.() ?? String(Math.random()).slice(2), hash: { size: card.size, mtime: String(card.added), hash: card.hash },
     metadata: { title: card.title, authors: card.author ? card.author.split(' & ') : [], languages: card.lang ? [card.lang] : [], formats: ['epub'], id },
   })
