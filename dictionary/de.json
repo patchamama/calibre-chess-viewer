@@ -103,6 +103,38 @@
   "en": "French for \"I adjust\". Said before touching a piece only to centre it on its square, so that the touch-move rule does not apply.",
   "text": "Französisch für „ich richte zurecht“. Wird vor dem Berühren einer Figur gesagt, nur um sie auf ihrem Feld zu zentrieren, damit die Regel „berührt, geführt“ nicht greift."
  },
+ "opening-phase": {
+  "en": "The first part of a game, about ten or fifteen moves: pieces come out, the king castles and both sides fight for the centre.",
+  "text": "Der erste Teil der Partie, etwa zehn bis fünfzehn Züge: Die Figuren kommen heraus, der König rochiert, und beide Seiten kämpfen um das Zentrum."
+ },
+ "middlegame": {
+  "en": "What comes after the opening, when the pieces are out and there are still many on the board. It is the time of plans, attacks and combinations.",
+  "text": "Was auf die Eröffnung folgt, wenn die Figuren entwickelt sind und noch viele auf dem Brett stehen. Es ist die Zeit der Pläne, Angriffe und Kombinationen."
+ },
+ "endgame-phase": {
+  "en": "The last part, with few pieces left. The king comes out to fight, and a single pawn that can queen is often worth the game.",
+  "text": "Der letzte Teil mit wenigen Figuren. Der König greift in den Kampf ein, und ein einziger Bauer, der sich umwandeln kann, entscheidet oft die Partie."
+ },
+ "minor-major": {
+  "en": "Bishops and knights are the minor pieces; rooks and queens, the major ones. A major piece can mate with only its king's help, and a single minor piece cannot.",
+  "text": "Läufer und Springer sind die Leichtfiguren, Türme und Damen die Schwerfiguren. Eine Schwerfigur kann allein mit Hilfe des Königs mattsetzen, eine einzelne Leichtfigur nicht."
+ },
+ "material": {
+  "en": "All the pieces and pawns of a side, without the king. Being \"a pawn up\" or \"a piece up\" means having that much more than the rival.",
+  "text": "Alle Figuren und Bauern einer Seite ohne den König. „Ein Mehrbauer“ oder „eine Mehrfigur“ bedeutet, so viel mehr als der Gegner zu haben."
+ },
+ "illegal-move": {
+  "en": "A move that the rules do not allow, such as leaving one's king in check. It is taken back and the rival is given two minutes; the second one loses the game.",
+  "text": "Ein Zug, den die Regeln nicht erlauben, etwa den eigenen König im Schach stehen zu lassen. Er wird zurückgenommen, und der Gegner erhält zwei Minuten; der zweite verliert die Partie."
+ },
+ "dead-position": {
+  "en": "A position in which nobody can give mate by any series of legal moves, such as king and bishop against king. The game is a draw at once.",
+  "text": "Eine Stellung, in der keine Seite durch irgendeine Folge legaler Züge mattsetzen kann, etwa König und Läufer gegen König. Die Partie ist sofort remis."
+ },
+ "arbiter": {
+  "en": "The person who sees that the rules are kept in a tournament, watches the clocks and settles disputes.",
+  "text": "Die Person, die in einem Turnier auf die Regeln achtet, die Uhren überwacht und Streitfälle entscheidet."
+ },
  "algebraic": {
   "en": "The way of writing moves used today. Each square has a name, letter and number, and a move is the initial of the piece and the square it goes to: Nf3. Pawns have no initial: e4. A capture has an x, check a +, mate a #. When two equal pieces can go to the square, the file or the rank it came from is added: Nbd2, R1e2.",
   "text": "Die heute gebräuchliche Art, Züge aufzuschreiben. Jedes Feld hat einen Namen aus Buchstabe und Zahl, und ein Zug besteht aus dem Anfangsbuchstaben der Figur und dem Feld, auf das sie zieht: Nf3. Bauern haben keinen Anfangsbuchstaben: e4. Ein Schlagzug erhält ein x, ein Schach ein +, ein Matt ein #. Können zwei gleiche Figuren auf dasselbe Feld ziehen, wird die Linie oder die Reihe hinzugefügt, von der sie kommen: Nbd2, R1e2."
@@ -138,6 +170,10 @@
  "variation": {
   "en": "A series of moves that could have been played instead of those of the game, or a named branch of an opening. A subvariation is a branch of a variation.",
   "text": "Eine Folge von Zügen, die statt der Partiezüge hätten gespielt werden können, oder ein benannter Zweig einer Eröffnung. Eine Untervariante ist ein Zweig einer Variante."
+ },
+ "scoresheet": {
+  "en": "The sheet where each player writes down the moves of both. In slow games it is compulsory, and it is the proof for claiming a draw.",
+  "text": "Das Blatt, auf dem jeder Spieler die Züge beider Seiten notiert. In langen Partien ist es Pflicht, und es dient als Beleg, um Remis zu beanspruchen."
  },
  "fork": {
   "en": "One piece attacks two or more at the same time. Knights are the masters of it, and pawns do it too.",
@@ -238,6 +274,82 @@
  "greek-gift": {
   "en": "The bishop is given up on h7 to bring out the castled king, and knight and queen go after it. Greco already showed it in the 17th century.",
   "text": "Der Läufer wird auf h7 geopfert, um den rochierten König herauszulocken, und Springer und Dame gehen hinter ihm her. Greco hat das bereits im 17. Jahrhundert gezeigt."
+ },
+ "absolute-pin": {
+  "en": "The pin is absolute when the king is behind: the piece may not leave the line. It is relative when another piece is behind: it may move, at a price. Here the bishop cannot move at all.",
+  "text": "Die Fesselung ist absolut, wenn der König dahintersteht: Die Figur darf die Linie nicht verlassen. Sie ist relativ, wenn eine andere Figur dahintersteht: Sie darf ziehen, aber das hat seinen Preis. Hier kann der Läufer überhaupt nicht ziehen."
+ },
+ "threat": {
+  "en": "A move that would do harm if the rival did nothing. A double threat is stronger than the biggest single one, since only one can be answered.",
+  "text": "Was im nächsten Zug Schaden anrichten würde, wenn der Gegner nichts unternähme. Eine Doppeldrohung ist stärker als die größte einzelne, denn nur eine lässt sich beantworten."
+ },
+ "forced-move": {
+  "en": "The only move that does not lose at once, or the only legal one. Calculation is easy while the rival's answers are forced: checks first, then captures, then threats.",
+  "text": "Der einzige Zug, der nicht sofort verliert, oder der einzige legale. Rechnen ist leicht, solange die Antworten des Gegners erzwungen sind: zuerst Schachs, dann Schlagzüge, dann Drohungen."
+ },
+ "trapped-piece": {
+  "en": "A piece with no safe square to go to. The classic one is the bishop that takes a pawn in the corner and is shut in by another.",
+  "text": "Eine Figur ohne sicheres Feld. Klassisch ist der Läufer, der am Rand einen Bauern schlägt und von einem anderen eingesperrt wird."
+ },
+ "interposition": {
+  "en": "Putting a piece between the attacker and the piece attacked. Against a check it is one of the three answers; the others are to take the checking piece and to move the king.",
+  "text": "Eine Figur zwischen Angreifer und angegriffene Figur stellen. Es ist eine der drei Antworten auf ein Schach; die anderen sind, die schachgebende Figur zu schlagen oder den König zu ziehen."
+ },
+ "counterattack": {
+  "en": "Answering an attack with another one instead of defending. It works if one's own threat is greater or comes first.",
+  "text": "Auf einen Angriff mit einem eigenen antworten, statt zu verteidigen. Das gelingt, wenn die eigene Drohung größer ist oder früher kommt."
+ },
+ "cross-check": {
+  "en": "A check that is answered with another check, by taking, by covering or by uncovering a piece. It is a usual weapon in queen endings.",
+  "text": "Ein Schach, das mit einem Schach beantwortet wird: durch Schlagen, Dazwischenziehen oder Abzug. In Damenendspielen ist es eine übliche Waffe."
+ },
+ "quiet-move": {
+  "en": "In the middle of a combination, a move without check or capture that nevertheless leaves the rival without defence. It is the hardest kind to see.",
+  "text": "Ein Zug mitten in einer Kombination, der weder Schach bietet noch schlägt und den Gegner trotzdem ohne Verteidigung lässt. Er ist am schwersten zu sehen."
+ },
+ "focal-point": {
+  "en": "A square on which several attacking pieces meet, almost always beside the rival's king: h7, g7 or f7. The Argentine teacher Roberto Grau built much of his lessons on attack on this idea.",
+  "text": "Ein Feld, auf dem mehrere Angreifer zusammenwirken, fast immer neben dem gegnerischen König: h7, g7 oder f7. Der argentinische Lehrer Roberto Grau stützte einen großen Teil seiner Angriffslektionen auf diesen Gedanken."
+ },
+ "mating-net": {
+  "en": "The enemy king is not in check, but has no way out: its squares are taken from it one by one until mate cannot be stopped.",
+  "text": "Der gegnerische König steht nicht im Schach, hat aber keinen Ausweg: Ihm werden die Felder eins nach dem anderen genommen, bis das Matt unabwendbar ist."
+ },
+ "king-hunt": {
+  "en": "The king is dragged out of its castle and chased across the board. In London, in 1912, Edward Lasker gave up the queen against George Thomas and mated the king on g1, on White's own first rank.",
+  "text": "Der König wird aus seiner Rochadestellung gezerrt und über das Brett gejagt. In London opferte Edward Lasker 1912 gegen George Thomas die Dame und setzte den König auf g1 matt, auf der weißen Grundreihe."
+ },
+ "damiano": {
+  "en": "A pawn on g6 guards h7 and f7. The rook is given up to bring the king to the corner, and the queen mates on h7. Pedro Damiano, an apothecary from Portugal, printed it in 1512.",
+  "text": "Ein Bauer auf g6 beherrscht h7 und f7. Der Turm wird geopfert, um den König in die Ecke zu holen, und die Dame setzt auf h7 matt. Der portugiesische Apotheker Pedro Damiano veröffentlichte es 1512."
+ },
+ "epaulette": {
+  "en": "The king's own rooks stand at both sides, like the epaulettes of a uniform, and take its way out.",
+  "text": "Die eigenen Türme stehen zu beiden Seiten des Königs wie die Epauletten einer Uniform und versperren ihm den Ausweg."
+ },
+ "opera-mate": {
+  "en": "A rook mates on the back rank, guarded by a bishop. It is the end of Morphy's game at the Paris opera.",
+  "text": "Ein Turm setzt auf der Grundreihe matt, gedeckt von einem Läufer. So endet Morphys Partie in der Pariser Oper."
+ },
+ "double-bishop": {
+  "en": "Both bishops are given up on h7 and g7, the castled king is left without pawns, and queen and rook finish it. Lasker showed it against Bauer in 1889.",
+  "text": "Beide Läufer werden auf h7 und g7 geopfert, der rochierte König verliert seine Bauern, und Dame und Turm vollenden den Angriff. Lasker führte es 1889 gegen Bauer vor."
+ },
+ "exchange-sacrifice": {
+  "en": "A rook is given for a bishop or a knight, in return for a strong square, a better pawn structure or an attack. Petrosian's 25...Re6 against Reshevsky, Zurich 1953, is the model.",
+  "text": "Ein Turm wird für einen Läufer oder Springer gegeben, im Tausch gegen ein starkes Feld, eine bessere Bauernstruktur oder einen Angriff. Vorbild ist Petrosjans 25...Re6 gegen Reshevsky, Zürich 1953."
+ },
+ "sham-sacrifice": {
+  "en": "A sacrifice whose return can be calculated: the material comes back in a few moves. The true sacrifice is made on trust, without seeing the end. The distinction is Rudolf Spielmann's.",
+  "text": "Ein Opfer, dessen Ertrag sich berechnen lässt: Das Material kommt nach wenigen Zügen zurück. Das echte Opfer beruht auf Vertrauen, ohne dass man das Ende sieht. Die Unterscheidung stammt von Rudolf Spielmann."
+ },
+ "poisoned-pawn": {
+  "en": "A pawn left within reach because taking it costs time or a piece, almost always b2 or b7. In the Najdorf there is a whole variation of that name: Black takes it and survives.",
+  "text": "Ein Bauer, der angeboten wird, weil sein Schlagen Zeit oder eine Figur kostet, fast immer der auf b2 oder b7. In der Najdorf-Variante trägt ein ganzes Abspiel diesen Namen: Schwarz nimmt ihn und überlebt."
+ },
+ "swindle": {
+  "en": "A trick that saves a lost game. There is nothing dishonest in it: Frank Marshall was so good at it that a book of that player's games bears the word in its title.",
+  "text": "Ein Kniff, der eine verlorene Partie rettet. Unehrlich ist daran nichts: Frank Marshall beherrschte ihn so gut, dass das Wort im Titel eines Buches mit Marshalls Partien steht."
  },
  "battery": {
   "en": "Two pieces that work on the same line, one behind the other: queen and bishop on a diagonal, or two rooks on a file.",
@@ -363,6 +475,78 @@
   "en": "The halves of the board: files e to h, and a to d.",
   "text": "Die beiden Hälften des Bretts: die Linien e bis h und a bis d."
  },
+ "strategy-tactics": {
+  "en": "Strategy is knowing what one wants: the plan. Tactics are the concrete moves that get it, or that spoil it. \"Tactics is knowing what to do when there is something to do; strategy, when there is nothing to do\", goes a saying put down to Tartakower.",
+  "text": "Strategie heißt zu wissen, was man will: der Plan. Taktik sind die konkreten Züge, die ihn verwirklichen oder verderben. „Taktik ist, zu wissen, was zu tun ist, wenn es etwas zu tun gibt; Strategie, wenn es nichts zu tun gibt“, lautet ein Tartakower zugeschriebenes Wort."
+ },
+ "compensation": {
+  "en": "What a side has in return for lost material: time, open lines, a weak king to attack, better placed pieces.",
+  "text": "Was eine Seite für verlorenes Material besitzt: Zeit, offene Linien, einen angreifbaren König oder besser stehende Figuren."
+ },
+ "pawn-structure": {
+  "en": "The skeleton of the position. Pawns do not go back, so their shape tells where each piece belongs and which side to attack. The third book of Roberto Grau's treatise is all about it.",
+  "text": "Das Skelett der Stellung. Bauern ziehen nicht zurück, deshalb zeigt ihre Form, wohin jede Figur gehört und auf welcher Seite man angreift. Der dritte Band von Roberto Graus Lehrwerk handelt ganz davon."
+ },
+ "pawn-islands": {
+  "en": "A group of pawns with no other of its colour on the files beside it. The fewer, the better, since pawns apart cannot defend one another. Here White has two and Black four.",
+  "text": "Eine Gruppe von Bauern ohne eigene Bauern auf den Nachbarlinien. Je weniger, desto besser, denn getrennte Bauern können einander nicht decken. Hier hat Weiß zwei und Schwarz vier."
+ },
+ "phalanx": {
+  "en": "Two or more pawns side by side. Together they rule the whole row of squares in front of them, and either may advance with the other's support.",
+  "text": "Zwei oder mehr Bauern nebeneinander. Gemeinsam beherrschen sie die ganze Felderreihe vor sich, und jeder kann mit Unterstützung des anderen vorrücken."
+ },
+ "pawn-centre": {
+  "en": "Pawns on e4 and d4, or on e5 and d5. If they can advance the centre is mobile, and it drives the rival's pieces back; if they are fixed, it is a target.",
+  "text": "Bauern auf e4 und d4 oder auf e5 und d5. Können sie vorrücken, ist das Zentrum beweglich und drängt die gegnerischen Figuren zurück; sind sie festgelegt, ist es ein Angriffsziel."
+ },
+ "pawn-break": {
+  "en": "A pawn that strikes at another so as to open lines or undo a chain. Each structure has its own: in the French Defence, Black's is ...c5.",
+  "text": "Ein Bauer, der einen anderen angreift, um Linien zu öffnen oder eine Kette aufzulösen. Jede Struktur hat ihren eigenen: In der Französischen Verteidigung ist es für Schwarz ...c5."
+ },
+ "pawn-storm": {
+  "en": "Several pawns run at the castled king to open files for the rooks. It is usual when the kings have castled on opposite sides, since those pawns do not protect one's own.",
+  "text": "Mehrere Bauern stürmen gegen den rochierten König, um den Türmen Linien zu öffnen. Üblich ist das bei entgegengesetzten Rochaden, weil diese Bauern den eigenen König nicht schützen."
+ },
+ "opposite-castling": {
+  "en": "One king on each wing. Both sides attack at the same time, and a single tempo can be worth more than a pawn.",
+  "text": "Je ein König auf jedem Flügel. Beide Seiten greifen gleichzeitig an, und ein einziges Tempo kann mehr wert sein als ein Bauer."
+ },
+ "protected-passed": {
+  "en": "A passed pawn defended by another pawn. The enemy king must always keep an eye on it, and the pieces are free. Here it is the one on d5.",
+  "text": "Ein Freibauer, der von einem anderen Bauern gedeckt wird. Der gegnerische König muss ihn ständig bewachen, und die eigenen Figuren sind frei. Hier ist es der auf d5."
+ },
+ "outside-passed": {
+  "en": "A passed pawn far from the others. The enemy king has to go after it, and meanwhile the other king eats the pawns that were left alone. That is how endings with equal pawns are won.",
+  "text": "Ein Freibauer weit weg von den übrigen. Der gegnerische König muss ihm nachlaufen, und inzwischen schlägt der andere König die allein gelassenen Bauern. So gewinnt man Endspiele mit gleicher Bauernzahl."
+ },
+ "tripled": {
+  "en": "Three pawns of one side on the same file. They can hardly defend each other, though they leave open files on both sides of them.",
+  "text": "Drei Bauern einer Seite auf derselben Linie. Sie können sich kaum gegenseitig decken, lassen aber zu beiden Seiten offene Linien zurück."
+ },
+ "seventh-rank": {
+  "en": "A rook that gets to the rival's second row attacks the pawns that have not moved and shuts the king in. Two rooks there usually decide the game.",
+  "text": "Ein Turm, der die zweite Reihe des Gegners erreicht, greift die unbewegten Bauern an und sperrt den König ein. Zwei Türme dort entscheiden meist die Partie."
+ },
+ "centralisation": {
+  "en": "Taking the pieces to the centre, where they reach more squares: a knight on e5 has eight, and in the corner, two. In the endgame it is also the king's duty.",
+  "text": "Die Figuren ins Zentrum bringen, wo sie mehr Felder erreichen: Ein Springer auf e5 hat acht, in der Ecke nur zwei. Im Endspiel ist das auch Aufgabe des Königs."
+ },
+ "coordination": {
+  "en": "Pieces are worth what they can do, and more if they do it together. A cramped position is one in which they get in each other's way.",
+  "text": "Figuren sind so viel wert, wie sie leisten können, und mehr noch, wenn sie zusammenwirken. In einer gedrückten Stellung stehen sie einander im Weg."
+ },
+ "good-bishop": {
+  "en": "A bishop whose own pawns stand on squares of the other colour, so that its diagonals are free.",
+  "text": "Ein Läufer, dessen eigene Bauern auf Feldern der anderen Farbe stehen, sodass seine Diagonalen frei sind."
+ },
+ "bishop-knight": {
+  "en": "They are worth the same, and the pawns decide. The bishop wins in open positions with pawns on both wings; the knight, when the pawns are blocked and it has a square nobody can take from it. Grau gave most of a volume to this struggle.",
+  "text": "Sie sind gleich viel wert, und die Bauern entscheiden. Der Läufer ist in offenen Stellungen mit Bauern auf beiden Flügeln besser, der Springer, wenn die Bauern blockiert sind und er ein Feld hat, von dem ihn niemand vertreibt. Grau widmete diesem Kampf einen großen Teil eines Bandes."
+ },
+ "critical-position": {
+  "en": "The moment when the game can turn: a choice that cannot be undone, such as an exchange, a pawn advance or a sacrifice. It is where thinking time should be spent.",
+  "text": "Der Augenblick, in dem die Partie kippen kann: eine Entscheidung, die sich nicht rückgängig machen lässt, etwa ein Tausch, ein Bauernvorstoß oder ein Opfer. Hier sollte man seine Bedenkzeit einsetzen."
+ },
  "opposition": {
   "en": "The kings face each other with one square between them, and the one that does not have to move has the advantage: the other must give way. Here Black to move loses and White to move only draws.",
   "text": "Die Könige stehen sich mit einem Feld dazwischen gegenüber, und wer nicht ziehen muss, hat den Vorteil: Der andere muss weichen. Hier verliert Schwarz am Zug, während Weiß am Zug nur Remis erreicht."
@@ -418,6 +602,30 @@
  "problem": {
   "en": "A composed position in which one must mate in a given number of moves. The first move, or key, should be only one and hard to see.",
   "text": "Eine komponierte Stellung, in der man in einer vorgegebenen Anzahl von Zügen matt setzen muss. Der erste Zug, der Schlüssel, soll eindeutig sein und schwer zu finden."
+ },
+ "breakthrough": {
+  "en": "Pawns are given up so that one gets through. In the famous case, three against three, White plays the middle one, and whichever way Black takes, a pawn queens.",
+  "text": "Bauern werden geopfert, damit einer durchkommt. Im berühmten Fall, drei gegen drei, zieht Weiß den mittleren, und wie Schwarz auch schlägt, ein Bauer wandelt sich um."
+ },
+ "corresponding": {
+  "en": "In a king ending, pairs of squares that go together: when one king steps on its own, the other must be able to step on its partner. Whoever cannot keep step loses. The opposition is the simplest case.",
+  "text": "In einem Königsendspiel zusammengehörige Feldpaare: Betritt ein König sein Feld, muss der andere das zugehörige betreten können. Wer nicht Schritt halten kann, verliert. Die Opposition ist der einfachste Fall."
+ },
+ "mutual-zugzwang": {
+  "en": "Whoever has to move loses. Here each king attacks a pawn and defends its own; the one to move must let go.",
+  "text": "Wer ziehen muss, verliert. Hier greift jeder König einen Bauern an und deckt den eigenen; wer am Zug ist, muss loslassen."
+ },
+ "ladder": {
+  "en": "Two rooks, or a queen and a rook, drive the king to the edge: one shuts a row while the other gives check on the next.",
+  "text": "Zwei Türme oder Dame und Turm treiben den König an den Rand: Einer sperrt eine Reihe, während der andere auf der nächsten Schach gibt."
+ },
+ "helpmate": {
+  "en": "Problems with other rules. In a helpmate both sides work together to mate Black; in a selfmate White forces Black to give mate.",
+  "text": "Aufgaben mit anderen Regeln. Beim Hilfsmatt arbeiten beide Seiten zusammen, um Schwarz mattzusetzen; beim Selbstmatt zwingt Weiß den Gegner, mattzusetzen."
+ },
+ "retro": {
+  "en": "Working out what was played before: which was the last move, or whether a king may still castle. Raymond Smullyan made detective stories of it.",
+  "text": "Herausfinden, was vorher gespielt wurde: welches der letzte Zug war oder ob ein König noch rochieren darf. Raymond Smullyan machte daraus Detektivgeschichten."
  },
  "blunder": {
   "en": "A move so bad that it changes the result.",
@@ -518,6 +726,354 @@
  "sitzfleisch": {
   "en": "German for the patience to stay seated for hours, waiting for the rival to tire.",
   "text": "Die Geduld, stundenlang am Brett zu sitzen, bis der Gegner müde wird. Das deutsche Wort wird auch im Englischen gebraucht."
+ },
+ "brilliancy": {
+  "en": "An award for the most beautiful game of a tournament. The first went to Henry Bird, for a game against James Mason in New York in 1876.",
+  "text": "Eine Auszeichnung für die schönste Partie eines Turniers. Die erste ging an Henry Bird für eine Partie gegen James Mason, New York 1876."
+ },
+ "miniature": {
+  "en": "A very short game, of some twenty-five moves at most, usually decided by an error in the opening. Among composers, a problem with seven pieces or fewer.",
+  "text": "Eine sehr kurze Partie von höchstens etwa fünfundzwanzig Zügen, meist durch einen Eröffnungsfehler entschieden. Unter Komponisten eine Aufgabe mit höchstens sieben Steinen."
+ },
+ "post-mortem": {
+  "en": "Both players look at the game together as soon as it is over. It is one of the best ways to learn, above all for whoever lost.",
+  "text": "Beide Spieler sehen sich die Partie gleich nach dem Ende gemeinsam an. Es ist eine der besten Arten zu lernen, vor allem für den Verlierer."
+ },
+ "odds": {
+  "en": "The stronger player begins without a pawn, a knight or a rook, or with less time. It was very common until the 19th century.",
+  "text": "Der stärkere Spieler beginnt ohne einen Bauern, Springer oder Turm oder mit weniger Zeit. Bis ins 19. Jahrhundert war das sehr verbreitet."
+ },
+ "friendly": {
+  "en": "A game that counts for nothing, without clock or tournament. Several of the most famous ones, such as the Immortal, were like that.",
+  "text": "Eine Partie, die für nichts zählt, ohne Uhr und Turnier. Mehrere der berühmtesten, etwa die Unsterbliche, waren solche."
+ },
+ "consultation": {
+  "en": "Two or more players on the same side talk over each move. That was how the Duke of Brunswick and Count Isouard played against Morphy.",
+  "text": "Zwei oder mehr Spieler einer Seite beraten jeden Zug. So spielten der Herzog von Braunschweig und Graf Isouard gegen Morphy."
+ },
+ "grandmaster-draw": {
+  "en": "A short draw without a fight, agreed by both. Many tournaments forbid offering one before move thirty or forty.",
+  "text": "Ein kurzes, kampfloses Remis im gegenseitigen Einvernehmen. Viele Turniere verbieten Remisangebote vor dem dreißigsten oder vierzigsten Zug."
+ },
+ "armageddon": {
+  "en": "A last game that must have a winner: White has more time, and a draw counts as a win for Black.",
+  "text": "Eine letzte Partie, die einen Sieger haben muss: Weiß hat mehr Zeit, und ein Remis zählt als Sieg für Schwarz."
+ },
+ "norm": {
+  "en": "A result of title level in a tournament that meets certain conditions. For grandmaster the usual way is three norms and a rating of 2500.",
+  "text": "Ein Ergebnis auf Titelniveau in einem Turnier, das bestimmte Bedingungen erfüllt. Zum Großmeister führen gewöhnlich drei Normen und eine Elo-Zahl von 2500."
+ },
+ "second": {
+  "en": "The helper who prepares openings and analyses with a player during a match. The great ones have a whole team.",
+  "text": "Die Person, die während eines Wettkampfs mit einem Spieler Eröffnungen vorbereitet und analysiert. Die Großen haben ein ganzes Team."
+ },
+ "caissa": {
+  "en": "The muse of chess. She comes from a poem that William Jones wrote in 1763, in which Mars wins her favour with the game.",
+  "text": "Die Muse des Schachs. Sie stammt aus einem Gedicht, das William Jones 1763 schrieb und in dem Mars mit dem Spiel ihre Gunst gewinnt."
+ },
+ "staunton-pieces": {
+  "en": "The model used in every tournament. It was registered in London in 1849 and sold by the firm Jaques with the name of Howard Staunton, who recommended it.",
+  "text": "Das in allen Turnieren verwendete Modell. Es wurde 1849 in London eingetragen und von der Firma Jaques unter dem Namen von Howard Staunton verkauft, der es empfahl."
+ },
+ "lewis": {
+  "en": "Pieces of walrus ivory from the 12th century, found in 1831 on the island of Lewis, in Scotland. Most are in the British Museum; the rooks are warriors who bite their shields.",
+  "text": "Figuren aus Walrosselfenbein aus dem 12. Jahrhundert, 1831 auf der schottischen Insel Lewis gefunden. Die meisten stehen im Britischen Museum; die Türme sind Krieger, die in ihren Schild beißen."
+ },
+ "chaturanga": {
+  "en": "The oldest known ancestor of chess, played in India around the 6th century. The name means \"four parts\": infantry, cavalry, elephants and chariots, today's pawns, knights, bishops and rooks.",
+  "text": "Der älteste bekannte Vorläufer des Schachs, um das 6. Jahrhundert in Indien gespielt. Der Name bedeutet „vier Teile“: Fußvolk, Reiterei, Elefanten und Streitwagen, die heutigen Bauern, Springer, Läufer und Türme."
+ },
+ "shatranj": {
+  "en": "Chess as the Persians and Arabs played it and brought it to Europe. The counsellor, today's queen, moved only one square diagonally, and the elephant, today's bishop, jumped two. The modern moves appeared in Spain and Italy around 1475.",
+  "text": "Das Schach der Perser und Araber, die es nach Europa brachten. Der Berater, die heutige Dame, zog nur ein Feld diagonal, und der Elefant, der heutige Läufer, sprang zwei. Die modernen Züge kamen um 1475 in Spanien und Italien auf."
+ },
+ "the-turk": {
+  "en": "The false automaton that Wolfgang von Kempelen showed at the court of Vienna in 1770. A strong player was hidden inside. It toured Europe and America until it burnt in Philadelphia in 1854.",
+  "text": "Der falsche Automat, den Wolfgang von Kempelen 1770 am Wiener Hof vorführte. Im Inneren war ein starker Spieler versteckt. Er reiste durch Europa und Amerika, bis er 1854 in Philadelphia verbrannte."
+ },
+ "regence": {
+  "en": "The Paris café that was the centre of world chess in the 18th and 19th centuries. Philidor, La Bourdonnais, Anderssen and Morphy played there.",
+  "text": "Das Pariser Café, das im 18. und 19. Jahrhundert Mittelpunkt der Schachwelt war. Dort spielten Philidor, La Bourdonnais, Anderssen und Morphy."
+ },
+ "knights-tour": {
+  "en": "A puzzle: the knight must visit the 64 squares without stepping twice on any. Leonhard Euler studied it in 1759.",
+  "text": "Eine Denkaufgabe: Der Springer soll alle 64 Felder besuchen, ohne eines zweimal zu betreten. Leonhard Euler untersuchte sie 1759."
+ },
+ "living-chess": {
+  "en": "A game with people in costume on a giant board. The best known is the one in Marostica, in Italy, every two years.",
+  "text": "Eine Partie mit kostümierten Menschen auf einem riesigen Brett. Die bekannteste findet alle zwei Jahre in Marostica in Italien statt."
+ },
+ "romantic": {
+  "en": "The style of the 19th century before Steinitz: open games, gambits and attack at any price. Refusing a sacrifice was thought cowardly.",
+  "text": "Der Stil des 19. Jahrhunderts vor Steinitz: offene Spiele, Gambits und Angriff um jeden Preis. Ein Opfer abzulehnen galt als feige."
+ },
+ "classical-school": {
+  "en": "Steinitz and Tarrasch's teaching: take the centre with pawns, gather small advantages and attack only when the position is ripe. The hypermoderns rebelled against its dogmas.",
+  "text": "Die Lehre von Steinitz und Tarrasch: das Zentrum mit Bauern besetzen, kleine Vorteile sammeln und erst angreifen, wenn die Stellung reif ist. Die Hypermodernen lehnten sich gegen ihre Dogmen auf."
+ },
+ "light-dark": {
+  "en": "The two colours of the board. The colour of a square decides which bishop can ever reach it, so a player who has lost one bishop is often weak on all the squares of its colour.",
+  "text": "Die hellen und dunklen Felder. Die Farbe eines Feldes entscheidet darüber, welcher Läufer es jemals erreichen kann; wer einen Läufer verloren hat, ist daher oft auf allen Feldern von dessen Farbe schwach.",
+  "mended": true
+ },
+ "castling-rights": {
+  "en": "The right to castle that a player keeps while neither the king nor that rook has moved. A check does not take it away: once the check is over, the king may still castle.",
+  "text": "Das Rochaderecht, das ein Spieler behält, solange weder der König noch jener Turm gezogen hat. Ein Schach nimmt es nicht: Sobald das Schach abgewehrt ist, darf der König noch rochieren."
+ },
+ "fivefold": {
+  "en": "Since 2014 the arbiter ends the game as a draw when a position has appeared five times, or after 75 moves by each side with no capture and no pawn move, even if nobody claims it.",
+  "text": "Seit 2014 beendet der Schiedsrichter die Partie remis, wenn eine Stellung fünfmal entstanden ist oder nach je 75 Zügen ohne Schlagzug und ohne Bauernzug, auch wenn niemand dies beansprucht.",
+  "mended": true
+ },
+ "fischer-clock": {
+  "en": "A clock that adds some seconds with every move, patented by Bobby Fischer in 1989. With a delay, instead, the clock waits a few seconds before it begins to run, and the seconds not used are lost.",
+  "text": "Eine Uhr, die bei jedem Zug einige Sekunden hinzufügt und die Bobby Fischer 1989 patentieren ließ. Bei einer Verzögerung dagegen wartet die Uhr einige Sekunden, bevor sie zu laufen beginnt, und die nicht genutzten Sekunden verfallen.",
+  "moves": "differ"
+ },
+ "fast-chess": {
+  "en": "Chess with little time. For FIDE a game is rapid when each player has more than ten minutes and less than sixty, and blitz when it is ten minutes or less. Bullet, with less than three, is played above all on the Internet.",
+  "text": "Schach mit wenig Zeit. Für die FIDE gilt eine Partie als Schnellschach, wenn jedem Spieler mehr als zehn und weniger als sechzig Minuten zur Verfügung stehen, und als Blitzschach, wenn es zehn Minuten oder weniger sind. Bullet mit weniger als drei Minuten wird vor allem im Internet gespielt."
+ },
+ "candidate-move": {
+  "en": "A move that deserves to be calculated. Alexander Kotov made the method famous in *Think Like a Grandmaster*: first list the candidates, then examine them one by one.",
+  "text": "Ein Zug, der durchgerechnet zu werden verdient. Alexander Kotow machte die Methode in *Think Like a Grandmaster* berühmt: zuerst die Kandidatenzüge auflisten, dann einen nach dem anderen prüfen."
+ },
+ "kotov-syndrome": {
+  "en": "Long thought over several lines that ends, for lack of time, in a move that was never examined, and is often a mistake. Kotov described it in 1971.",
+  "text": "Langes Nachdenken über mehrere Varianten, das aus Zeitmangel in einem Zug endet, der nie untersucht wurde und oft ein Fehler ist. Kotow beschrieb es 1971."
+ },
+ "plan": {
+  "en": "A purpose for the next moves, taken from what the position asks for: a weak pawn, an open file, a piece that stands badly. A plan changes when the position changes.",
+  "text": "Ein Ziel für die nächsten Züge, abgeleitet aus dem, was die Stellung verlangt: ein schwacher Bauer, eine offene Linie, eine schlecht stehende Figur. Ein Plan ändert sich, wenn sich die Stellung ändert.",
+  "mended": true
+ },
+ "main-line": {
+  "en": "In an opening, the moves most played and studied; what departs from it is a sideline. In a commented game, the moves that were really played.",
+  "text": "In einer Eröffnung die am häufigsten gespielten und untersuchten Züge; was davon abweicht, ist eine Nebenvariante. In einer kommentierten Partie die Züge, die tatsächlich gespielt wurden."
+ },
+ "move-order": {
+  "en": "The order in which moves that lead to the same position are played. It matters, because each order allows the rival different answers.",
+  "text": "Die Zugfolge, in der Züge gespielt werden, die zur selben Stellung führen. Sie ist von Bedeutung, weil jede Reihenfolge dem Gegner andere Antworten ermöglicht."
+ },
+ "repertoire": {
+  "en": "The openings a player has prepared, with White and against each first move with Black.",
+  "text": "Die Eröffnungen, die ein Spieler vorbereitet hat – mit Weiß und gegen jeden ersten Zug mit Schwarz."
+ },
+ "novelty": {
+  "en": "A move that nobody had played before in a known position. It is marked TN or N, and a good one, prepared at home, can win a game by itself.",
+  "text": "Ein Zug, den in einer bekannten Stellung noch niemand gespielt hatte. Er wird mit TN oder N gekennzeichnet, und eine gute, zu Hause vorbereitete Neuerung kann allein eine Partie entscheiden."
+ },
+ "tabia": {
+  "en": "A position of the opening that has been reached so often that the real game begins there. The word comes from Arabic: in *shatranj* the players set up such an array before they met.",
+  "text": "Eine Stellung der Eröffnung, die so oft erreicht worden ist, dass die eigentliche Partie erst dort beginnt. Das Wort stammt aus dem Arabischen: Im *Schatrandsch* bauten die Spieler eine solche Aufstellung auf, bevor sie sich trafen."
+ },
+ "waiting-move": {
+  "en": "A move that changes little and passes the turn to the rival, who may have nothing useful to do. In a position of zugzwang it wins by itself.",
+  "text": "Ein Zug, der wenig verändert und dem Gegner die Reihe überlässt, der womöglich nichts Sinnvolles zu tun hat. In einer Zugzwangstellung gewinnt er von selbst."
+ },
+ "tension": {
+  "en": "Pieces or pawns that could take each other and do not. Whoever resolves the tension usually helps the rival, so strong players keep it while it favours them.",
+  "text": "Figuren oder Bauern, die sich gegenseitig schlagen könnten und es nicht tun. Wer die Spannung auflöst, hilft meist dem Gegner, deshalb halten starke Spieler sie aufrecht, solange sie ihnen nützt."
+ },
+ "xray": {
+  "en": "The power of a rook, bishop or queen through another piece on the same line: it attacks or defends what stands behind it.",
+  "text": "Die Wirkung eines Turms, Läufers oder einer Dame durch einen anderen Stein auf derselben Wirkungslinie hindurch: Sie greift an oder verteidigt das dahinter stehende Feld bzw. den dahinter stehenden Stein.",
+  "mended": true
+ },
+ "rook-lift": {
+  "en": "A rook goes up along its own file to the third or fourth rank and from there crosses to the side of the king it wants to attack.",
+  "text": "Ein Turm zieht auf seiner eigenen Linie bis zur dritten oder vierten Reihe hinauf und wechselt von dort auf die Seite des Königs, den er angreifen will."
+ },
+ "alekhines-gun": {
+  "en": "Two rooks and the queen on one file, with the queen behind. The name comes from Alekhine's game against Nimzowitsch in San Remo in 1930, where Black was left without a move.",
+  "text": "Zwei Türme und die Dame auf einer Linie, wobei die Dame dahintersteht. Der Name stammt aus Aljechins Partie gegen Nimzowitsch in San Remo 1930, in der Schwarz ohne Zug blieb."
+ },
+ "connected-rooks": {
+  "en": "Rooks are connected when nothing stands between them on the first rank, a sign that development is over. Doubled on a file or a rank, they multiply their force.",
+  "text": "Türme sind verbunden, wenn auf der ersten Reihe nichts zwischen ihnen steht – ein Zeichen dafür, dass die Entwicklung abgeschlossen ist. Verdoppelt auf einer Linie oder einer Reihe, vervielfachen sie ihre Kraft."
+ },
+ "long-diagonal": {
+  "en": "Each of the two diagonals of eight squares, a1–h8 and h1–a8. They cross the centre, and a bishop in fianchetto stands on one of them.",
+  "text": "Jede der beiden Diagonalen mit acht Feldern, a1–h8 und h1–a8. Sie durchqueren das Zentrum, und ein Läufer im Fianchetto steht auf einer von ihnen.",
+  "mended": true
+ },
+ "double-fianchetto": {
+  "en": "The development of both bishops at b2 and g2, or at b7 and g7, so that the two aim at the centre from afar.",
+  "text": "Die Entwicklung beider Läufer nach b2 und g2 bzw. nach b7 und g7, sodass beide aus der Ferne auf das Zentrum zielen."
+ },
+ "maroczy-bind": {
+  "en": "White's pawns on e4 and c4, which keep Black from freeing the game with d5. The structure gives White space and bears the name of Géza Maróczy.",
+  "text": "Die weißen Bauern auf e4 und c4 halten Schwarz davon ab, mit d5 das Spiel zu befreien. Die Struktur verschafft Weiß Raumvorteil und trägt den Namen von Géza Maróczy.",
+  "mended": true
+ },
+ "carlsbad": {
+  "en": "The pawn structure of the exchange in the Queen's Gambit: White has no c-pawn and Black has no e-pawn. White often plays the minority attack with b4–b5, and Black attacks on the kingside. It owes its name to the tournament of Carlsbad in 1923.",
+  "text": "Die Bauernstruktur nach dem Abtausch im Damengambit: Weiß hat keinen c-Bauern und Schwarz keinen e-Bauern. Weiß spielt oft den Minoritätsangriff mit b4–b5, und Schwarz greift am Königsflügel an. Ihren Namen verdankt sie dem Turnier von Karlsbad 1923.",
+  "mended": true
+ },
+ "iqp": {
+  "en": "A pawn on d4 or d5 with no neighbours on the c and e files. It gives its owner space, open lines and an outpost in the middlegame, and becomes a weakness in the endgame.",
+  "text": "Ein Bauer auf d4 oder d5 ohne Nachbarn auf den c- und e-Linien. Er verschafft seinem Besitzer Raumvorteil, offene Linien und einen Vorposten im Mittelspiel und wird im Endspiel zur Schwäche."
+ },
+ "two-weaknesses": {
+  "en": "One weakness can usually be defended. The attacker creates a second one far from the first, and the defender, who cannot be in both places, loses one of them.",
+  "text": "Eine Schwäche lässt sich meist verteidigen. Der Angreifer schafft eine zweite, weit entfernt von der ersten, und der Verteidiger, der nicht an beiden Orten sein kann, verliert eine von ihnen."
+ },
+ "domination": {
+  "en": "To take away from an enemy piece every safe square, although it is not attacked yet.",
+  "text": "Einer feindlichen Figur jedes sichere Feld nehmen, obwohl sie noch nicht angegriffen wird.",
+  "mended": true
+ },
+ "overextension": {
+  "en": "What happens to pawns that have advanced too far for their pieces to support them: they fall, or leave behind squares that nobody can defend.",
+  "text": "Was mit Bauern geschieht, die zu weit vorgestoßen sind, als dass ihre Figuren sie noch stützen könnten: Sie fallen, oder sie hinterlassen Felder, die niemand verteidigen kann."
+ },
+ "mysterious-rook": {
+  "en": "A rook placed on a file that is still closed, so that opening it does not suit the rival. Nimzowitsch gave it the name in *My System*.",
+  "text": "Ein Turm wird auf eine noch geschlossene Linie gestellt, sodass deren Öffnung dem Gegner nicht passt. Nimzowitsch gab ihm in *Mein System* diesen Namen."
+ },
+ "artificial-castling": {
+  "en": "To bring the king to safety and the rook into play with ordinary moves when castling is no longer allowed, for instance Kf1, g3 and Kg2.",
+  "text": "Um den König in Sicherheit zu bringen und den Turm mit gewöhnlichen Zügen ins Spiel zu holen, wenn die Rochade nicht mehr erlaubt ist, zum Beispiel Kf1, g3 und Kg2."
+ },
+ "king-walk": {
+  "en": "A long journey of the king with many pieces still on the board, to flee or to attack. The most famous is that of Short against Timman in Tilburg in 1991, when the white king walked to h6 to help give mate.",
+  "text": "Ein langer Weg des Königs, während noch viele Figuren auf dem Schachbrett stehen, um zu fliehen oder anzugreifen. Der berühmteste ist der von Short gegen Timman in Tilburg 1991, als der weiße König bis h6 marschierte, um beim Mattsetzen zu helfen."
+ },
+ "trap": {
+  "en": "A move that invites a natural mistake. A good trap costs nothing if the rival does not fall into it.",
+  "text": "Ein Zug, der zu einem naheliegenden Fehler verleitet. Eine gute Falle kostet nichts, wenn der Gegner nicht hineintappt."
+ },
+ "announced-mate": {
+  "en": "In the nineteenth century a player who saw a forced mate would say it aloud: \"Mate in six\". Today it is not done.",
+  "text": "Im 19. Jahrhundert sagte ein Spieler, der ein erzwungenes Matt sah, es laut: „Matt in sechs Zügen“. Heute tut man das nicht mehr.",
+  "moves": "differ"
+ },
+ "draw-offer": {
+  "en": "The proposal to divide the point. It is made after moving and before pressing the clock; the rival may accept, refuse, or refuse simply by moving. Some tournaments forbid it before a certain move.",
+  "text": "Der Vorschlag, den Punkt zu teilen. Er wird nach dem Zug und vor dem Drücken der Uhr gemacht; der Gegner kann annehmen, ablehnen oder allein durch einen Zug ablehnen. Manche Turniere verbieten es vor einem bestimmten Zug."
+ },
+ "theoretical-draw": {
+  "en": "A position known to be drawn if both sides play well, although one of them may have more material, as rook and bishop's pawn against rook with Philidor's defence.",
+  "text": "Eine Stellung, die als Remis gilt, wenn beide Seiten gut spielen, obwohl eine von ihnen mehr Material haben kann, wie Turm und Läuferbauer gegen Turm mit Philidors Verteidigung.",
+  "mended": true
+ },
+ "tablebase": {
+  "en": "A complete list of the result of every position with few pieces, worked out backwards from mate. Those of seven pieces, finished in 2012, show wins of more than five hundred moves.",
+  "text": "Eine vollständige Liste der Ergebnisse jeder Stellung mit wenigen Steinen, rückwärts vom Matt her ausgearbeitet. Die der Siebensteiner, 2012 fertiggestellt, zeigen Gewinne von mehr als fünfhundert Zügen.",
+  "mended": true
+ },
+ "distant-opposition": {
+  "en": "The opposition of two kings with three or five squares between them, on a line or a diagonal. Whoever has it can turn it into the direct one as they approach.",
+  "text": "Die Opposition zweier Könige mit drei oder fünf Feldern zwischen ihnen, auf einer Linie oder einer Diagonale. Wer sie hat, kann sie beim Näherkommen in die direkte Opposition überführen."
+ },
+ "troitsky-line": {
+  "en": "Two knights alone cannot force mate, but they can if the rival has a pawn, because there is no stalemate then. Alexey Troitsky showed how far that pawn may have gone for the win to be certain.",
+  "text": "Zwei Springer allein können kein Matt erzwingen, mit einem gegnerischen Bauern aber schon, denn dann gibt es kein Patt. Alexey Troitsky zeigte, wie weit dieser Bauer vorgerückt sein darf, damit der Gewinn sicher ist."
+ },
+ "saavedra": {
+  "en": "The most famous underpromotion. In 1895 Father Fernando Saavedra found that White wins what had been published as a draw: the pawn must become a rook, since a queen would allow stalemate.",
+  "text": "Die berühmteste Unterverwandlung. 1895 fand Pater Fernando Saavedra, dass Weiß das, was als Remis veröffentlicht worden war, gewinnt: Der Bauer muss sich in einen Turm verwandeln, da eine Dame Patt zuließe."
+ },
+ "w-manoeuvre": {
+  "en": "In the mate with bishop and knight, the path of the knight along the edge of the board, f7–e5–d7–c5–b7, that drives the king to the corner of the bishop's colour.",
+  "text": "Beim Matt mit Läufer und Springer verläuft der Weg des Springers am Rand des Schachbretts entlang, f7–e5–d7–c5–b7, und treibt den König in die Ecke der Läuferfarbe (W-Manöver).",
+  "mended": true
+ },
+ "blind-pigs": {
+  "en": "Two rooks doubled on the seventh rank that give check after check and do not find mate. Dawid Janowski is said to have called them so. If a black rook on f8 takes the king's way out, they do see: Rg7+, Kh8, Rh7+, Kg8 and the other rook to g7 is mate.",
+  "text": "Zwei Türme, die auf der siebten Reihe verdoppelt stehen, Schach auf Schach geben und doch kein Matt finden. Dawid Janowski soll sie so genannt haben. Zieht ein schwarzer Turm auf f8 dem König den Fluchtweg freigibt...",
+  "mended": true,
+  "moves": "differ"
+ },
+ "computer-move": {
+  "en": "A strong move that a person would hardly look for, because it has no visible plan behind it.",
+  "text": "Ein starker Zug, den ein Mensch kaum finden würde, weil kein sichtbarer Plan dahintersteckt.",
+  "mended": true
+ },
+ "evaluation": {
+  "en": "The judgement of a position. Engines give it in pawns: +1.00 is about one pawn in White's favour, −1.00 in Black's. A centipawn is a hundredth part of a pawn. \"M5\" announces mate in five.",
+  "text": "Die Beurteilung einer Stellung. Engines geben sie in Bauern an: +1.00 bedeutet etwa einen Bauern Vorteil für Weiß, −1.00 einen für Schwarz. Ein Centibauer ist der hundertste Teil eines Bauern. „M5“ kündigt Matt in fünf Zügen an.",
+  "mended": true
+ },
+ "performance-rating": {
+  "en": "The rating that corresponds to the results of one tournament, whatever the player's own Elo is.",
+  "text": "Die Turnierleistung entspricht den Ergebnissen eines einzelnen Turniers, unabhängig von der eigenen Elo-Zahl des Spielers."
+ },
+ "tournament-book": {
+  "en": "A book with the games of one tournament, usually with comments. That of New York 1924, by Alekhine, and that of Zurich 1953, by Bronstein, are among the best books of chess.",
+  "text": "Ein Buch mit den Partien eines Turniers, meist mit Kommentaren. Das Turnierbuch von New York 1924 von Alekhine und das von Zürich 1953 von Bronstein gehören zu den besten Schachbüchern."
+ },
+ "woman-titles": {
+  "en": "FIDE has titles reserved for women, with lower requirements than the general ones: candidate master, FIDE master, international master and grandmaster. Women may also win the general titles, and many hold that of grandmaster.",
+  "text": "Die FIDE hat Titel, die Frauen vorbehalten sind und geringere Anforderungen stellen als die allgemeinen: Kandidatenmeisterin, FIDE-Meisterin, Internationale Meisterin und Großmeisterin der Frauen. Frauen können auch die allgemeinen Titel erringen, und viele tragen den der Großmeisterin.",
+  "mended": true
+ },
+ "chess-oscar": {
+  "en": "A yearly prize for the best player, voted by journalists of chess. It was given from 1967 to 1988 and from 1995 to 2013.",
+  "text": "Ein jährlich vergebener Preis für den besten Spieler, über den die Schachjournalisten abstimmen. Er wurde von 1967 bis 1988 und von 1995 bis 2013 verliehen."
+ },
+ "zonal": {
+  "en": "The first step of the old cycle of the world championship: the best of each zone of FIDE went on to the Interzonal.",
+  "text": "Der erste Schritt im alten Zyklus der Weltmeisterschaft: Die Besten jeder Zone der FIDE zogen ins Interzonenturnier ein."
+ },
+ "world-cup": {
+  "en": "A knockout tournament of many players, held every two years since 2005. The first places give the right to play in the Candidates.",
+  "text": "Ein K.-o.-Turnier mit vielen Teilnehmern, das seit 2005 alle zwei Jahre ausgetragen wird. Die ersten Plätze berechtigen zur Teilnahme am Kandidatenturnier.",
+  "moves": "differ"
+ },
+ "board-order": {
+  "en": "In team chess each player sits at a numbered board, in order of strength: the best plays on the first.",
+  "text": "Im Mannschaftsschach sitzt jeder Spieler an einem nummerierten Brett, geordnet nach Spielstärke: Der Beste spielt am ersten Brett."
+ },
+ "bughouse": {
+  "en": "A game for two pairs and two boards. What one captures is given to the partner, who may drop it on the other board in place of a move.",
+  "text": "Ein Spiel für zwei Paare und zwei Schachbretter. Was der eine schlägt, erhält der Partner, der die Figur auf dem anderen Schachbrett anstelle eines Zuges einsetzen darf."
+ },
+ "variant": {
+  "en": "Any game made from chess by changing the pieces, the board or a rule. The problems with such pieces are called fairy chess.",
+  "text": "Jede Schachvariante entsteht aus dem Schach durch Veränderung der Figuren, des Schachbretts oder einer Regel. Aufgaben mit solchen Figuren heißen Märchenschach."
+ },
+ "shogi-xiangqi": {
+  "en": "The chess of China and that of Japan, relatives of ours. In xiangqi the pieces stand on the points where lines cross and a river divides the board; in shogi the pieces captured return to the board on the side of whoever took them.",
+  "text": "Das Schach Chinas und das Japans, unsere Verwandten. Im Xiangqi stehen die Figuren auf den Punkten, an denen sich die Linien kreuzen, und ein Fluss teilt das Brett; im Shogi kehren die geschlagenen Steine auf der Seite dessen, der sie geschlagen hat, auf das Brett zurück.",
+  "mended": true
+ },
+ "mansuba": {
+  "en": "An arranged position of medieval Arabic chess with a task to solve, forerunner of today's problems and studies. The most famous is that of Dilaram.",
+  "text": "Eine arrangierte Stellung des mittelalterlichen arabischen Schachs mit einer zu lösenden Aufgabe, Vorläufer der heutigen Schachprobleme und Studien. Die berühmteste ist die Mansube von Dilaram.",
+  "mended": true
+ },
+ "gottingen": {
+  "en": "A Latin text of about 1500, one of the first about chess with the modern queen and bishop. It holds twelve openings and thirty problems.",
+  "text": "Ein lateinischer Text aus der Zeit um 1500, einer der ersten über das Schachspiel mit der modernen Dame und dem modernen Läufer. Er enthält zwölf Eröffnungen und dreißig Aufgaben.",
+  "mended": true
+ },
+ "libro-juegos": {
+  "en": "The manuscript that Alfonso X of Castile had made in Seville in 1283, with more than a hundred chess problems and beautiful miniatures. It is kept in the monastery of El Escorial.",
+  "text": "Die Handschrift, die Alfons X. von Kastilien 1283 in Sevilla anfertigen ließ, mit mehr als hundert Schachproblemen und prächtigen Miniaturen. Sie wird im Kloster El Escorial aufbewahrt."
+ },
+ "soviet-school": {
+  "en": "The way of preparing and playing that dominated chess from 1945 to 1991: systematic study of openings, analysis of one's own games, physical training and the search for active play with Black too. Botvinnik was its model.",
+  "text": "Die Art der Vorbereitung und Spielweise, die das Schach von 1945 bis 1991 beherrschte: systematisches Studium der Eröffnungen, Analyse der eigenen Partien, körperliches Training und das Streben nach aktivem Spiel auch mit Schwarz. Botwinnik war ihr Vorbild.",
+  "mended": true
+ },
+ "analysis": {
+  "en": "The search for the best moves in a position without playing them in a game: at home, with the rival afterwards, or with an engine.",
+  "text": "Die Suche nach den besten Zügen in einer Stellung, ohne sie in einer Partie zu spielen: zu Hause, nachträglich mit dem Gegner oder mit einer Engine."
+ },
+ "visualisation": {
+  "en": "To see in the mind the position after several moves. To calculate is to go through the lines in that way, move by move, and to judge where they end.",
+  "text": "Sich die Stellung nach mehreren Zügen im Geiste vorzustellen. Berechnen heißt, die Varianten auf diese Weise Zug für Zug durchzugehen und zu beurteilen, wo sie enden."
+ },
+ "intuition": {
+  "en": "To know what a position asks for without calculating it, thanks to the many patterns that experience has left in the memory.",
+  "text": "Zu wissen, was eine Stellung verlangt, ohne sie zu berechnen – dank der vielen Muster, die die Erfahrung im Gedächtnis hinterlassen hat."
+ },
+ "k-factor": {
+  "en": "The K-factor says how much one result can change the Elo. For FIDE it is 40 for whoever begins, 20 later and 10 once 2400 has been reached.",
+  "text": "Der K-Faktor gibt an, wie stark ein Ergebnis die Elo-Zahl verändern kann. Bei der FIDE beträgt er 40 für neue Spieler (bis 30 gewertete Partien), danach 20 und 10, sobald 2400 erreicht ist.",
+  "mended": true
  },
  "open-games": {
   "en": "Those that begin 1.e4 e5. The oldest: they were nearly all that was played until the end of the 19th century, and they lead to quick development and open lines.",
@@ -726,6 +1282,155 @@
  "bird": {
   "en": "The Dutch Defence with a move more. Henry Bird played it for decades.",
   "text": "Die Holländische Verteidigung mit einem Zug mehr. Henry Bird spielte sie jahrzehntelang."
+ },
+ "orangutan": {
+  "en": "White gains space on the queenside and prepares Bb2. Tartakower played it in New York in 1924 after a visit to the zoo, and named it for an orangutan called Susan.",
+  "text": "Weiß gewinnt Raum am Damenflügel und bereitet Bb2 vor. Tartakower spielte sie 1924 in New York nach einem Zoobesuch und benannte sie nach einem Orang-Utan namens Susan."
+ },
+ "bogo-indian": {
+  "en": "The check that Black gives when White avoids the Nimzo-Indian with 3.Nf3. It bears the name of Efim Bogoljubow. Black exchanges a bishop and castles at once.",
+  "text": "Das Schach, das Schwarz gibt, wenn Weiß mit 3.Nf3 die Nimzoindische Verteidigung vermeidet. Sie trägt den Namen von Efim Bogoljubow. Schwarz tauscht einen Läufer und rochiert sofort."
+ },
+ "indian-defences": {
+  "en": "The family of answers that begin with 1.d4 Nf6: Black controls e4 with the knight and does not say yet where the pawns go. King's Indian, Queen's Indian, Nimzo-Indian, Grünfeld and Benoni belong to it.",
+  "text": "Die Familie der Antworten, die mit 1.d4 Nf6 beginnen: Schwarz kontrolliert e4 mit dem Springer und legt die Bauern noch nicht fest. Dazu gehören Königsindisch, Damenindisch, Nimzoindisch, Grünfeld und Benoni."
+ },
+ "allgaier": {
+  "en": "A wild line of the King's Gambit: the knight goes to g5 and will be given up on f7. Johann Allgaier, who taught chess in Vienna, printed it in 1819. Grau used it to explain what a sacrifice costs.",
+  "text": "Ein wildes Abspiel des Königsgambits: Der Springer geht nach g5 und wird auf f7 geopfert. Johann Allgaier, der in Wien Schach lehrte, veröffentlichte es 1819. Grau erklärte daran, was ein Opfer kostet."
+ },
+ "blackmar-diemer": {
+  "en": "White gives a pawn against 1...d5 to open the f-file and attack as in the King's Gambit. Masters hardly trust it, and in fast games it is feared.",
+  "text": "Weiß gibt gegen 1...d5 einen Bauern, um die f-Linie zu öffnen und wie im Königsgambit anzugreifen. Meister trauen ihm kaum, in schnellen Partien ist es gefürchtet."
+ },
+ "falkbeer": {
+  "en": "An answer to the King's Gambit in its own spirit: Black offers a pawn to open lines and hold White back with a pawn on e4. Ernst Falkbeer analysed it about 1850.",
+  "text": "Eine Antwort auf das Königsgambit in dessen eigenem Geist: Schwarz opfert einen Bauern, um Linien zu öffnen und Weiß mit einem Bauern auf e4 zurückzuhalten. Ernst Falkbeer analysierte es um 1850."
+ },
+ "cunningham": {
+  "en": "In the King's Gambit, the bishop goes to e7 to give check on h4 and trouble the white king before it castles.",
+  "text": "Im Königsgambit zieht der Läufer nach e7, um auf h4 Schach zu geben und den weißen König zu beunruhigen, bevor dieser rochiert."
+ },
+ "latvian": {
+  "en": "Black answers the attack on e5 with one of his own. It is risky, and the players of Riga, led by Kārlis Bētiņš, studied it for years.",
+  "text": "Schwarz beantwortet den Angriff auf e5 mit einem eigenen. Es ist riskant, und die Spieler aus Riga, angeführt von Kārlis Bētiņš, haben es jahrelang studiert.",
+  "mended": true
+ },
+ "ponziani": {
+  "en": "White prepares d4 with a pawn. It is one of the oldest openings, already in the manuscripts of about 1500, and lets Black equalise with 3...d5 or 3...Nf6.",
+  "text": "Weiß bereitet mit einem Bauernzug d4 vor. Die Eröffnung gehört zu den ältesten überhaupt, sie findet sich bereits in den Handschriften um 1500, und Schwarz kann mit 3...d5 oder 3...Sf6 ausgleichen.",
+  "mended": true,
+  "moves": "differ"
+ },
+ "max-lange": {
+  "en": "A sharp line of the Italian Game and the Two Knights. White advances e5 with the king already castled, and both sides attack.",
+  "text": "Eine scharfe Variante der Italienischen Partie und des Zweispringerspiels. Weiß stößt mit bereits rochiertem König nach e5 vor, und beide Seiten greifen an."
+ },
+ "goring": {
+  "en": "In the Scotch Game, White gives one or two pawns for a quick development.",
+  "text": "In der Schottischen Partie opfert Weiß ein oder zwei Bauern für eine schnelle Entwicklung.",
+  "mended": true
+ },
+ "from": {
+  "en": "A pawn against Bird's Opening for quick play against the white king, weakened by its first move. It bears the name of the Dane Martin Severin From.",
+  "text": "Ein Bauernopfer gegen die Bird-Eröffnung für schnelles Spiel gegen den durch den ersten Zug geschwächten weißen König. Es trägt den Namen des Dänen Martin Severin From."
+ },
+ "englund": {
+  "en": "Black gives a pawn at once against 1.d4. It is not sound, and lives on a trap: whoever defends the pawn carelessly with the bishop may lose the queen or be mated.",
+  "text": "Schwarz gibt gegen 1.d4 sofort einen Bauern her. Das ist nicht solide und lebt von einer Falle: Wer den Bauern sorglos mit dem Läufer verteidigt, kann die Dame verlieren oder matt gesetzt werden."
+ },
+ "wing-gambit": {
+  "en": "White offers the b-pawn to draw Black's c-pawn away and occupy the centre with d4.",
+  "text": "Weiß bietet den b-Bauern an, um den schwarzen c-Bauern vom Zentrum abzulenken und mit d4 das Zentrum zu besetzen."
+ },
+ "alapin": {
+  "en": "White prepares d4 against the Sicilian with a pawn, avoids its long theory and is content with open play and a pawn that may be left isolated.",
+  "text": "Weiß bereitet mit einem Bauern d4 gegen die Sizilianische Verteidigung vor, umgeht deren lange Theorie und begnügt sich mit offenem Spiel und einem Bauern, der möglicherweise isoliert zurückbleibt."
+ },
+ "closed-sicilian": {
+  "en": "White leaves the centre closed, puts the bishop on g2 and prepares f4 with an attack on the king. Smyslov and Spassky played it with success.",
+  "text": "Weiß hält das Zentrum geschlossen, stellt den Läufer nach g2 und bereitet mit f4 einen Angriff auf den König vor. Smyslow und Spasski spielten ihn mit Erfolg.",
+  "mended": true
+ },
+ "taimanov": {
+  "en": "A flexible set-up of the Sicilian with a pawn on e6 and the queen on c7. With 4...Nc6 it is the Taimanov, with 4...a6 the Kan; both go back to Louis Paulsen.",
+  "text": "Ein flexibler Aufbau des Sizilianers mit einem Bauern auf e6 und der Dame auf c7. Mit 4...Sc6 ist es die Taimanow-Variante, mit 4...a6 die Kan-Variante; beide gehen auf Louis Paulsen zurück.",
+  "mended": true,
+  "moves": "differ"
+ },
+ "accelerated-dragon": {
+  "en": "Black plays the bishop to g7 without d6, to be able to push d5 in one move. White's most serious answer is the Maróczy Bind.",
+  "text": "Schwarz stellt den Läufer ohne d6 nach g7, um d5 in einem Zug spielen zu können. Die ernsthafteste Antwort von Weiß ist das Maróczy-Bind.",
+  "mended": true
+ },
+ "exchange-spanish": {
+  "en": "White doubles Black's pawns at the price of the bishop. If all the pieces were exchanged, White's majority on the kingside would win. Lasker used it to beat Capablanca in 1914, and Fischer brought it back.",
+  "text": "Weiß verdoppelt die schwarzen Bauern auf Kosten des Läufers. Würden alle Figuren abgetauscht, gewänne die weiße Mehrheit am Königsflügel. Lasker setzte sie 1914 gegen Capablanca ein und Fischer holte sie wieder hervor.",
+  "mended": true
+ },
+ "modern-defence": {
+  "en": "Black develops the bishop to g7 at once and lets White take the centre, to attack it later. It is close to the Pirc, but keeps the knight for later.",
+  "text": "Schwarz entwickelt den Läufer sofort nach g7 und überlässt Weiß das Zentrum, um es später anzugreifen. Die Eröffnung steht der Pirc-Verteidigung nahe, spart sich den Springer aber für später auf."
+ },
+ "owen": {
+  "en": "Black aims at e4 with the bishop from b7. The reverend John Owen beat Morphy with it in 1858.",
+  "text": "Schwarz visiert mit dem Läufer von b7 aus e4 an. Der Reverend John Owen besiegte Morphy 1858 damit."
+ },
+ "nimzowitsch-defence": {
+  "en": "A knight before any pawn, in the hypermodern way: Black provokes White's pawns and then attacks them.",
+  "text": "Ein Springerzug, bevor irgendein Bauer gezogen wird, ganz im hypermodernen Stil: Schwarz provoziert die weißen Bauern und greift sie dann an.",
+  "mended": true
+ },
+ "panov": {
+  "en": "A line of the Caro–Kann that leads to open play with an isolated pawn on d4, more like a Queen's Gambit than its own opening.",
+  "text": "Eine Variante des Caro-Kann, die zu offenem Spiel mit einem isolierten Bauern auf d4 führt – eher wie ein Damengambit als wie die eigene Eröffnung."
+ },
+ "chigorin-defence": {
+  "en": "Against the Queen's Gambit, Black prefers active pieces to a solid centre, and is ready to give a bishop for a knight.",
+  "text": "Gegen das Damengambit zieht Schwarz aktive Figuren einem soliden Zentrum vor und ist bereit, einen Läufer für einen Springer zu geben."
+ },
+ "cambridge-springs": {
+  "en": "The queen goes to a5 to press on the pinned knight and on the bishop at g5. It takes its name from the tournament of 1904 in Pennsylvania.",
+  "text": "Die Dame zieht nach a5, um Druck auf den gefesselten Springer und den Läufer auf g5 auszuüben. Ihren Namen verdankt sie dem Turnier von 1904 in Pennsylvania."
+ },
+ "meran": {
+  "en": "The sharpest line of the Semi-Slav. Black takes on c4 and expands with b5. Rubinstein brought it to light in Merano in 1924.",
+  "text": "Die schärfste Variante des Halbslawischen. Schwarz nimmt auf c4 und baut mit b5 aus. Rubinstein brachte sie 1924 in Meran ans Licht.",
+  "mended": true
+ },
+ "colle": {
+  "en": "A quiet set-up that prepares e4 with every piece in its place. The Belgian Edgard Colle won many games with it in the 1920s.",
+  "text": "Ein ruhiger Aufbau, bei dem alle Figuren auf ihrem Platz stehen und der e4 vorbereitet. Der Belgier Edgard Colle gewann damit in den 1920er-Jahren viele Partien.",
+  "mended": true
+ },
+ "torre-attack": {
+  "en": "White develops the bishop to g5 before e3. The Mexican Carlos Torre used it in 1925 to beat Lasker with a famous windmill.",
+  "text": "Weiß entwickelt den Läufer nach g5 vor e3. Der Mexikaner Carlos Torre nutzte dies 1925, um Lasker mit einer berühmten Windmühle zu schlagen.",
+  "mended": true
+ },
+ "veresov": {
+  "en": "A knight on c3 in front of the c-pawn, with the idea of playing e4 soon.",
+  "text": "Ein Springer auf c3 vor dem c-Bauern, mit der Idee, bald e4 zu spielen."
+ },
+ "stonewall": {
+  "en": "A wall of pawns on d5, e6, f5 and c6, or the same with White. It holds e4 firmly, at the price of a hole on e5 and a bad bishop on c8.",
+  "text": "Eine Bauernmauer auf d5, e6, f5 und c6, oder dasselbe mit Weiß. Sie hält e4 fest, um den Preis eines Lochs auf e5 und eines schlechten Läufers auf c8."
+ },
+ "old-indian": {
+  "en": "The older sister of the King's Indian: the bishop goes to e7 and not to g7.",
+  "text": "Die ältere Schwester der Königsindischen Verteidigung: Der Läufer geht nach e7 und nicht nach g7."
+ },
+ "larsen-opening": {
+  "en": "The bishop looks at the centre from b2. Bent Larsen played it often, also in the game of 17 moves that he lost to Spassky in Belgrade in 1970.",
+  "text": "Der Läufer blickt von b2 aus ins Zentrum. Bent Larsen spielte sie oft, auch in der Partie über 17 Züge, die er 1970 in Belgrad gegen Spasski verlor."
+ },
+ "grob": {
+  "en": "The Swiss Henri Grob played this strange first move in thousands of games by correspondence. It weakens White's own king.",
+  "text": "Der Schweizer Henri Grob spielte diesen seltsamen ersten Zug in Tausenden von Fernpartien. Er schwächt Weiß' eigenen König."
+ },
+ "samisch-variation": {
+  "en": "In the King's Indian, White supports e4 with a pawn on f3, often castles long and attacks with g4 and h4. A line of the Nimzo-Indian with 4.a3 has the same name.",
+  "text": "Im Königsindischen stützt Weiß e4 mit einem Bauern auf f3, rochiert oft lang und greift mit g4 und h4 an. Eine Variante des Nimzo-Indischen mit 4.a3 trägt denselben Namen."
  },
  "elephant-trap": {
   "en": "In the Queen's Gambit Declined White believes that the pinned knight on f6 cannot move and wins a pawn. It can: the bishop on b4 gives check and Black ends up a piece ahead.",

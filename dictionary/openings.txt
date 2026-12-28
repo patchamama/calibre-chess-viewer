@@ -153,6 +153,135 @@ board: start Nf3 d5 c4
 @bird | opening | Bird's Opening | apertura Bird | Bird-Eröffnung
 The Dutch Defence with a move more. Henry Bird played it for decades.
 board: start f4
+@orangutan | opening | Orangutan; Sokolsky Opening; Polish Opening | apertura Orangután; apertura Sokolsky; apertura polaca | Orang-Utan-Eröffnung; Sokolski-Eröffnung; Polnische Eröffnung
+White gains space on the queenside and prepares Bb2. Tartakower played it in New York in 1924 after a visit to the zoo, and named it for an orangutan called Susan.
+board: start 1.b4
+@bogo-indian | opening | Bogo-Indian Defence | defensa bogoindia | Bogo-Indische Verteidigung
+The check that Black gives when White avoids the Nimzo-Indian with 3.Nf3. It bears the name of Efim Bogoljubow. Black exchanges a bishop and castles at once.
+board: start 1.d4 Nf6 2.c4 e6 3.Nf3 Bb4+
+@indian-defences | opening | Indian defences; Indian defence | defensas indias; defensa india | indische Verteidigungen; indische Verteidigung
+The family of answers that begin with 1.d4 Nf6: Black controls e4 with the knight and does not say yet where the pawns go. King's Indian, Queen's Indian, Nimzo-Indian, Grünfeld and Benoni belong to it.
+board: start 1.d4 Nf6
+@allgaier | opening | Allgaier Gambit | gambito Allgaier | Allgaier-Gambit
+A wild line of the King's Gambit: the knight goes to g5 and will be given up on f7. Johann Allgaier, who taught chess in Vienna, printed it in 1819. Grau used it to explain what a sacrifice costs.
+board: start 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ng5
+@blackmar-diemer | opening | Blackmar–Diemer Gambit; Blackmar-Diemer Gambit | gambito Blackmar-Diemer | Blackmar-Diemer-Gambit
+White gives a pawn against 1...d5 to open the f-file and attack as in the King's Gambit. Masters hardly trust it, and in fast games it is feared.
+board: start 1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3 exf3 5.Nxf3
+@falkbeer | opening | Falkbeer Countergambit | contragambito Falkbeer | Falkbeer-Gegengambit
+An answer to the King's Gambit in its own spirit: Black offers a pawn to open lines and hold White back with a pawn on e4. Ernst Falkbeer analysed it about 1850.
+board: start 1.e4 e5 2.f4 d5
+play: 3.exd5 e4
+@cunningham | opening | Cunningham Defence | defensa Cunningham | Cunningham-Gambit
+In the King's Gambit, the bishop goes to e7 to give check on h4 and trouble the white king before it castles.
+board: start 1.e4 e5 2.f4 exf4 3.Nf3 Be7
+play: 4.Bc4 Bh4+ 5.Kf1
+@latvian | opening | Latvian Gambit | gambito letón | Lettisches Gambit
+Black answers the attack on e5 with one of his own. It is risky, and the players of Riga, led by Kārlis Bētiņš, studied it for years.
+board: start 1.e4 e5 2.Nf3 f5
+play: 3.Nxe5 Qf6 4.d4 d6 5.Nc4 fxe4
+@ponziani | opening | Ponziani Opening | apertura Ponziani | Ponziani-Eröffnung
+White prepares d4 with a pawn. It is one of the oldest openings, already in the manuscripts of about 1500, and lets Black equalise with 3...d5 or 3...Nf6.
+board: start 1.e4 e5 2.Nf3 Nc6 3.c3
+play: 3...Nf6 4.d4 Nxe4 5.d5 Ne7 6.Nxe5
+@max-lange | opening | Max Lange Attack | ataque Max Lange | Max-Lange-Angriff
+A sharp line of the Italian Game and the Two Knights. White advances e5 with the king already castled, and both sides attack.
+board: start 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O Bc5 6.e5
+play: 6...d5 7.exf6 dxc4 8.Re1+ Be6 9.Ng5
+@goring | opening | Göring Gambit | gambito Göring | Göring-Gambit
+In the Scotch Game, White gives one or two pawns for a quick development.
+board: start 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3
+play: 4...dxc3 5.Nxc3
+@from | opening | From's Gambit | gambito From | Froms Gambit
+A pawn against Bird's Opening for quick play against the white king, weakened by its first move. It bears the name of the Dane Martin Severin From.
+board: start 1.f4 e5
+play: 2.fxe5 d6 3.exd6 Bxd6
+@englund | opening | Englund Gambit | gambito Englund | Englund-Gambit
+Black gives a pawn at once against 1.d4. It is not sound, and lives on a trap: whoever defends the pawn carelessly with the bishop may lose the queen or be mated.
+board: start 1.d4 e5
+play: 2.dxe5 Nc6 3.Nf3 Qe7
+@wing-gambit | opening | Wing Gambit | gambito del ala; gambito de flanco | Flügelgambit
+White offers the b-pawn to draw Black's c-pawn away and occupy the centre with d4.
+board: start 1.e4 c5 2.b4
+play: 2...cxb4 3.a3 d5
+@alapin | opening | Alapin Variation | variante Alapin | Alapin-Variante
+White prepares d4 against the Sicilian with a pawn, avoids its long theory and is content with open play and a pawn that may be left isolated.
+board: start 1.e4 c5 2.c3
+play: 2...d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3
+@closed-sicilian | opening | Closed Sicilian | siciliana cerrada | Geschlossener Sizilianer
+White leaves the centre closed, puts the bishop on g2 and prepares f4 with an attack on the king. Smyslov and Spassky played it with success.
+board: start 1.e4 c5 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 5.d3 d6
+@taimanov | opening | Taimanov Variation; Paulsen Variation; Kan Variation | variante Taimánov; variante Paulsen; variante Kan | Taimanow-Variante; Paulsen-Variante; Kan-Variante
+A flexible set-up of the Sicilian with a pawn on e6 and the queen on c7. With 4...Nc6 it is the Taimanov, with 4...a6 the Kan; both go back to Louis Paulsen.
+board: start 1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 Nc6
+play: 5.Nc3 Qc7 6.Be3 a6
+@accelerated-dragon | opening | Accelerated Dragon | dragón acelerado | Beschleunigter Drache
+Black plays the bishop to g7 without d6, to be able to push d5 in one move. White's most serious answer is the Maróczy Bind.
+board: start 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6
+play: 5.Nc3 Bg7 6.Be3 Nf6 7.Bc4 O-O
+@exchange-spanish | opening | Exchange Variation of the Ruy Lopez | variante del cambio de la española; variante de cambio | Abtauschvariante der Spanischen Partie
+White doubles Black's pawns at the price of the bishop. If all the pieces were exchanged, White's majority on the kingside would win. Lasker used it to beat Capablanca in 1914, and Fischer brought it back.
+board: start 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6
+play: 5.O-O f6 6.d4
+@modern-defence | opening | Modern Defence; Robatsch Defence | defensa moderna; defensa Robatsch | Moderne Verteidigung; Robatsch-Verteidigung
+Black develops the bishop to g7 at once and lets White take the centre, to attack it later. It is close to the Pirc, but keeps the knight for later.
+board: start 1.e4 g6 2.d4 Bg7
+play: 3.Nc3 d6 4.Be3 a6
+@owen | opening | Owen's Defence | defensa Owen | Owen-Verteidigung
+Black aims at e4 with the bishop from b7. The reverend John Owen beat Morphy with it in 1858.
+board: start 1.e4 b6
+play: 2.d4 Bb7 3.Bd3 e6
+@nimzowitsch-defence | opening | Nimzowitsch Defence | defensa Nimzowitsch | Nimzowitsch-Verteidigung
+A knight before any pawn, in the hypermodern way: Black provokes White's pawns and then attacks them.
+board: start 1.e4 Nc6
+play: 2.d4 d5 3.e5 Bf5
+@panov | opening | Panov Attack | ataque Panov; ataque Panov-Botvinnik | Panow-Angriff
+A line of the Caro–Kann that leads to open play with an isolated pawn on d4, more like a Queen's Gambit than its own opening.
+board: start 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4
+play: 4...Nf6 5.Nc3 e6 6.Nf3
+@chigorin-defence | opening | Chigorin Defence | defensa Chigorín | Tschigorin-Verteidigung
+Against the Queen's Gambit, Black prefers active pieces to a solid centre, and is ready to give a bishop for a knight.
+board: start 1.d4 d5 2.c4 Nc6
+play: 3.Nc3 dxc4 4.Nf3 Nf6
+@cambridge-springs | opening | Cambridge Springs Defence | defensa Cambridge Springs | Cambridge-Springs-Verteidigung
+The queen goes to a5 to press on the pinned knight and on the bishop at g5. It takes its name from the tournament of 1904 in Pennsylvania.
+board: start 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.e3 c6 6.Nf3 Qa5
+play: 7.Nd2 Bb4
+@meran | opening | Meran Variation | variante Merano | Meraner Variante
+The sharpest line of the Semi-Slav. Black takes on c4 and expands with b5. Rubinstein brought it to light in Merano in 1924.
+board: start 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5
+play: 8.Bd3 a6
+@colle | opening | Colle System | sistema Colle | Colle-System
+A quiet set-up that prepares e4 with every piece in its place. The Belgian Edgard Colle won many games with it in the 1920s.
+board: start 1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 c5 5.c3
+play: 5...Nc6 6.Nbd2 Bd6 7.O-O O-O
+@torre-attack | opening | Torre Attack | ataque Torre | Torre-Angriff
+White develops the bishop to g5 before e3. The Mexican Carlos Torre used it in 1925 to beat Lasker with a famous windmill.
+board: start 1.d4 Nf6 2.Nf3 e6 3.Bg5
+play: 3...c5 4.e3
+@veresov | opening | Richter–Veresov Attack | ataque Richter-Veresov | Richter-Weressow-Angriff
+A knight on c3 in front of the c-pawn, with the idea of playing e4 soon.
+board: start 1.d4 d5 2.Nc3 Nf6 3.Bg5
+play: 3...Nbd7 4.f3 c6 5.e4
+@stonewall | opening | Stonewall | muro de piedra; stonewall | Stonewall
+A wall of pawns on d5, e6, f5 and c6, or the same with White. It holds e4 firmly, at the price of a hole on e5 and a bad bishop on c8.
+board: start 1.d4 f5 2.g3 Nf6 3.Bg2 e6 4.Nf3 d5 5.O-O Bd6 6.c4 c6
+@old-indian | opening | Old Indian Defence | defensa india antigua | Altindische Verteidigung
+The older sister of the King's Indian: the bishop goes to e7 and not to g7.
+board: start 1.d4 Nf6 2.c4 d6 3.Nc3 e5
+play: 4.Nf3 Nbd7 5.e4 Be7
+@larsen-opening | opening | Nimzowitsch–Larsen Attack; Larsen's Opening | apertura Larsen; ataque Nimzowitsch-Larsen | Larsen-Eröffnung; Nimzowitsch-Larsen-Angriff
+The bishop looks at the centre from b2. Bent Larsen played it often, also in the game of 17 moves that he lost to Spassky in Belgrade in 1970.
+board: start 1.b3
+play: 1...e5 2.Bb2 Nc6 3.e3
+@grob | opening | Grob's Attack | ataque Grob | Grobs Angriff
+The Swiss Henri Grob played this strange first move in thousands of games by correspondence. It weakens White's own king.
+board: start 1.g4
+play: 1...d5 2.Bg2 c6
+@samisch-variation | opening | Sämisch Variation | variante Sämisch | Sämisch-Variante
+In the King's Indian, White supports e4 with a pawn on f3, often castles long and attacks with g4 and h4. A line of the Nimzo-Indian with 4.a3 has the same name.
+board: start 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3
+play: 5...O-O 6.Be3 e5 7.d5
 @elephant-trap | trap | Elephant Trap | celada del elefante | Elefantenfalle
 In the Queen's Gambit Declined White believes that the pinned knight on f6 cannot move and wins a pawn. It can: the bishop on b4 gives check and Black ends up a piece ahead.
 board: start d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5

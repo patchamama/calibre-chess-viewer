@@ -11,13 +11,14 @@ const { DICTIONARY_URL: url, DICTIONARY_KEY: key, DICTIONARY_WRITER: writer, DIC
 const NAMES = { es: 'neutral, professional Spanish', de: 'German' }
 const all = entriesOf('dictionary')
 const ask = async (model, system, user) => {
-  for (let i = 0; i < 5; i++) {
+  // A server that is full is asked again, later and later, for about two hours.
+  for (let i = 0; i < 30; i++) {
     try {
       const r = await fetch(`${url}/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(120_000), headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
         body: JSON.stringify({ model, temperature: 0, ...(/glm/.test(model) ? { chat_template_kwargs: { thinking: false, enable_thinking: false } } : { reasoning_effort: 'none' }), messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) })
       if (!r.ok) throw new Error(String(r.status))
       return (await r.json()).choices[0].message.content.trim()
-    } catch { await new Promise((s) => setTimeout(s, 1500 * 2 ** i)) }
+    } catch { await new Promise((s) => setTimeout(s, Math.min(300_000, 1500 * 2 ** i) * (1 + Math.random() / 4))) }
   }
   throw new Error('No answer')
 }

@@ -1,0 +1,486 @@
+# id | French; other names
+# The next lines are what a word means word for word: "language word = in English | in Spanish | in German". A dash: nothing to say in that language.
+board | échiquier
+es tablero = board, plank | — | Brett, Tafel
+de Schachbrett = chess board | tablero de ajedrez | —
+fr échiquier = from *échecs*, chess | de *échecs*, ajedrez | von *échecs*, Schach
+file | colonne; colonne ouverte; colonne semi-ouverte
+es columna = column | — | Säule
+de Linie = line | línea | —
+fr colonne = column | columna | Säule
+rank | rangée; traverse
+es fila = row | — | Reihe
+de Reihe = row | hilera | —
+diagonal | diagonale
+centre | centre
+king | roi
+es rey = king | — | König
+de König = king | rey | —
+fr roi = king | rey | König
+queen | dame; reine
+es dama = lady | — | Dame
+de Dame = lady | dama | —
+fr dame = lady | dama | Dame
+rook | tour
+en rook = from Persian *rukh*, the war chariot | del persa *rukh*, el carro de guerra | vom persischen *ruch*, dem Streitwagen
+es torre = tower | — | Turm
+de Turm = tower | torre | —
+fr tour = tower | torre | Turm
+bishop | fou
+en bishop = bishop of the Church | obispo | Bischof
+es alfil = from Arabic *al-fil*, the elephant | del árabe *al-fil*, el elefante | vom arabischen *al-fil*, dem Elefanten
+de Läufer = runner | corredor | —
+fr fou = jester, madman | bufón, loco | Narr
+knight | cavalier
+en knight = knight in armour | caballero con armadura | Ritter
+es caballo = horse | — | Pferd
+de Springer = jumper | saltador | —
+fr cavalier = horseman | jinete | Reiter
+pawn | pion
+en pawn = from Latin *pedo*, foot soldier | del latín *pedo*, soldado de a pie | vom lateinischen *pedo*, Fußsoldat
+es peón = foot soldier, labourer | — | Fußsoldat, Tagelöhner
+de Bauer = farmer | campesino | —
+fr pion = foot soldier | soldado de a pie | Fußsoldat
+exchange-values | valeur des pièces
+castling | roque; petit roque; grand roque
+en castling = from *castle*, the old name of the rook | de *castle*, castillo, viejo nombre de la torre | von *castle*, Burg, einem alten Namen des Turms
+es enroque = from *roque*, the old name of the rook | — | von *roque*, einem alten Namen des Turms
+de Rochade = from *Roch*, the old name of the rook | de *Roch*, viejo nombre de la torre | —
+en-passant | en passant; prise en passant
+fr en passant = in passing | al paso | im Vorübergehen
+promotion | promotion
+de Umwandlung = transformation | transformación | —
+underpromotion | sous-promotion
+check | échec
+en check = from Persian *shah*, king | del persa *shah*, rey | vom persischen *Schah*, König
+es jaque = from Persian *shah*, king | — | vom persischen *Schah*, König
+checkmate | échec et mat; mat
+en checkmate = from Persian *shah mat*, the king is helpless | del persa *shah mat*, el rey está indefenso | vom persischen *schah mat*, der König ist hilflos
+stalemate | pat
+es ahogado = drowned, smothered | — | erstickt, ertrunken
+draw | partie nulle; nulle
+es tablas = boards | — | Bretter
+de Remis = from French *remis*, put back | del francés *remis*, devuelto a su sitio | —
+fr nulle = null, void | nula | ungültig, null
+threefold | triple répétition; répétition de position
+fifty | règle des cinquante coups
+perpetual | échec perpétuel
+de Dauerschach = lasting check | jaque duradero | —
+resign | abandon
+es abandono = giving up | — | Aufgabe, Verlassen
+touch-move | pièce touchée, pièce jouée; pièce touchée
+es pieza tocada, pieza jugada = a piece touched is a piece played | — | berührte Figur, gespielte Figur
+de berührt, geführt = touched, led | tocada, conducida | —
+adoube | j'adoube
+fr j'adoube = I adjust; the old verb for dubbing a knight | compongo; el viejo verbo de armar caballero | ich rücke zurecht; das alte Wort für den Ritterschlag
+opening-phase | ouverture
+middlegame | milieu de partie
+endgame-phase | finale
+minor-major | pièce mineure; pièce majeure; pièce légère; pièce lourde
+de Leichtfigur = light piece | pieza ligera | —
+de Schwerfigur = heavy piece | pieza pesada | —
+material | matériel
+illegal-move | coup illégal
+dead-position | position morte
+arbiter | arbitre
+algebraic | notation algébrique
+descriptive | notation descriptive
+figurine | notation avec figurines
+long-algebraic | notation algébrique complète; notation longue
+icc | notation numérique; notation ICCF
+fen | FEN; notation Forsyth-Edwards
+pgn | PGN
+signs | signes d'annotation
+variation | variante
+scoresheet | feuille de partie
+fork | fourchette
+es horquilla = pitchfork, hairpin | — | Heugabel, Haarnadel
+de Gabel = fork | tenedor, horca | —
+fr fourchette = table fork | tenedor | Essgabel
+pin | clouage
+es clavada = nailed | — | angenagelt
+de Fesselung = tying up | atadura | —
+fr clouage = nailing | acción de clavar | Annageln
+skewer | enfilade
+en skewer = roasting spit | brocheta | Grillspieß
+de Spieß = spit, spear | asador, lanza | —
+discovered | attaque à la découverte; échec à la découverte
+de Abzug = withdrawal | retirada | —
+double-check | échec double; double échec
+windmill | moulinet; moulin
+es molino = mill | — | Mühle
+de Zwickmühle = a trap of the game of mill; a dilemma | trampa del juego del molino; dilema | —
+deflection | déviation
+decoy | attraction
+en decoy = lure for ducks | señuelo | Lockvogel
+overload | surcharge
+interference | interception; obstruction
+clearance | dégagement; libération de case
+removing | élimination du défenseur
+zwischenzug | coup intermédiaire; zwischenzug
+de Zwischenzug = move in between | jugada intercalada | —
+desperado | desperado
+es desperado = desperate, in old Spanish | — | verzweifelt, altes Spanisch
+sacrifice | sacrifice
+combination | combinaison
+back-rank | mat du couloir
+fr mat du couloir = mate of the corridor | mate del pasillo | Korridormatt
+smothered | mat à l'étouffée; mat étouffé
+es mate de la coz = mate of the horse's kick | — | Matt des Huftritts
+de ersticktes Matt = suffocated mate | mate asfixiado | —
+arabian | mat arabe
+anastasia | mat d'Anastasie
+boden | mat de Boden
+legal | mat de Legal
+scholars | coup du berger; mat du berger
+en scholar's mate = mate of the scholar | mate del estudiante | Matt des Gelehrten
+es mate pastor = shepherd mate | — | Schäfermatt
+de Schäfermatt = shepherd's mate | mate del pastor | —
+fr coup du berger = the shepherd's trick | golpe del pastor | Streich des Schäfers
+fools | mat du lion; mat de l'imbécile
+en fool's mate = mate of the fool | mate del tonto | Matt des Dummkopfs
+de Narrenmatt = fool's mate | mate del loco | —
+fr mat du lion = mate of the lion | mate del león | Matt des Löwen
+greek-gift | cadeau grec; sacrifice en h7
+absolute-pin | clouage absolu; clouage relatif
+threat | menace
+forced-move | coup forcé
+trapped-piece | pièce enfermée; pièce piégée
+interposition | interposition
+counterattack | contre-attaque
+cross-check | échec croisé
+quiet-move | coup tranquille
+de stiller Zug = silent move | jugada silenciosa | —
+focal-point | point focal
+mating-net | filet de mat
+king-hunt | chasse au roi
+damiano | mat de Damiano
+epaulette | mat des épaulettes
+opera-mate | mat de l'opéra
+double-bishop | double sacrifice de fous
+exchange-sacrifice | sacrifice de qualité
+sham-sacrifice | pseudo-sacrifice; faux sacrifice
+poisoned-pawn | pion empoisonné
+swindle | arnaque; escroquerie
+battery | batterie
+initiative | initiative
+tempo | temps
+de Tempo = from Italian *tempo*, time | del italiano *tempo*, tiempo | vom italienischen *tempo*, Zeit
+development | développement
+gambit | gambit
+en gambit = from Italian *gambetto*, a trip with the leg | del italiano *gambetto*, zancadilla | vom italienischen *gambetto*, Beinstellen
+fianchetto | fianchetto
+es fianchetto = Italian: little flank | italiano: flanquito | italienisch: kleine Flanke
+outpost | avant-poste
+de Vorposten = forward post | puesto avanzado | —
+weak-square | case faible; trou
+bad-bishop | mauvais fou
+bishop-pair | paire de fous
+opposite-bishops | fous de couleurs opposées
+doubled | pions doublés
+isolated | pion isolé
+backward | pion arriéré
+passed | pion passé
+de Freibauer = free farmer | campesino libre | —
+connected | pions passés liés
+majority | majorité de pions
+minority | attaque de minorité
+chain | chaîne de pions
+hanging-pawns | pions pendants
+blockade | blocus
+prophylaxis | prophylaxie
+overprotection | surprotection
+space | espace
+exchange | qualité
+es calidad = quality | — | Qualität
+de Qualität = quality | calidad | —
+fr qualité = quality | calidad | Qualität
+simplify | simplification
+open-game | position ouverte; position fermée
+counterplay | contre-jeu
+luft | luft; case de fuite
+de Luft = air | aire | —
+en-prise | en prise
+fr en prise = open to capture | expuesta a la captura | dem Schlagen ausgesetzt
+kingside | aile roi; aile dame
+strategy-tactics | stratégie; tactique
+compensation | compensation
+pawn-structure | structure de pions
+pawn-islands | îlot de pions
+phalanx | phalange de pions
+pawn-centre | centre de pions
+pawn-break | rupture; poussée de rupture
+de Hebel = lever | palanca | —
+pawn-storm | assaut de pions
+de Bauernsturm = storm of farmers | tormenta de campesinos | —
+opposite-castling | roques opposés
+protected-passed | pion passé protégé
+outside-passed | pion passé éloigné
+tripled | pions triplés
+seventh-rank | septième rangée; septième traverse
+centralisation | centralisation
+coordination | coordination
+good-bishop | bon fou
+bishop-knight | fou contre cavalier
+critical-position | position critique
+opposition | opposition
+zugzwang | zugzwang
+de Zugzwang = compulsion to move | obligación de mover | —
+square-rule | règle du carré
+triangulation | triangulation
+key-squares | cases clés
+lucena | position de Lucena
+de Brückenbau = building a bridge | construcción del puente | —
+philidor-position | position de Philidor
+reti | manœuvre de Réti
+rook-behind | tour derrière le pion passé
+wrong-bishop | mauvais fou de la case de promotion
+fortress | forteresse
+basic-mates | mats élémentaires
+study | étude
+problem | problème d'échecs
+breakthrough | percée
+corresponding | cases conjuguées
+mutual-zugzwang | zugzwang réciproque
+ladder | mat de l'escalier; mat des deux tours
+helpmate | mat aidé
+retro | analyse rétrograde
+blunder | gaffe
+de Patzer = botched move | chapuza | —
+fr gaffe = blunder; also boathook | metida de pata; también bichero | Schnitzer; auch Bootshaken
+fingerfehler | faute de doigt
+de Fingerfehler = slip of the finger | error del dedo | —
+patzer | mazette
+de Patzer = bungler | chapucero | —
+kibitzer | kibitz; spectateur
+en kibitzer = Yiddish, from German *Kiebitz*, the lapwing, a bird taken for nosy | yidis, del alemán *Kiebitz*, la avefría, ave con fama de curiosa | jiddisch, von *Kiebitz*, dem Vogel
+zeitnot | zeitnot; crise de temps
+de Zeitnot = shortage of time | apuro de tiempo | —
+clock | pendule
+fr pendule = pendulum clock | reloj de péndulo | Pendeluhr
+increment | incrément
+time-controls | parties longues, rapides et blitz; cadence
+elo | classement Elo; Elo
+titles | grand maître international; grand maître
+round-robin | tournoi toutes rondes
+en round-robin = perhaps from French *ruban rond*, a petition signed in a circle | quizá del francés *ruban rond*, petición firmada en círculo | wohl vom französischen *ruban rond*, einer im Kreis unterschriebenen Bittschrift
+swiss | système suisse
+tie-break | départage
+simul | partie simultanée; simultanée
+blindfold | partie à l'aveugle
+es a la ciega = in the manner of the blind | — | nach Art der Blinden
+correspondence | échecs par correspondance
+adjournment | ajournement
+de Hängepartie = hanging game | partida colgada | —
+theory | théorie des ouvertures
+eco | code ECO
+transposition | transposition; interversion de coups
+kriegspiel | kriegspiel
+de Kriegspiel = war game | juego de guerra | —
+chess960 | échecs aléatoires Fischer; Chess960
+engine | moteur d'échecs; programme d'échecs
+hypermodernism | école hypermoderne
+sitzfleisch | sitzfleisch
+de Sitzfleisch = flesh to sit on | carne para estar sentado | —
+brilliancy | prix de beauté
+fr prix de beauté = beauty prize | premio de belleza | Schönheitspreis
+miniature | miniature
+post-mortem | post mortem; analyse après la partie
+odds | partie à avantage
+friendly | partie amicale
+consultation | partie en consultation
+grandmaster-draw | nulle de salon
+fr nulle de salon = drawing-room draw | tablas de salón | Salonremis
+armageddon | partie Armageddon; blitz décisif
+norm | norme
+second | secondant
+caissa | Caïssa
+staunton-pieces | pièces Staunton
+lewis | figurines de Lewis
+chaturanga | chaturanga
+en chaturanga = Sanskrit: with four limbs, the four arms of the army | sánscrito: de cuatro miembros, los cuatro cuerpos del ejército | Sanskrit: viergliedrig, die vier Teile des Heeres
+shatranj | shatranj
+the-turk | Turc mécanique
+regence | Café de la Régence
+knights-tour | problème du cavalier
+living-chess | échecs vivants
+romantic | école romantique
+classical-school | école classique
+light-dark | cases blanches et cases noires
+castling-rights | droit au roque
+fivefold | quintuple répétition; règle des 75 coups
+fischer-clock | pendule Fischer
+fast-chess | parties rapides; blitz; bullet
+de Blitz = lightning | relámpago | —
+en bullet = projectile of a gun | bala | Gewehrkugel
+candidate-move | coup candidat
+kotov-syndrome | syndrome de Kotov
+plan | plan
+main-line | variante principale; variante secondaire
+move-order | ordre des coups
+repertoire | répertoire d'ouvertures
+novelty | nouveauté théorique
+tabia | tabia
+waiting-move | coup d'attente
+tension | tension
+xray | rayons X
+rook-lift | remontée de tour
+alekhines-gun | canon d'Alekhine; pièce lourde d'Alekhine
+connected-rooks | tours liées; tours doublées
+long-diagonal | grande diagonale
+double-fianchetto | double fianchetto
+maroczy-bind | étau de Maróczy
+fr étau = vice, clamp | tornillo de banco | Schraubstock
+carlsbad | structure Carlsbad
+iqp | pion dame isolé; isolani
+two-weaknesses | principe des deux faiblesses
+domination | domination
+overextension | surextension
+mysterious-rook | coup de tour mystérieux
+artificial-castling | roque artificiel; roque à la main
+king-walk | marche du roi
+trap | piège
+announced-mate | mat annoncé
+draw-offer | proposition de nulle; nulle par accord mutuel
+theoretical-draw | nulle théorique
+tablebase | table de finales
+distant-opposition | opposition lointaine; opposition diagonale
+troitsky-line | ligne de Troitski; deux cavaliers contre pion
+saavedra | position de Saavedra
+w-manoeuvre | manœuvre en W
+blind-pigs | cochons aveugles
+computer-move | coup d'ordinateur
+evaluation | évaluation; centipion
+performance-rating | performance
+tournament-book | livre de tournoi
+woman-titles | grand maître international féminin
+chess-oscar | Oscar des échecs
+zonal | tournoi zonal
+world-cup | coupe du monde d'échecs
+board-order | premier échiquier; ordre des échiquiers
+bughouse | blitz à quatre
+en bughouse = madhouse, in slang | manicomio, en jerga | Irrenhaus, umgangssprachlich
+de Tandemschach = tandem chess | ajedrez en tándem | —
+variant | variante des échecs; échecs féeriques
+de Märchenschach = fairy-tale chess | ajedrez de cuento de hadas | —
+shogi-xiangqi | xiangqi; shogi; échecs chinois; échecs japonais
+mansuba | mansouba
+gottingen | manuscrit de Göttingen
+libro-juegos | Livre des jeux
+soviet-school | école soviétique
+analysis | analyse
+visualisation | visualisation; calcul des variantes
+intuition | intuition
+k-factor | coefficient K
+open-games | débuts ouverts
+semi-open | débuts semi-ouverts
+closed-games | débuts fermés
+flank | ouvertures de flanc
+ruy-lopez | partie espagnole
+marshall | attaque Marshall; gambit Marshall
+berlin | défense berlinoise
+italian | partie italienne
+evans | gambit Evans
+two-knights | défense des deux cavaliers
+fried-liver | attaque Fegatello
+en Fried Liver = translation of Italian *fegatello*, a piece of liver in its net | traducción del italiano *fegatello*, hígado en su redaño | Übersetzung des italienischen *fegatello*, Leber im Netz
+scotch | partie écossaise
+four-knights | partie des quatre cavaliers
+petrov | défense russe; défense Petrov
+philidor-defence | défense Philidor
+kings-gambit | gambit du roi; gambit roi
+vienna | partie viennoise
+bishops-opening | début du fou
+danish | gambit danois
+de Nordisches Gambit = Nordic gambit | gambito nórdico | —
+sicilian | défense sicilienne
+najdorf | variante Najdorf
+dragon | variante du dragon
+scheveningen | variante de Scheveningue
+sveshnikov | variante Svechnikov
+smith-morra | gambit Morra
+french | défense française
+winawer | variante Winawer
+caro-kann | défense Caro-Kann
+pirc | défense Pirc
+scandinavian | défense scandinave
+alekhine-defence | défense Alekhine
+queens-gambit | gambit dame
+qga | gambit dame accepté
+qgd | gambit dame refusé
+slav | défense slave
+semi-slav | défense semi-slave
+tarrasch-defence | défense Tarrasch
+albin | contre-gambit Albin
+catalan | partie catalane; ouverture catalane
+kings-indian | défense est-indienne
+fr est-indienne = East Indian | india del este | Ostindisch
+nimzo-indian | défense nimzo-indienne
+queens-indian | défense ouest-indienne
+fr ouest-indienne = West Indian | india del oeste | Westindisch
+grunfeld | défense Grünfeld
+benoni | défense Benoni moderne; défense Benoni
+en Benoni = Hebrew: son of sorrow | hebreo: hijo de la tristeza | hebräisch: Sohn des Schmerzes
+benko | gambit Benko; gambit Volga
+budapest | gambit de Budapest
+dutch | défense hollandaise
+london | système de Londres
+trompowsky | attaque Trompowsky
+english | ouverture anglaise
+reti-opening | début Réti
+bird | ouverture Bird
+orangutan | ouverture de l'orang-outang; ouverture Sokolsky
+bogo-indian | défense bogo-indienne
+indian-defences | défenses indiennes
+allgaier | gambit Allgaier
+blackmar-diemer | gambit Blackmar-Diemer
+falkbeer | contre-gambit Falkbeer
+cunningham | défense Cunningham
+latvian | gambit letton
+ponziani | partie Ponziani
+max-lange | attaque Max Lange
+goring | gambit Göring
+from | gambit From
+englund | gambit Englund
+wing-gambit | gambit de l'aile
+alapin | variante Alapine
+closed-sicilian | sicilienne fermée
+taimanov | variante Taïmanov; variante Paulsen; variante Kan
+accelerated-dragon | dragon accéléré
+exchange-spanish | variante d'échange de l'espagnole
+modern-defence | défense moderne; défense Robatsch
+owen | défense Owen
+nimzowitsch-defence | défense Nimzowitsch
+panov | attaque Panov
+chigorin-defence | défense Tchigorine
+cambridge-springs | variante Cambridge Springs
+meran | variante de Merano
+colle | système Colle
+torre-attack | attaque Torre
+veresov | attaque Richter-Veressov
+stonewall | stonewall; mur de pierre
+en stonewall = wall of stone | muro de piedra | Steinmauer
+old-indian | défense vieille-indienne
+larsen-opening | ouverture Larsen; attaque Nimzo-Larsen
+grob | attaque Grob
+samisch-variation | variante Sämisch
+elephant-trap | piège de l'éléphant
+lasker-trap | piège de Lasker
+noahs-ark | piège de l'arche de Noé
+blackburne-shilling | gambit du shilling de Blackburne
+siberian | piège sibérien
+rubinstein-trap | piège de Rubinstein
+mortimer | piège de Mortimer
+immortal | partie immortelle; l'Immortelle
+evergreen | la Toujours Jeune; partie toujours jeune
+opera | partie de l'opéra
+reti-tartakower | Réti–Tartakower
+lasker-bauer | double sacrifice de fous de Lasker
+century | partie du siècle
+kasparov-topalov | l'Immortelle de Kasparov
+world-championship | championnat du monde d'échecs
+candidates | tournoi des candidats
+interzonal | tournoi interzonal
+fide | Fédération internationale des échecs; FIDE
+olympiad | olympiade d'échecs
+womens-championship | championnat du monde d'échecs féminin

@@ -3,7 +3,7 @@
 @board | rules | board; chessboard | tablero; tablero de ajedrez | Schachbrett; Brett
 The playing field: 64 squares in eight ranks and eight files, light and dark in turn. Each player has a light square in the right-hand corner, h1 for White and a8 for Black.
 board: start
-@file | rules | file | columna | Linie
+@file | rules | file; open file; half-open file | columna; columna abierta; columna semiabierta; columna cerrada | Linie; offene Linie; halboffene Linie; geschlossene Linie
 A row of eight squares from one player to the other, named with a letter from a to h. An open file has no pawns; a half-open file has no pawns of one side. Rooks belong on them.
 @rank | rules | rank | fila; horizontal | Reihe
 A row of eight squares from left to right, numbered from 1 to 8 counting from White's side.
@@ -25,7 +25,7 @@ It moves in an L: two squares in one direction and one to the side. It is the on
 It moves one square forward, or two from its first square, and captures one square diagonally forward. It never goes back, so its moves shape the whole game.
 @exchange-values | rules | value of the pieces; relative value | valor de las piezas | Wert der Figuren; Tauschwert
 A rough scale to judge exchanges: pawn 1, knight 3, bishop 3, rook 5, queen 9. The position decides in the end: an active knight can be better than a rook with no open file.
-@castling | rules | castling; castle | enroque; enrocar | Rochade; rochieren
+@castling | rules | castling; castle; short castling; long castling | enroque; enrocar; enroque corto; enroque largo | Rochade; rochieren; kurze Rochade; lange Rochade
 The king moves two squares towards a rook and the rook jumps to its other side. Neither may have moved before, no piece may stand between them, and the king may not be in check, pass through an attacked square or land on one. Written O-O on the kingside and O-O-O on the queenside.
 board: r3k2r/pppq1ppp/2np1n2/2b1p1B1/2B1P1b1/2NP1N2/PPPQ1PPP/R3K2R w KQkq - 0 8
 play: O-O O-O-O
@@ -70,6 +70,23 @@ To give up a game that cannot be saved. The king is not taken in chess: the lose
 A player who deliberately touches a piece must move it, or capture it if it is the rival's. To put a piece right on its square one says "j'adoube" or "I adjust" first.
 @adoube | rules | j'adoube; I adjust | j'adoube; compongo | j'adoube; ich rücke zurecht
 French for "I adjust". Said before touching a piece only to centre it on its square, so that the touch-move rule does not apply.
+@opening-phase | rules | opening | apertura | Eröffnung
+The first part of a game, about ten or fifteen moves: pieces come out, the king castles and both sides fight for the centre.
+@middlegame | rules | middlegame | medio juego | Mittelspiel
+What comes after the opening, when the pieces are out and there are still many on the board. It is the time of plans, attacks and combinations.
+@endgame-phase | rules | endgame; ending | final; final de partida | Endspiel
+The last part, with few pieces left. The king comes out to fight, and a single pawn that can queen is often worth the game.
+@minor-major | rules | minor piece; major piece; light piece; heavy piece | pieza menor; pieza mayor; pieza ligera; pieza pesada | Leichtfigur; Schwerfigur
+Bishops and knights are the minor pieces; rooks and queens, the major ones. A major piece can mate with only its king's help, and a single minor piece cannot.
+@material | rules | material | material | Material
+All the pieces and pawns of a side, without the king. Being "a pawn up" or "a piece up" means having that much more than the rival.
+@illegal-move | rules | illegal move; legal move | jugada ilegal; jugada legal; jugada antirreglamentaria | unmöglicher Zug; regelwidriger Zug; legaler Zug
+A move that the rules do not allow, such as leaving one's king in check. It is taken back and the rival is given two minutes; the second one loses the game.
+@dead-position | rules | dead position; insufficient material | posición muerta; material insuficiente | tote Stellung; ungenügendes Material
+A position in which nobody can give mate by any series of legal moves, such as king and bishop against king. The game is a draw at once.
+board: 8/8/4k3/8/8/3KB3/8/8 w - - 0 1
+@arbiter | rules | arbiter | árbitro | Schiedsrichter
+The person who sees that the rules are kept in a tournament, watches the clocks and settles disputes.
 @algebraic | notation | algebraic notation | notación algebraica; sistema algebraico | algebraische Notation
 The way of writing moves used today. Each square has a name, letter and number, and a move is the initial of the piece and the square it goes to: Nf3. Pawns have no initial: e4. A capture has an x, check a +, mate a #. When two equal pieces can go to the square, the file or the rank it came from is added: Nbd2, R1e2.
 board: start e4 e5 Nf3 Nc6 Bb5
@@ -89,7 +106,9 @@ The text format for whole games, with their players, event and date, moves, vari
 Marks after a move: ! good, !! brilliant, ? mistake, ?? blunder, !? interesting, ?! doubtful. For positions: = equal, += or ⩲ White is slightly better, ± White is better, +- White is winning, and the reverse for Black.
 @variation | notation | variation; line | variante; línea | Variante
 A series of moves that could have been played instead of those of the game, or a named branch of an opening. A subvariation is a branch of a variation.
-@fork | tactics | fork; double attack | ataque doble; doble ataque; horquilla | Gabel; Doppelangriff
+@scoresheet | notation | score sheet; scoresheet | planilla | Partieformular
+The sheet where each player writes down the moves of both. In slow games it is compulsory, and it is the proof for claiming a draw.
+@fork | tactics | fork; double attack; knight fork | ataque doble; doble ataque; horquilla; horquilla de caballo; doble de caballo | Gabel; Doppelangriff; Springergabel
 One piece attacks two or more at the same time. Knights are the masters of it, and pawns do it too.
 board: r3k3/ppp2ppp/8/3N4/8/8/PPP2PPP/4K3 w - - 0 1
 play: Nxc7+ Kd7 Nxa8
@@ -182,6 +201,62 @@ claim: mate
 The bishop is given up on h7 to bring out the castled king, and knight and queen go after it. Greco already showed it in the 17th century.
 board: rnbq1rk1/pppnbppp/4p3/3pP3/3P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1
 play: Bxh7+ Kxh7 Ng5+ Kg8 Qh5
+@absolute-pin | tactics | absolute pin; relative pin | clavada absoluta; clavada relativa | absolute Fesselung; relative Fesselung
+The pin is absolute when the king is behind: the piece may not leave the line. It is relative when another piece is behind: it may move, at a price. Here the bishop cannot move at all.
+board: 4k3/4r3/8/8/8/8/4B3/4K3 w - - 0 1
+@threat | tactics | threat | amenaza | Drohung
+A move that would do harm if the rival did nothing. A double threat is stronger than the biggest single one, since only one can be answered.
+@forced-move | tactics | forced move | jugada forzada; jugada única | erzwungener Zug
+The only move that does not lose at once, or the only legal one. Calculation is easy while the rival's answers are forced: checks first, then captures, then threats.
+@trapped-piece | tactics | trapped piece | pieza encerrada; pieza atrapada | gefangene Figur
+A piece with no safe square to go to. The classic one is the bishop that takes a pawn in the corner and is shut in by another.
+board: 2kr3r/ppp2ppp/8/8/8/4B3/PPP2PPP/5RK1 w - - 0 1
+play: Bxa7 b6
+@interposition | tactics | interposition | interposición | Dazwischenziehen
+Putting a piece between the attacker and the piece attacked. Against a check it is one of the three answers; the others are to take the checking piece and to move the king.
+board: 4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1
+play: Be3
+@counterattack | tactics | counterattack | contraataque | Gegenangriff
+Answering an attack with another one instead of defending. It works if one's own threat is greater or comes first.
+@cross-check | tactics | cross-check | jaque cruzado; contrajaque | Kreuzschach; Gegenschach
+A check that is answered with another check, by taking, by covering or by uncovering a piece. It is a usual weapon in queen endings.
+@quiet-move | tactics | quiet move | jugada tranquila; jugada silenciosa | stiller Zug
+In the middle of a combination, a move without check or capture that nevertheless leaves the rival without defence. It is the hardest kind to see.
+@focal-point | tactics | focal point | punto de coincidencia; punto focal | Brennpunkt
+A square on which several attacking pieces meet, almost always beside the rival's king: h7, g7 or f7. The Argentine teacher Roberto Grau built much of his lessons on attack on this idea.
+@mating-net | tactics | mating net | red de mate | Mattnetz
+The enemy king is not in check, but has no way out: its squares are taken from it one by one until mate cannot be stopped.
+@king-hunt | tactics | king hunt | cacería del rey; caza del rey | Königsjagd
+The king is dragged out of its castle and chased across the board. In London, in 1912, Edward Lasker gave up the queen against George Thomas and mated the king on g1, on White's own first rank.
+board: start 1.d4 e6 2.Nf3 f5 3.Nc3 Nf6 4.Bg5 Be7 5.Bxf6 Bxf6 6.e4 fxe4 7.Nxe4 b6 8.Ne5 O-O 9.Bd3 Bb7 10.Qh5 Qe7
+play: Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#
+claim: mate
+@damiano | tactics | Damiano's mate | mate de Damiano | Damianos Matt
+A pawn on g6 guards h7 and f7. The rook is given up to bring the king to the corner, and the queen mates on h7. Pedro Damiano, an apothecary from Portugal, printed it in 1512.
+board: 5rk1/6p1/6P1/8/8/3Q4/8/K6R w - - 0 1
+play: Rh8+ Kxh8 Qh3+ Kg8 Qh7#
+claim: mate
+@epaulette | tactics | epaulette mate | mate de las charreteras; mate de la charretera | Epaulettenmatt
+The king's own rooks stand at both sides, like the epaulettes of a uniform, and take its way out.
+board: 3rkr2/8/7Q/8/8/8/8/6K1 w - - 0 1
+play: Qe6#
+claim: mate
+@opera-mate | tactics | opera mate | mate de la ópera | Opernmatt
+A rook mates on the back rank, guarded by a bishop. It is the end of Morphy's game at the Paris opera.
+board: 4k3/5p2/8/6B1/8/8/8/3R2K1 w - - 0 1
+play: Rd8#
+claim: mate
+@double-bishop | tactics | double bishop sacrifice | sacrificio de los dos alfiles; doble sacrificio de alfil | doppeltes Läuferopfer
+Both bishops are given up on h7 and g7, the castled king is left without pawns, and queen and rook finish it. Lasker showed it against Bauer in 1889.
+@exchange-sacrifice | tactics | exchange sacrifice | sacrificio de calidad | Qualitätsopfer
+A rook is given for a bishop or a knight, in return for a strong square, a better pawn structure or an attack. Petrosian's 25...Re6 against Reshevsky, Zurich 1953, is the model.
+@sham-sacrifice | tactics | sham sacrifice; real sacrifice | sacrificio aparente; seudosacrificio | Scheinopfer
+A sacrifice whose return can be calculated: the material comes back in a few moves. The true sacrifice is made on trust, without seeing the end. The distinction is Rudolf Spielmann's.
+@poisoned-pawn | tactics | poisoned pawn | peón envenenado | vergifteter Bauer
+A pawn left within reach because taking it costs time or a piece, almost always b2 or b7. In the Najdorf there is a whole variation of that name: Black takes it and survives.
+board: start 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 e6 7.f4 Qb6 8.Qd2 Qxb2
+@swindle | tactics | swindle | treta; estafa; swindle | Schwindel
+A trick that saves a lost game. There is nothing dishonest in it: Frank Marshall was so good at it that a book of that player's games bears the word in its title.
 @battery | strategy | battery | batería | Batterie
 Two pieces that work on the same line, one behind the other: queen and bishop on a diagonal, or two rooks on a file.
 @initiative | strategy | initiative | iniciativa | Initiative
@@ -237,7 +312,7 @@ Preventing what the rival wants before going on with one's own plan. Petrosian a
 Defending an important point more times than needed. According to Nimzowitsch, the pieces that do it gain in strength.
 @space | strategy | space; space advantage | espacio; ventaja de espacio | Raumvorteil; Raum
 The squares behind one's own pawns. Whoever has more manoeuvres better; the other side is helped by exchanges.
-@exchange | strategy | the exchange; winning the exchange | calidad; ganar la calidad | Qualität; Qualitätsgewinn
+@exchange | strategy | the exchange; winning the exchange; minor exchange | calidad; ganar la calidad; perder la calidad; pequeña calidad | Qualität; Qualitätsgewinn; Qualitätsverlust; kleine Qualität
 The difference between a rook and a minor piece. Giving a rook for a bishop or a knight on purpose is a positional exchange sacrifice, dear to Petrosian.
 @simplify | strategy | simplification | simplificación | Vereinfachung; Abtausch
 Exchanging pieces to go to an easier position, above all with extra material or under attack.
@@ -249,8 +324,50 @@ The threats that the side under pressure makes for itself, instead of only defen
 German for "air": a pawn move in front of the castled king that gives it a square and prevents mate on the back rank.
 @en-prise | strategy | en prise; hanging piece | en prise; pieza colgada | en prise; hängende Figur
 French for "able to be taken": said of a piece that is attacked and not well defended.
-@kingside | strategy | kingside; queenside | flanco de rey; flanco de dama | Königsflügel; Damenflügel
+@kingside | strategy | kingside; queenside | flanco de rey; flanco de dama; ala de rey; ala de dama | Königsflügel; Damenflügel
 The halves of the board: files e to h, and a to d.
+@strategy-tactics | strategy | strategy; tactics | estrategia; táctica | Strategie; Taktik
+Strategy is knowing what one wants: the plan. Tactics are the concrete moves that get it, or that spoil it. "Tactics is knowing what to do when there is something to do; strategy, when there is nothing to do", goes a saying put down to Tartakower.
+@compensation | strategy | compensation | compensación | Kompensation
+What a side has in return for lost material: time, open lines, a weak king to attack, better placed pieces.
+@pawn-structure | strategy | pawn structure; pawn formation | estructura de peones; formación de peones | Bauernstruktur
+The skeleton of the position. Pawns do not go back, so their shape tells where each piece belongs and which side to attack. The third book of Roberto Grau's treatise is all about it.
+@pawn-islands | strategy | pawn island; pawn islands | isla de peones; islas de peones | Bauerninsel; Bauerninseln
+A group of pawns with no other of its colour on the files beside it. The fewer, the better, since pawns apart cannot defend one another. Here White has two and Black four.
+board: 4k3/p1p2p1p/8/8/8/8/PPP2PPP/4K3 w - - 0 1
+@phalanx | strategy | phalanx | falange; falange de peones | Phalanx; Bauernphalanx
+Two or more pawns side by side. Together they rule the whole row of squares in front of them, and either may advance with the other's support.
+board: 4k3/8/8/3PP3/8/8/8/4K3 w - - 0 1
+@pawn-centre | strategy | pawn centre; pawn center | centro de peones | Bauernzentrum
+Pawns on e4 and d4, or on e5 and d5. If they can advance the centre is mobile, and it drives the rival's pieces back; if they are fixed, it is a target.
+@pawn-break | strategy | pawn break; lever | ruptura; ruptura de peones | Bauernhebel; Hebel
+A pawn that strikes at another so as to open lines or undo a chain. Each structure has its own: in the French Defence, Black's is ...c5.
+board: start 1.e4 e6 2.d4 d5 3.e5 c5
+@pawn-storm | strategy | pawn storm | avalancha de peones; tormenta de peones; asalto de peones | Bauernsturm
+Several pawns run at the castled king to open files for the rooks. It is usual when the kings have castled on opposite sides, since those pawns do not protect one's own.
+@opposite-castling | strategy | opposite-side castling | enroques opuestos; enroques en flancos opuestos | entgegengesetzte Rochaden; heterogene Rochaden
+One king on each wing. Both sides attack at the same time, and a single tempo can be worth more than a pawn.
+@protected-passed | strategy | protected passed pawn | peón pasado protegido; peón pasado defendido | gedeckter Freibauer
+A passed pawn defended by another pawn. The enemy king must always keep an eye on it, and the pieces are free. Here it is the one on d5.
+board: 4k3/pp3ppp/8/3Pp3/4P3/8/PP3PPP/4K3 w - - 0 1
+@outside-passed | strategy | outside passed pawn | peón pasado alejado; peón pasado lejano | entfernter Freibauer
+A passed pawn far from the others. The enemy king has to go after it, and meanwhile the other king eats the pawns that were left alone. That is how endings with equal pawns are won.
+board: 8/6pp/4kp2/8/P3K3/6P1/7P/8 w - - 0 1
+@tripled | strategy | tripled pawns | peones triplicados | Tripelbauer; Tripelbauern
+Three pawns of one side on the same file. They can hardly defend each other, though they leave open files on both sides of them.
+@seventh-rank | strategy | seventh rank | séptima fila; torre en séptima | siebte Reihe; siebente Reihe
+A rook that gets to the rival's second row attacks the pawns that have not moved and shuts the king in. Two rooks there usually decide the game.
+board: 6k1/pR3ppp/8/8/8/8/5PPP/6K1 w - - 0 1
+@centralisation | strategy | centralisation; centralization | centralización | Zentralisation; Zentralisierung
+Taking the pieces to the centre, where they reach more squares: a knight on e5 has eight, and in the corner, two. In the endgame it is also the king's duty.
+@coordination | strategy | coordination; mobility | coordinación; movilidad | Zusammenspiel; Beweglichkeit
+Pieces are worth what they can do, and more if they do it together. A cramped position is one in which they get in each other's way.
+@good-bishop | strategy | good bishop | alfil bueno | guter Läufer
+A bishop whose own pawns stand on squares of the other colour, so that its diagonals are free.
+@bishop-knight | strategy | bishop against knight | alfil contra caballo | Läufer gegen Springer
+They are worth the same, and the pawns decide. The bishop wins in open positions with pawns on both wings; the knight, when the pawns are blocked and it has a square nobody can take from it. Grau gave most of a volume to this struggle.
+@critical-position | strategy | critical position | posición crítica; momento crítico | kritische Stellung
+The moment when the game can turn: a choice that cannot be undone, such as an exchange, a pawn advance or a sacrifice. It is where thinking time should be spent.
 @opposition | endgame | opposition | oposición | Opposition
 The kings face each other with one square between them, and the one that does not have to move has the advantage: the other must give way. Here Black to move loses and White to move only draws.
 board: 8/4k3/8/4K3/4P3/8/8/8 b - - 0 1
@@ -299,6 +416,27 @@ claim: mate
 A composed position with one way to win or draw, made for its beauty.
 @problem | endgame | chess problem | problema de ajedrez | Schachproblem; Schachaufgabe
 A composed position in which one must mate in a given number of moves. The first move, or key, should be only one and hard to see.
+@breakthrough | endgame | breakthrough | irrupción; rotura de peones | Bauerndurchbruch; Durchbruch
+Pawns are given up so that one gets through. In the famous case, three against three, White plays the middle one, and whichever way Black takes, a pawn queens.
+board: 7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1
+play: b6 axb6 c6 bxc6 a6
+claim: white
+@corresponding | endgame | corresponding squares; related squares | casillas conjugadas; casillas correspondientes; casillas vinculadas | korrespondierende Felder; Gegenfelder
+In a king ending, pairs of squares that go together: when one king steps on its own, the other must be able to step on its partner. Whoever cannot keep step loses. The opposition is the simplest case.
+@mutual-zugzwang | endgame | mutual zugzwang; trébuchet | zugzwang recíproco; zugzwang mutuo | gegenseitiger Zugzwang; wechselseitiger Zugzwang
+Whoever has to move loses. Here each king attacks a pawn and defends its own; the one to move must let go.
+board: 8/8/8/3Kp3/4Pk2/8/8/8 w - - 0 1
+play: Kd6 Kxe4
+claim: black
+@ladder | endgame | ladder mate; rook ladder | mate de la escalera; mate de las dos torres | Treppenmatt; Leitermatt
+Two rooks, or a queen and a rook, drive the king to the edge: one shuts a row while the other gives check on the next.
+board: 8/3k4/8/8/8/6R1/7R/1K6 w - - 0 1
+play: Rg6 Kc7 Rh7+ Kd8 Rg8#
+claim: mate
+@helpmate | endgame | helpmate; selfmate | mate ayudado; mate inverso | Hilfsmatt; Selbstmatt
+Problems with other rules. In a helpmate both sides work together to mate Black; in a selfmate White forces Black to give mate.
+@retro | endgame | retrograde analysis | análisis retrógrado | Retroanalyse
+Working out what was played before: which was the last move, or whether a king may still castle. Raymond Smullyan made detective stories of it.
 @blunder | play | blunder | error grave; pifia | grober Fehler; Patzer
 A move so bad that it changes the result.
 @fingerfehler | play | fingerfehler; slip | fingerfehler; error de dedo | Fingerfehler
@@ -349,3 +487,180 @@ A program that calculates the best moves. Deep Blue beat Kasparov in 1997, and t
 The school of Réti, Nimzowitsch and Breyer in the 1920s: the centre can also be ruled from afar, with pieces, and the rival's pawns there become targets.
 @sitzfleisch | play | sitzfleisch | sitzfleisch | Sitzfleisch
 German for the patience to stay seated for hours, waiting for the rival to tire.
+@brilliancy | play | brilliancy prize; brilliancy | premio de belleza; partida brillante | Schönheitspreis
+An award for the most beautiful game of a tournament. The first went to Henry Bird, for a game against James Mason in New York in 1876.
+@miniature | play | miniature | miniatura | Kurzpartie; Miniatur
+A very short game, of some twenty-five moves at most, usually decided by an error in the opening. Among composers, a problem with seven pieces or fewer.
+@post-mortem | play | post-mortem | análisis post mortem; post mortem | Post-mortem-Analyse; Post mortem
+Both players look at the game together as soon as it is over. It is one of the best ways to learn, above all for whoever lost.
+@odds | play | odds; handicap | partida con ventaja; dar ventaja | Vorgabepartie; Vorgabe
+The stronger player begins without a pawn, a knight or a rook, or with less time. It was very common until the 19th century.
+@friendly | play | friendly game; casual game; skittles | partida amistosa | freie Partie; Kaffeehauspartie
+A game that counts for nothing, without clock or tournament. Several of the most famous ones, such as the Immortal, were like that.
+@consultation | play | consultation game | partida en consulta | Beratungspartie
+Two or more players on the same side talk over each move. That was how the Duke of Brunswick and Count Isouard played against Morphy.
+@grandmaster-draw | play | grandmaster draw | tablas de grandes maestros; tablas de salón | Großmeisterremis; Salonremis
+A short draw without a fight, agreed by both. Many tournaments forbid offering one before move thirty or forty.
+@armageddon | play | armageddon | armagedón; partida armagedón | Armageddon; Armageddon-Partie
+A last game that must have a winner: White has more time, and a draw counts as a win for Black.
+@norm | play | norm; title norm | norma de título; norma de gran maestro | Titelnorm; Großmeisternorm
+A result of title level in a tournament that meets certain conditions. For grandmaster the usual way is three norms and a rating of 2500.
+@second | play | second | segundo; analista | Sekundant
+The helper who prepares openings and analyses with a player during a match. The great ones have a whole team.
+@caissa | play | Caissa | Caissa; Caísa | Caissa
+The muse of chess. She comes from a poem that William Jones wrote in 1763, in which Mars wins her favour with the game.
+@staunton-pieces | play | Staunton pieces; Staunton set | piezas Staunton; juego Staunton | Staunton-Figuren
+The model used in every tournament. It was registered in London in 1849 and sold by the firm Jaques with the name of Howard Staunton, who recommended it.
+@lewis | play | Lewis chessmen | piezas de Lewis; ajedrez de Lewis | Lewis-Schachfiguren; Lewis-Figuren
+Pieces of walrus ivory from the 12th century, found in 1831 on the island of Lewis, in Scotland. Most are in the British Museum; the rooks are warriors who bite their shields.
+@chaturanga | play | chaturanga | chaturanga | Chaturanga; Tschaturanga
+The oldest known ancestor of chess, played in India around the 6th century. The name means "four parts": infantry, cavalry, elephants and chariots, today's pawns, knights, bishops and rooks.
+@shatranj | play | shatranj | shatranj; ajedrez árabe | Schatrandsch; Tschatrang
+Chess as the Persians and Arabs played it and brought it to Europe. The counsellor, today's queen, moved only one square diagonally, and the elephant, today's bishop, jumped two. The modern moves appeared in Spain and Italy around 1475.
+@the-turk | play | the Turk; the Turk automaton | el Turco; autómata de Kempelen | Schachtürke
+The false automaton that Wolfgang von Kempelen showed at the court of Vienna in 1770. A strong player was hidden inside. It toured Europe and America until it burnt in Philadelphia in 1854.
+@regence | play | Café de la Régence | Café de la Régence | Café de la Régence
+The Paris café that was the centre of world chess in the 18th and 19th centuries. Philidor, La Bourdonnais, Anderssen and Morphy played there.
+@knights-tour | play | knight's tour | recorrido del caballo; problema del caballo; salto del caballo | Springerproblem; Springerwanderung
+A puzzle: the knight must visit the 64 squares without stepping twice on any. Leonhard Euler studied it in 1759.
+@living-chess | play | living chess | ajedrez viviente | Lebendschach; lebendes Schach
+A game with people in costume on a giant board. The best known is the one in Marostica, in Italy, every two years.
+@romantic | play | romantic school; romantic chess | ajedrez romántico; escuela romántica | romantisches Schach; Schachromantik
+The style of the 19th century before Steinitz: open games, gambits and attack at any price. Refusing a sacrifice was thought cowardly.
+@classical-school | play | classical school | escuela clásica | klassische Schule
+Steinitz and Tarrasch's teaching: take the centre with pawns, gather small advantages and attack only when the position is ripe. The hypermoderns rebelled against its dogmas.
+@light-dark | rules | light squares and dark squares; colour complex | casillas blancas y casillas negras; casillas blancas; casillas negras | weiße und schwarze Felder; weiße Felder; schwarze Felder
+The two colours of the board. The colour of a square decides which bishop can ever reach it, so a player who has lost one bishop is often weak on all the squares of its colour.
+@castling-rights | rules | castling rights | derecho a enrocar; derecho de enroque | Rochaderecht
+The right to castle that a player keeps while neither the king nor that rook has moved. A check does not take it away: once the check is over, the king may still castle.
+@fivefold | rules | fivefold repetition; seventy-five-move rule | quíntuple repetición; regla de los setenta y cinco movimientos | fünffache Stellungswiederholung; 75-Züge-Regel
+Since 2014 the arbiter ends the game as a draw when a position has appeared five times, or after 75 moves by each side with no capture and no pawn move, even if nobody claims it.
+@fischer-clock | play | Fischer clock; delay | reloj Fischer; retardo | Fischer-Uhr; Bedenkzeitaufschub
+A clock that adds some seconds with every move, patented by Bobby Fischer in 1989. With a delay, instead, the clock waits a few seconds before it begins to run, and the seconds not used are lost.
+@fast-chess | play | rapid chess; blitz; bullet | ajedrez rápido; blitz; bullet; partida rápida; ajedrez relámpago | Schnellschach; Blitzschach; Blitz; Bullet
+Chess with little time. For FIDE a game is rapid when each player has more than ten minutes and less than sixty, and blitz when it is ten minutes or less. Bullet, with less than three, is played above all on the Internet.
+@candidate-move | strategy | candidate move | jugada candidata | Kandidatenzug
+A move that deserves to be calculated. Alexander Kotov made the method famous in *Think Like a Grandmaster*: first list the candidates, then examine them one by one.
+@kotov-syndrome | play | Kotov syndrome | síndrome de Kotov | Kotow-Syndrom
+Long thought over several lines that ends, for lack of time, in a move that was never examined, and is often a mistake. Kotov described it in 1971.
+@plan | strategy | plan | plan | Plan
+A purpose for the next moves, taken from what the position asks for: a weak pawn, an open file, a piece that stands badly. A plan changes when the position changes.
+@main-line | strategy | main line; sideline | línea principal; variante secundaria | Hauptvariante; Nebenvariante
+In an opening, the moves most played and studied; what departs from it is a sideline. In a commented game, the moves that were really played.
+@move-order | strategy | move order | orden de jugadas | Zugfolge
+The order in which moves that lead to the same position are played. It matters, because each order allows the rival different answers.
+@repertoire | strategy | opening repertoire | repertorio de aperturas; repertorio | Eröffnungsrepertoire; Repertoire
+The openings a player has prepared, with White and against each first move with Black.
+@novelty | strategy | theoretical novelty; novelty | novedad teórica; novedad | Neuerung; theoretische Neuerung
+A move that nobody had played before in a known position. It is marked TN or N, and a good one, prepared at home, can win a game by itself.
+@tabia | strategy | tabia | tabiya; tabia | Tabija
+A position of the opening that has been reached so often that the real game begins there. The word comes from Arabic: in *shatranj* the players set up such an array before they met.
+@waiting-move | strategy | waiting move | jugada de espera | Wartezug; Abwartezug
+A move that changes little and passes the turn to the rival, who may have nothing useful to do. In a position of zugzwang it wins by itself.
+@tension | strategy | tension | tensión | Spannung
+Pieces or pawns that could take each other and do not. Whoever resolves the tension usually helps the rival, so strong players keep it while it favours them.
+@xray | tactics | X-ray | rayos X | Röntgenangriff; Durchstrahlung
+The power of a rook, bishop or queen through another piece on the same line: it attacks or defends what stands behind it.
+board: 3r2k1/3r1ppp/8/8/3R4/8/5PPP/3R2K1 w - - 0 1
+play: 1.Rxd7 Rxd7 2.Rxd7
+@rook-lift | strategy | rook lift | levantamiento de torre | Turmschwenk
+A rook goes up along its own file to the third or fourth rank and from there crosses to the side of the king it wants to attack.
+board: r1bq1rk1/pp3ppp/2n1p3/3pP3/3P4/3B4/PP1N1PPP/R2Q1RK1 w - - 0 1
+play: 1.Re1 Bd7 2.Re3 Rc8 3.Rh3
+@alekhines-gun | tactics | Alekhine's gun | cañón de Alekhine | Aljechins Kanone
+Two rooks and the queen on one file, with the queen behind. The name comes from Alekhine's game against Nimzowitsch in San Remo in 1930, where Black was left without a move.
+board: 2r2k2/2r2pp1/2n1p2p/1pPpP3/p2P4/P1R2N2/1PR2PPP/2Q3K1 w - - 0 1
+@connected-rooks | strategy | connected rooks; doubled rooks | torres conectadas; torres dobladas; torres comunicadas | verbundene Türme; verdoppelte Türme
+Rooks are connected when nothing stands between them on the first rank, a sign that development is over. Doubled on a file or a rank, they multiply their force.
+board: 3r1rk1/pp3ppp/2n5/8/8/2N5/PPR2PPP/2R3K1 w - - 0 1
+@long-diagonal | rules | long diagonal | gran diagonal; diagonal larga | lange Diagonale
+Each of the two diagonals of eight squares, a1–h8 and h1–a8. They cross the centre, and a bishop in fianchetto stands on one of them.
+@double-fianchetto | strategy | double fianchetto | doble fianchetto | Doppelfianchetto
+The development of both bishops at b2 and g2, or at b7 and g7, so that the two aim at the centre from afar.
+board: rnbqkb1r/pppp1ppp/4pn2/8/2P5/1P3NP1/PB1PPPBP/RN1QK2R b KQkq - 0 5
+@maroczy-bind | strategy | Maróczy Bind | atadura de Maróczy; estructura Maróczy | Maroczy-Aufbau; Maroczy-Bindung
+White's pawns on e4 and c4, which keep Black from freeing the game with d5. The structure gives White space and bears the name of Géza Maróczy.
+board: start 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.c4
+@carlsbad | strategy | Carlsbad structure | estructura Carlsbad | Karlsbader Struktur
+The pawn structure of the exchange in the Queen's Gambit: White has no c-pawn and Black has no e-pawn. White often plays the minority attack with b4–b5, and Black attacks on the kingside. It owes its name to the tournament of Carlsbad in 1923.
+board: start 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 O-O
+@iqp | strategy | isolated queen's pawn; isolani | peón dama aislado; peón de dama aislado; isolani | isolierter Damenbauer; Isolani
+A pawn on d4 or d5 with no neighbours on the c and e files. It gives its owner space, open lines and an outpost in the middlegame, and becomes a weakness in the endgame.
+board: r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 0 10
+@two-weaknesses | strategy | principle of two weaknesses | principio de las dos debilidades | Prinzip der zwei Schwächen
+One weakness can usually be defended. The attacker creates a second one far from the first, and the defender, who cannot be in both places, loses one of them.
+@domination | strategy | domination | dominación | Dominanz; Beherrschung
+To take away from an enemy piece every safe square, although it is not attacked yet.
+board: 6k1/5ppp/8/n2B4/8/8/5PPP/6K1 b - - 0 1
+@overextension | strategy | overextension | sobreextensión | Überdehnung
+What happens to pawns that have advanced too far for their pieces to support them: they fall, or leave behind squares that nobody can defend.
+@mysterious-rook | strategy | mysterious rook move | jugada misteriosa de torre | geheimnisvoller Turmzug
+A rook placed on a file that is still closed, so that opening it does not suit the rival. Nimzowitsch gave it the name in *My System*.
+@artificial-castling | strategy | artificial castling; castling by hand | enroque artificial; enroque a mano | künstliche Rochade
+To bring the king to safety and the rook into play with ordinary moves when castling is no longer allowed, for instance Kf1, g3 and Kg2.
+@king-walk | tactics | king walk | paseo del rey; marcha del rey | Königsmarsch; Königswanderung
+A long journey of the king with many pieces still on the board, to flee or to attack. The most famous is that of Short against Timman in Tilburg in 1991, when the white king walked to h6 to help give mate.
+@trap | tactics | trap | celada; trampa | Falle
+A move that invites a natural mistake. A good trap costs nothing if the rival does not fall into it.
+@announced-mate | play | announced mate | mate anunciado | angekündigtes Matt
+In the nineteenth century a player who saw a forced mate would say it aloud: "Mate in six". Today it is not done.
+@draw-offer | play | draw offer; draw by agreement | oferta de tablas; tablas por acuerdo | Remisangebot; Remis durch Übereinkunft
+The proposal to divide the point. It is made after moving and before pressing the clock; the rival may accept, refuse, or refuse simply by moving. Some tournaments forbid it before a certain move.
+@theoretical-draw | endgame | theoretical draw; book draw | tablas teóricas | theoretisches Remis
+A position known to be drawn if both sides play well, although one of them may have more material, as rook and bishop's pawn against rook with Philidor's defence.
+@tablebase | endgame | endgame tablebase | tablas de finales; bases de datos de finales | Endspieldatenbank; Tablebase
+A complete list of the result of every position with few pieces, worked out backwards from mate. Those of seven pieces, finished in 2012, show wins of more than five hundred moves.
+@distant-opposition | endgame | distant opposition; diagonal opposition | oposición distante; oposición lejana; oposición diagonal | Fernopposition; diagonale Opposition
+The opposition of two kings with three or five squares between them, on a line or a diagonal. Whoever has it can turn it into the direct one as they approach.
+board: 4k3/8/8/8/8/8/4P3/4K3 w - - 0 1
+@troitsky-line | endgame | Troitsky line; two knights against pawn | línea de Troitski; dos caballos contra peón | Troizki-Linie; zwei Springer gegen Bauer
+Two knights alone cannot force mate, but they can if the rival has a pawn, because there is no stalemate then. Alexey Troitsky showed how far that pawn may have gone for the win to be certain.
+@saavedra | endgame | Saavedra position | posición de Saavedra | Saavedra-Studie
+The most famous underpromotion. In 1895 Father Fernando Saavedra found that White wins what had been published as a draw: the pawn must become a rook, since a queen would allow stalemate.
+board: 8/8/1KP5/3r4/8/8/8/k7 w - - 0 1
+play: 1.c7 Rd6+ 2.Kb5 Rd5+ 3.Kb4 Rd4+ 4.Kb3 Rd3+ 5.Kc2 Rd4 6.c8=R Ra4 7.Kb3
+claim: white
+@w-manoeuvre | endgame | W manoeuvre | maniobra en W | W-Manöver
+In the mate with bishop and knight, the path of the knight along the edge of the board, f7–e5–d7–c5–b7, that drives the king to the corner of the bishop's colour.
+@blind-pigs | tactics | blind pigs | cerdos ciegos; torres en séptima | blinde Schweine
+Two rooks doubled on the seventh rank that give check after check and do not find mate. Dawid Janowski is said to have called them so. If a black rook on f8 takes the king's way out, they do see: Rg7+, Kh8, Rh7+, Kg8 and the other rook to g7 is mate.
+@computer-move | play | computer move | jugada de computadora; jugada de ordenador | Computerzug
+A strong move that a person would hardly look for, because it has no visible plan behind it.
+@evaluation | notation | evaluation; centipawn | evaluación; centipeón | Bewertung; Bauerneinheit
+The judgement of a position. Engines give it in pawns: +1.00 is about one pawn in White's favour, −1.00 in Black's. A centipawn is a hundredth part of a pawn. "M5" announces mate in five.
+@performance-rating | play | performance rating | rendimiento; performance | Turnierleistung; Performance
+The rating that corresponds to the results of one tournament, whatever the player's own Elo is.
+@tournament-book | play | tournament book | libro de torneo | Turnierbuch
+A book with the games of one tournament, usually with comments. That of New York 1924, by Alekhine, and that of Zurich 1953, by Bronstein, are among the best books of chess.
+@woman-titles | play | woman grandmaster | gran maestra; gran maestra femenina; WGM | Großmeisterin der Frauen; WGM
+FIDE has titles reserved for women, with lower requirements than the general ones: candidate master, FIDE master, international master and grandmaster. Women may also win the general titles, and many hold that of grandmaster.
+@chess-oscar | play | Chess Oscar | Óscar del ajedrez | Schach-Oscar
+A yearly prize for the best player, voted by journalists of chess. It was given from 1967 to 1988 and from 1995 to 2013.
+@zonal | championship | zonal tournament | torneo zonal; zonal | Zonenturnier
+The first step of the old cycle of the world championship: the best of each zone of FIDE went on to the Interzonal.
+@world-cup | championship | Chess World Cup | Copa del Mundo de ajedrez; Copa del Mundo | Schachweltpokal; Weltpokal
+A knockout tournament of many players, held every two years since 2005. The first places give the right to play in the Candidates.
+@board-order | play | first board; board order | primer tablero; orden de tableros | erstes Brett; Brettreihenfolge
+In team chess each player sits at a numbered board, in order of strength: the best plays on the first.
+@bughouse | play | bughouse | pasapiezas; bughouse | Tandemschach
+A game for two pairs and two boards. What one captures is given to the partner, who may drop it on the other board in place of a move.
+@variant | play | chess variant | variante de ajedrez; ajedrez no ortodoxo | Schachvariante; Märchenschach
+Any game made from chess by changing the pieces, the board or a rule. The problems with such pieces are called fairy chess.
+@shogi-xiangqi | play | xiangqi; shogi | xiangqi; shogi; ajedrez chino; ajedrez japonés | Xiangqi; Shogi; chinesisches Schach; japanisches Schach
+The chess of China and that of Japan, relatives of ours. In xiangqi the pieces stand on the points where lines cross and a river divides the board; in shogi the pieces captured return to the board on the side of whoever took them.
+@mansuba | play | mansuba | mansuba | Mansube
+An arranged position of medieval Arabic chess with a task to solve, forerunner of today's problems and studies. The most famous is that of Dilaram.
+@gottingen | play | Göttingen manuscript | manuscrito de Gotinga | Göttinger Handschrift
+A Latin text of about 1500, one of the first about chess with the modern queen and bishop. It holds twelve openings and thirty problems.
+@libro-juegos | play | Alfonso X's Book of Games | Libro de los juegos; Libro de ajedrez, dados y tablas | Buch der Spiele
+The manuscript that Alfonso X of Castile had made in Seville in 1283, with more than a hundred chess problems and beautiful miniatures. It is kept in the monastery of El Escorial.
+@soviet-school | strategy | Soviet school | escuela soviética | sowjetische Schachschule
+The way of preparing and playing that dominated chess from 1945 to 1991: systematic study of openings, analysis of one's own games, physical training and the search for active play with Black too. Botvinnik was its model.
+@analysis | play | analysis | análisis | Analyse
+The search for the best moves in a position without playing them in a game: at home, with the rival afterwards, or with an engine.
+@visualisation | play | visualisation; calculation | visualización; cálculo; cálculo de variantes | Visualisierung; Variantenberechnung
+To see in the mind the position after several moves. To calculate is to go through the lines in that way, move by move, and to judge where they end.
+@intuition | play | intuition | intuición | Intuition
+To know what a position asks for without calculating it, thanks to the many patterns that experience has left in the memory.
+@k-factor | play | K-factor | factor K | K-Faktor
+The K-factor says how much one result can change the Elo. For FIDE it is 40 for whoever begins, 20 later and 10 once 2400 has been reached.

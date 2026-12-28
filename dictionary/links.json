@@ -1,0 +1,1596 @@
+{
+"board": {
+"en": "Chessboard",
+"es": "Tablero de damas y ajedrez",
+"de": "Schachbrett",
+"fr": "Échiquier"
+},
+"file": {
+"en": "Open file",
+"es": "Columna abierta",
+"de": "Offene Linie",
+"fr": "Ligne ouverte (échecs)"
+},
+"rank": {
+"en": "Glossary of chess#Rank"
+},
+"diagonal": {
+"en": "Glossary of chess#Diagonal"
+},
+"centre": {
+"en": "Glossary of chess#Center"
+},
+"king": {
+"en": "King (chess)",
+"es": "Rey (ajedrez)",
+"de": "König (Schach)",
+"fr": "Roi (échecs)"
+},
+"queen": {
+"en": "Queen (chess)",
+"es": "Dama (ajedrez)",
+"de": "Dame (Schach)",
+"fr": "Dame (échecs)"
+},
+"rook": {
+"en": "Rook (chess)",
+"es": "Torre (ajedrez)",
+"de": "Turm (Schach)",
+"fr": "Tour (échecs)"
+},
+"bishop": {
+"en": "Bishop (chess)",
+"es": "Alfil",
+"de": "Läufer (Schach)"
+},
+"knight": {
+"en": "Knight (chess)",
+"es": "Caballo (ajedrez)",
+"de": "Springer (Schach)",
+"fr": "Cavalier (échecs)"
+},
+"pawn": {
+"en": "Pawn (chess)",
+"es": "Peón (ajedrez)",
+"de": "Bauer (Schach)",
+"fr": "Pion (échecs)"
+},
+"castling": {
+"en": "Castling",
+"es": "Enroque",
+"de": "Rochade",
+"fr": "Roque (échecs)"
+},
+"en-passant": {
+"en": "En passant",
+"es": "Captura al paso",
+"de": "En passant",
+"fr": "En passant (échecs)"
+},
+"promotion": {
+"en": "Promotion (chess)",
+"es": "Promoción (ajedrez)",
+"de": "Umwandlung (Schach)",
+"fr": "Promotion (échecs)"
+},
+"underpromotion": {
+"en": "Promotion (chess)#Underpromotion"
+},
+"check": {
+"en": "Check (chess)",
+"es": "Jaque",
+"de": "Schachgebot"
+},
+"checkmate": {
+"en": "Checkmate",
+"es": "Jaque mate",
+"de": "Schachmatt"
+},
+"stalemate": {
+"en": "Stalemate",
+"es": "Rey ahogado",
+"de": "Patt",
+"fr": "Pat (échecs)"
+},
+"draw": {
+"en": "Draw (chess)",
+"es": "Tablas (ajedrez)",
+"de": "Remis",
+"fr": "Nulle"
+},
+"threefold": {
+"en": "Threefold repetition",
+"de": "Stellungswiederholung"
+},
+"fifty": {
+"en": "Fifty-move rule",
+"es": "Regla de los cincuenta movimientos",
+"de": "50-Züge-Regel",
+"fr": "Règle des 50 coups"
+},
+"perpetual": {
+"en": "Perpetual check",
+"es": "Jaque continuo",
+"de": "Dauerschach"
+},
+"resign": {
+"en": "Rules of chess#Resigning"
+},
+"touch-move": {
+"en": "Touch-move rule",
+"es": "Regla de la pieza tocada, pieza movida",
+"de": "Berührt-geführt-Regel"
+},
+"adoube": {
+"en": "Touch-move rule",
+"es": "Regla de la pieza tocada, pieza movida",
+"de": "Berührt-geführt-Regel"
+},
+"opening-phase": {
+"en": "Chess opening",
+"es": "Apertura (ajedrez)",
+"de": "Eröffnung (Schach)"
+},
+"middlegame": {
+"en": "Chess middlegame",
+"es": "Medio juego (ajedrez)",
+"de": "Mittelspiel"
+},
+"endgame-phase": {
+"en": "Chess endgame",
+"es": "Final (ajedrez)",
+"de": "Endspiel (Schach)"
+},
+"minor-major": {
+"en": "Glossary of chess#minor piece"
+},
+"material": {
+"en": "Glossary of chess#Material"
+},
+"illegal-move": {
+"en": "Glossary of chess#Illegal move"
+},
+"dead-position": {
+"en": "Rules of chess#Dead position"
+},
+"arbiter": {
+"en": "Arbiter (chess)",
+"de": "Schachschiedsrichter"
+},
+"algebraic": {
+"en": "Algebraic notation (chess)",
+"es": "Notación algebraica"
+},
+"descriptive": {
+"en": "Descriptive notation",
+"es": "Notación descriptiva",
+"fr": "Notation descriptive"
+},
+"figurine": {
+"en": "Chess symbols in Unicode",
+"es": "Símbolos de ajedrez en Unicode",
+"fr": "Symboles d'échecs en Unicode"
+},
+"long-algebraic": {
+"en": "Algebraic notation (chess)#Long algebraic notation"
+},
+"fen": {
+"en": "Forsyth–Edwards Notation",
+"es": "Notación de Forsyth-Edwards",
+"de": "Forsyth-Edwards-Notation",
+"fr": "Notation Forsyth-Edwards"
+},
+"pgn": {
+"en": "Portable Game Notation",
+"es": "Notación portátil de partida",
+"de": "Portable Game Notation",
+"fr": "Portable Game Notation"
+},
+"signs": {
+"en": "Chess annotation symbols"
+},
+"variation": {
+"en": "Glossary of chess#line"
+},
+"scoresheet": {
+"en": "Glossary of chess#Score sheet"
+},
+"fork": {
+"en": "Fork (chess)",
+"es": "Tenedor (ajedrez)",
+"de": "Gabel (Schach)",
+"fr": "Fourchette (échecs)"
+},
+"pin": {
+"en": "Pin (chess)",
+"es": "Clavada (ajedrez)",
+"de": "Fesselung (Schach)",
+"fr": "Clouage"
+},
+"skewer": {
+"en": "Skewer (chess)",
+"es": "Enfilada (ajedrez)",
+"de": "Spieß (Schach)",
+"fr": "Enfilade (échecs)"
+},
+"discovered": {
+"en": "Discovered attack",
+"es": "Ataque a la descubierta",
+"de": "Abzug (Schach)",
+"fr": "Attaque à la découverte"
+},
+"double-check": {
+"en": "Double check",
+"es": "Jaque doble",
+"de": "Abzug (Schach)#Doppelschach"
+},
+"windmill": {
+"en": "Windmill (chess)",
+"es": "Molino (ajedrez)",
+"de": "Zwickmühle (Schach)",
+"fr": "Moulinet (échecs)"
+},
+"deflection": {
+"en": "Deflection (chess)",
+"de": "Ablenkung (Schach)",
+"fr": "Déviation (échecs)"
+},
+"decoy": {
+"en": "Decoy (chess)",
+"es": "Celada (ajedrez)",
+"de": "Hinlenkung"
+},
+"overload": {
+"en": "Overloading (chess)",
+"es": "Sobrecarga (ajedrez)",
+"de": "Überlastung (Schach)",
+"fr": "Surcharge (échecs)"
+},
+"interference": {
+"en": "Interference (chess)"
+},
+"removing": {
+"en": "Undermining (chess)",
+"de": "Vernichtung der Verteidigung"
+},
+"zwischenzug": {
+"en": "Zwischenzug",
+"es": "Zwischenzug",
+"de": "Zwischenzug",
+"fr": "Zwischenzug"
+},
+"desperado": {
+"en": "Desperado (chess)",
+"fr": "Desperado (échecs)"
+},
+"sacrifice": {
+"en": "Sacrifice (chess)",
+"es": "Sacrificio (ajedrez)",
+"de": "Opfer (Schach)",
+"fr": "Sacrifice (échecs)"
+},
+"combination": {
+"en": "Combination (chess)",
+"es": "Combinación (ajedrez)",
+"de": "Kombination (Schach)",
+"fr": "Combinaison (échecs)"
+},
+"back-rank": {
+"en": "Back-rank checkmate",
+"es": "Mate del pasillo",
+"de": "Grundreihenmatt"
+},
+"smothered": {
+"en": "Smothered mate",
+"es": "Mate de la coz",
+"de": "Ersticktes Matt",
+"fr": "Mat à l'étouffée"
+},
+"arabian": {
+"en": "Checkmate pattern#Arabian mate"
+},
+"anastasia": {
+"en": "Checkmate pattern",
+"es": "Patrones de mate"
+},
+"boden": {
+"en": "Boden's Mate",
+"de": "Boden-Matt"
+},
+"legal": {
+"en": "Legal Trap",
+"es": "Mate de Legal",
+"de": "Seekadettenmatt",
+"fr": "Mat de Legal"
+},
+"scholars": {
+"en": "Scholar's mate",
+"es": "Mate del pastor",
+"de": "Schäfermatt",
+"fr": "Coup du berger"
+},
+"fools": {
+"en": "Fool's mate",
+"es": "Mate del loco",
+"de": "Narrenmatt",
+"fr": "Mat du lion"
+},
+"greek-gift": {
+"en": "Greek gift sacrifice",
+"de": "Klassisches Läuferopfer"
+},
+"absolute-pin": {
+"en": "Pin (chess)#Absolute pin"
+},
+"forced-move": {
+"en": "Glossary of chess#Forced move"
+},
+"trapped-piece": {
+"en": "Glossary of chess#trapped piece"
+},
+"cross-check": {
+"en": "Cross-check (chess)"
+},
+"mating-net": {
+"en": "Glossary of chess#mating net"
+},
+"king-hunt": {
+"en": "King hunt"
+},
+"damiano": {
+"en": "Checkmate pattern#Damiano's mate"
+},
+"epaulette": {
+"en": "Checkmate pattern#Epaulette mate"
+},
+"opera-mate": {
+"en": "Checkmate pattern",
+"es": "Patrones de mate"
+},
+"double-bishop": {
+"en": "Lasker versus Bauer, Amsterdam, 1889",
+"de": "Lasker – Bauer, Amsterdam 1889",
+"fr": "Lasker - Bauer"
+},
+"exchange-sacrifice": {
+"en": "The exchange (chess)#Exchange sacrifice"
+},
+"sham-sacrifice": {
+"en": "Sacrifice (chess)#Sham sacrifices"
+},
+"poisoned-pawn": {
+"en": "Poisoned Pawn Variation",
+"de": "Bauernraubvariante",
+"fr": "Variante du pion empoisonné"
+},
+"swindle": {
+"en": "Swindle (chess)",
+"es": "Swindle (ajedrez)",
+"fr": "Arnaque (échecs)"
+},
+"battery": {
+"en": "Battery (chess)",
+"es": "Batería (ajedrez)",
+"de": "Batterie (Schach)"
+},
+"initiative": {
+"en": "Initiative (chess)",
+"de": "Initiative (Schach)",
+"fr": "Initiative (échecs)"
+},
+"tempo": {
+"en": "Tempo (chess)",
+"es": "Tempo (ajedrez)",
+"de": "Tempo (Schach)",
+"fr": "Tempo (échecs)"
+},
+"development": {
+"en": "Glossary of chess#Development"
+},
+"gambit": {
+"en": "Gambit",
+"es": "Gambito",
+"de": "Gambit",
+"fr": "Gambit (échecs)"
+},
+"fianchetto": {
+"en": "Fianchetto",
+"es": "Fianchetto",
+"de": "Fianchetto",
+"fr": "Fianchetto"
+},
+"outpost": {
+"en": "Outpost (chess)",
+"es": "Casilla fuerte",
+"de": "Vorposten (Schach)",
+"fr": "Avant-poste (échecs)"
+},
+"weak-square": {
+"en": "Glossary of chess#Hole"
+},
+"bad-bishop": {
+"en": "Glossary of chess#Bad bishop"
+},
+"bishop-pair": {
+"en": "Glossary of chess#Bishop pair"
+},
+"opposite-bishops": {
+"en": "Opposite-colored bishops endgame",
+"fr": "Finale de fous de couleurs opposées"
+},
+"doubled": {
+"en": "Doubled pawns",
+"es": "Peones doblados",
+"de": "Doppelbauer (Schach)",
+"fr": "Pions doublés"
+},
+"isolated": {
+"en": "Isolated pawn",
+"es": "Peón aislado",
+"de": "Isolani (Schach)",
+"fr": "Pion isolé"
+},
+"backward": {
+"en": "Backward pawn",
+"es": "Peón retrasado"
+},
+"passed": {
+"en": "Passed pawn",
+"es": "Peón pasado",
+"de": "Freibauer (Schach)",
+"fr": "Pion passé"
+},
+"majority": {
+"en": "Glossary of chess#Majority"
+},
+"minority": {
+"en": "Minority attack",
+"de": "Minoritätsangriff",
+"fr": "Attaque de minorité"
+},
+"chain": {
+"en": "Glossary of chess#Pawn chain"
+},
+"hanging-pawns": {
+"en": "Pawn structure#Hanging pawns"
+},
+"blockade": {
+"en": "Glossary of chess#Blockade"
+},
+"prophylaxis": {
+"en": "Prophylaxis (chess)",
+"es": "Profilaxis (ajedrez)",
+"fr": "Prophylaxie (échecs)"
+},
+"overprotection": {
+"en": "Glossary of chess#Overprotection"
+},
+"space": {
+"en": "Glossary of chess#Space"
+},
+"exchange": {
+"en": "The exchange (chess)",
+"es": "Calidad (ajedrez)",
+"de": "Qualität (Schach)",
+"fr": "Qualité (échecs)"
+},
+"counterplay": {
+"en": "Glossary of chess#Counterplay"
+},
+"luft": {
+"en": "Flight square#Luft"
+},
+"en-prise": {
+"en": "Glossary of chess#En prise"
+},
+"kingside": {
+"en": "Glossary of chess#Kingside"
+},
+"strategy-tactics": {
+"en": "Chess strategy",
+"es": "Estrategia (ajedrez)",
+"de": "Strategie (Schach)"
+},
+"compensation": {
+"en": "Compensation (chess)",
+"de": "Kompensation (Schach)",
+"fr": "Compensation (échecs)"
+},
+"pawn-structure": {
+"en": "Pawn structure",
+"es": "Estructura de peones",
+"de": "Bauernstruktur",
+"fr": "Structure de pions"
+},
+"pawn-islands": {
+"en": "Glossary of chess#pawn island"
+},
+"pawn-centre": {
+"en": "Glossary of chess#Pawn centre"
+},
+"pawn-break": {
+"en": "Glossary of chess#Pawn break"
+},
+"pawn-storm": {
+"en": "Pawn storm"
+},
+"outside-passed": {
+"en": "Passed pawn",
+"es": "Peón pasado",
+"de": "Freibauer (Schach)",
+"fr": "Pion passé"
+},
+"tripled": {
+"en": "Doubled pawns#Tripled and quadrupled pawns"
+},
+"coordination": {
+"en": "Glossary of chess#Mobility"
+},
+"good-bishop": {
+"en": "Glossary of chess#Good bishop"
+},
+"opposition": {
+"en": "Opposition (chess)",
+"es": "Oposición (ajedrez)",
+"de": "Opposition (Schach)",
+"fr": "Opposition (échecs)"
+},
+"zugzwang": {
+"en": "Zugzwang",
+"es": "Zugzwang",
+"de": "Zugzwang",
+"fr": "Zugzwang"
+},
+"square-rule": {
+"en": "King and pawn versus king endgame#Rule of the square"
+},
+"triangulation": {
+"en": "Triangulation (chess)",
+"es": "Triangulación (ajedrez)",
+"de": "Dreiecksmanöver",
+"fr": "Triangulation (échecs)"
+},
+"key-squares": {
+"en": "Key square",
+"fr": "Case-clé"
+},
+"lucena": {
+"en": "Lucena position",
+"es": "Posición Lucena",
+"de": "Turmendspiel#Lucena-Stellung",
+"fr": "Position de Lucena"
+},
+"philidor-position": {
+"en": "Philidor position",
+"de": "Philidor-Stellung",
+"fr": "Position de Philidor"
+},
+"rook-behind": {
+"en": "Tarrasch rule",
+"es": "Regla de Tarrasch"
+},
+"wrong-bishop": {
+"en": "Wrong bishop"
+},
+"fortress": {
+"en": "Fortress (chess)",
+"de": "Festung (Schach)",
+"fr": "Forteresse (échecs)"
+},
+"study": {
+"en": "Endgame study",
+"es": "Estudio (ajedrez)",
+"de": "Studie (Schach)",
+"fr": "Étude d'échecs"
+},
+"problem": {
+"en": "Chess problem",
+"es": "Problema de ajedrez",
+"de": "Schachkomposition"
+},
+"corresponding": {
+"en": "Corresponding squares"
+},
+"mutual-zugzwang": {
+"en": "Zugzwang#Reciprocal zugzwang"
+},
+"ladder": {
+"en": "Checkmate#Two major pieces"
+},
+"helpmate": {
+"en": "Helpmate",
+"de": "Hilfsmatt",
+"fr": "Mat aidé"
+},
+"retro": {
+"en": "Retrograde analysis",
+"es": "Ajedrez retrospectivo",
+"de": "Retrograde Analyse",
+"fr": "Analyse rétrograde"
+},
+"blunder": {
+"en": "Blunder (chess)",
+"es": "Error garrafal (ajedrez)",
+"de": "Patzer (Schach)"
+},
+"patzer": {
+"en": "Glossary of chess#Patzer"
+},
+"zeitnot": {
+"en": "Time trouble",
+"es": "Zeitnot",
+"de": "Zeitnot",
+"fr": "Zeitnot"
+},
+"clock": {
+"en": "Chess clock",
+"es": "Reloj de ajedrez",
+"de": "Schachuhr",
+"fr": "Pendule de jeu"
+},
+"increment": {
+"en": "Chess clock",
+"es": "Reloj de ajedrez",
+"de": "Schachuhr",
+"fr": "Pendule de jeu"
+},
+"elo": {
+"en": "Elo rating system",
+"es": "Sistema de puntuación Elo",
+"de": "Elo-Zahl",
+"fr": "Classement Elo"
+},
+"titles": {
+"en": "Grandmaster (chess)",
+"es": "Gran maestro internacional",
+"de": "Großmeister (Schach)",
+"fr": "Grand maître international"
+},
+"round-robin": {
+"en": "Round-robin tournament",
+"es": "Sistema de todos contra todos",
+"de": "Jeder-gegen-jeden-Turnier",
+"fr": "Tournoi toutes rondes"
+},
+"swiss": {
+"en": "Swiss-system tournament",
+"es": "Sistema suizo",
+"de": "Schweizer System",
+"fr": "Système suisse"
+},
+"tie-break": {
+"en": "Sonneborn–Berger score",
+"es": "Puntuación Sonneborn–Berger",
+"de": "Sonneborn-Berger-Zahl",
+"fr": "Système Sonneborn-Berger"
+},
+"simul": {
+"en": "Simultaneous exhibition",
+"es": "Partidas simultáneas de ajedrez",
+"de": "Simultanschach",
+"fr": "Partie simultanée"
+},
+"blindfold": {
+"en": "Blindfold chess",
+"es": "Ajedrez a la ciega",
+"de": "Blindschach"
+},
+"correspondence": {
+"en": "Correspondence chess",
+"es": "Ajedrez postal",
+"de": "Fernschach",
+"fr": "Échecs par correspondance"
+},
+"adjournment": {
+"en": "Adjournment (games)",
+"es": "Partida aplazada (ajedrez)",
+"de": "Hängepartie"
+},
+"theory": {
+"en": "Chess theory#Opening theory"
+},
+"eco": {
+"en": "List of ECO codes",
+"es": "Anexo:Aperturas de ajedrez",
+"de": "ECO-Schlüssel",
+"fr": "Liste des ouvertures d'échecs suivant le code ECO"
+},
+"transposition": {
+"en": "Transposition (chess)",
+"es": "Transposición (ajedrez)",
+"de": "Zugumstellung",
+"fr": "Transposition (échecs)"
+},
+"kriegspiel": {
+"en": "Kriegspiel (chess)",
+"de": "Kriegspiel",
+"fr": "Kriegspiel"
+},
+"chess960": {
+"en": "Chess960",
+"es": "Ajedrez aleatorio de Fischer",
+"de": "Schach960",
+"fr": "Échecs aléatoires Fischer"
+},
+"engine": {
+"en": "Chess engine",
+"es": "Motor de ajedrez",
+"de": "Schachprogramm"
+},
+"hypermodernism": {
+"en": "Hypermodernism (chess)",
+"es": "Escuela hipermoderna de ajedrez",
+"de": "Hypermoderne Schule",
+"fr": "École hypermoderne"
+},
+"brilliancy": {
+"en": "Glossary of chess#brilliancy"
+},
+"odds": {
+"en": "Handicap (chess)",
+"es": "Ajedrez con handicap",
+"de": "Vorgabepartie",
+"fr": "Partie à avantage"
+},
+"friendly": {
+"en": "Glossary of chess#Skittles"
+},
+"consultation": {
+"en": "Glossary of chess#consultation game"
+},
+"grandmaster-draw": {
+"en": "Draw by agreement#Grandmaster draw"
+},
+"armageddon": {
+"en": "Fast chess#Armageddon"
+},
+"norm": {
+"en": "Norm (chess)",
+"fr": "Norme (échecs)"
+},
+"second": {
+"en": "Glossary of chess#second"
+},
+"staunton-pieces": {
+"en": "Staunton chess set",
+"es": "Piezas Staunton",
+"de": "Staunton-Figuren",
+"fr": "Jeu de pièces d'échecs Staunton"
+},
+"lewis": {
+"en": "Lewis chessmen",
+"es": "Ajedrez de la isla de Lewis",
+"de": "Lewis-Schachfiguren",
+"fr": "Figurines de Lewis"
+},
+"chaturanga": {
+"en": "Chaturanga",
+"es": "Chaturanga",
+"de": "Chaturanga"
+},
+"shatranj": {
+"en": "Shatranj",
+"es": "Shatranj",
+"de": "Schatrandsch",
+"fr": "Shatranj"
+},
+"the-turk": {
+"en": "Mechanical Turk",
+"es": "El Turco",
+"de": "Schachtürke",
+"fr": "Turc mécanique"
+},
+"regence": {
+"en": "Café de la Régence",
+"es": "Café de la Régence",
+"de": "Café de la Régence"
+},
+"knights-tour": {
+"en": "Knight's tour",
+"es": "Problema del caballo",
+"de": "Springerproblem",
+"fr": "Problème du cavalier"
+},
+"living-chess": {
+"en": "Human chess",
+"de": "Lebendschach",
+"fr": "Échecs humains"
+},
+"romantic": {
+"en": "Romantic chess",
+"es": "Escuela romántica de ajedrez",
+"de": "Romantische Schule",
+"fr": "Ère romantique des échecs"
+},
+"classical-school": {
+"en": "School of chess#Classical school"
+},
+"open-games": {
+"en": "Open Game",
+"es": "Apertura abierta",
+"de": "Offene Spiele",
+"fr": "Début ouvert"
+},
+"semi-open": {
+"en": "Semi-Open Game",
+"es": "Apertura semiabierta",
+"de": "Halboffene Spiele",
+"fr": "Début semi-ouvert"
+},
+"closed-games": {
+"en": "Closed Game",
+"es": "Apertura cerrada",
+"de": "Geschlossene Spiele",
+"fr": "Début fermé"
+},
+"flank": {
+"en": "Flank opening",
+"es": "Apertura de flanco",
+"fr": "Ouverture de flanc"
+},
+"ruy-lopez": {
+"en": "Ruy Lopez",
+"es": "Apertura española",
+"de": "Spanische Partie",
+"fr": "Partie espagnole"
+},
+"marshall": {
+"en": "Marshall Attack",
+"de": "Marshall-Angriff",
+"fr": "Gambit Marshall"
+},
+"berlin": {
+"en": "Berlin Defence",
+"de": "Berliner Verteidigung"
+},
+"italian": {
+"en": "Italian Game",
+"es": "Apertura italiana",
+"fr": "Partie italienne"
+},
+"evans": {
+"en": "Evans Gambit",
+"es": "Gambito Evans",
+"de": "Evans-Gambit",
+"fr": "Gambit Evans"
+},
+"two-knights": {
+"en": "Two Knights Defense",
+"es": "Defensa de los dos caballos",
+"de": "Zweispringerspiel im Nachzuge",
+"fr": "Défense des deux cavaliers"
+},
+"fried-liver": {
+"en": "Fried Liver Attack",
+"de": "Fegatello-Variante",
+"fr": "Attaque Fegatello"
+},
+"scotch": {
+"en": "Scotch Game",
+"es": "Apertura escocesa",
+"de": "Schottische Partie",
+"fr": "Partie écossaise"
+},
+"four-knights": {
+"en": "Four Knights Game",
+"es": "Apertura de los cuatro caballos",
+"de": "Vierspringerspiel",
+"fr": "Partie des quatre cavaliers"
+},
+"petrov": {
+"en": "Petroff Defence",
+"es": "Defensa Petrov",
+"de": "Russische Verteidigung",
+"fr": "Défense russe"
+},
+"philidor-defence": {
+"en": "Philidor Defence",
+"es": "Defensa Philidor",
+"de": "Philidor-Verteidigung",
+"fr": "Défense Philidor"
+},
+"kings-gambit": {
+"en": "King's Gambit",
+"es": "Gambito de rey",
+"de": "Königsgambit",
+"fr": "Gambit du roi"
+},
+"vienna": {
+"en": "Vienna Game",
+"es": "Apertura vienesa",
+"de": "Wiener Partie",
+"fr": "Partie viennoise"
+},
+"bishops-opening": {
+"en": "Bishop's Opening",
+"es": "Apertura de alfil",
+"de": "Läuferspiel"
+},
+"danish": {
+"en": "Danish Gambit",
+"es": "Gambito danés",
+"de": "Nordisches Gambit",
+"fr": "Gambit danois"
+},
+"sicilian": {
+"en": "Sicilian Defence",
+"es": "Defensa siciliana",
+"de": "Sizilianische Verteidigung",
+"fr": "Défense sicilienne"
+},
+"najdorf": {
+"en": "Sicilian Defence, Najdorf Variation",
+"de": "Najdorf-Variante",
+"fr": "Variante Najdorf"
+},
+"dragon": {
+"en": "Sicilian Defence, Dragon Variation",
+"de": "Drachenvariante",
+"fr": "Variante du dragon"
+},
+"smith-morra": {
+"en": "Morra Gambit",
+"de": "Morra-Gambit",
+"fr": "Gambit Morra"
+},
+"french": {
+"en": "French Defence",
+"es": "Defensa francesa",
+"de": "Französische Verteidigung",
+"fr": "Défense française"
+},
+"winawer": {
+"en": "French Defence#Winawer Variation"
+},
+"caro-kann": {
+"en": "Caro–Kann Defence",
+"es": "Defensa Caro-Kann",
+"de": "Caro-Kann-Verteidigung"
+},
+"pirc": {
+"en": "Pirc Defence",
+"es": "Defensa Pirc",
+"de": "Pirc-Ufimzew-Verteidigung",
+"fr": "Défense Pirc"
+},
+"scandinavian": {
+"en": "Scandinavian Defense",
+"es": "Defensa escandinava",
+"de": "Skandinavische Verteidigung",
+"fr": "Défense scandinave"
+},
+"alekhine-defence": {
+"en": "Alekhine's Defence",
+"es": "Defensa Alekhine",
+"de": "Aljechin-Verteidigung"
+},
+"queens-gambit": {
+"en": "Queen's Gambit",
+"es": "Gambito de dama",
+"de": "Damengambit",
+"fr": "Gambit dame"
+},
+"qga": {
+"en": "Queen's Gambit Accepted",
+"de": "Angenommenes Damengambit",
+"fr": "Gambit dame accepté"
+},
+"qgd": {
+"en": "Queen's Gambit Declined",
+"es": "Gambito de dama declinado",
+"de": "Abgelehntes Damengambit",
+"fr": "Gambit dame refusé"
+},
+"slav": {
+"en": "Slav Defense",
+"es": "Defensa eslava",
+"de": "Slawische Verteidigung",
+"fr": "Défense slave"
+},
+"semi-slav": {
+"en": "Semi-Slav Defense",
+"es": "Defensa semieslava",
+"de": "Halbslawische Verteidigung",
+"fr": "Défense semi-slave"
+},
+"tarrasch-defence": {
+"en": "Tarrasch Defense",
+"es": "Defensa Tarrasch",
+"de": "Tarrasch-Verteidigung",
+"fr": "Défense Tarrasch"
+},
+"albin": {
+"en": "Albin Countergambit",
+"es": "Contragambito Albin",
+"de": "Albins Gegengambit"
+},
+"catalan": {
+"en": "Catalan Opening",
+"es": "Apertura catalana",
+"de": "Katalanische Eröffnung"
+},
+"kings-indian": {
+"en": "King's Indian Defence",
+"es": "Defensa india de rey",
+"de": "Königsindische Verteidigung",
+"fr": "Défense est-indienne"
+},
+"nimzo-indian": {
+"en": "Nimzo-Indian Defence",
+"es": "Defensa Nimzo-India",
+"de": "Nimzowitsch-Indische Verteidigung",
+"fr": "Défense nimzo-indienne"
+},
+"queens-indian": {
+"en": "Queen's Indian Defense",
+"es": "Defensa india de dama",
+"de": "Damenindische Verteidigung",
+"fr": "Défense ouest-indienne"
+},
+"grunfeld": {
+"en": "Grünfeld Defence",
+"es": "Defensa Grünfeld",
+"de": "Grünfeld-Indische Verteidigung",
+"fr": "Défense Grünfeld"
+},
+"benoni": {
+"en": "Modern Benoni"
+},
+"benko": {
+"en": "Benko Gambit",
+"es": "Gambito Volga",
+"de": "Wolga-Gambit"
+},
+"budapest": {
+"en": "Budapest Gambit",
+"es": "Defensa Budapest",
+"de": "Budapester Gambit"
+},
+"dutch": {
+"en": "Dutch Defence",
+"es": "Defensa holandesa",
+"de": "Holländische Verteidigung",
+"fr": "Défense hollandaise"
+},
+"london": {
+"en": "London System",
+"es": "Apertura de alfil de dama",
+"de": "Londoner System",
+"fr": "Système de Londres"
+},
+"trompowsky": {
+"en": "Trompowsky Attack",
+"es": "Ataque Trompowsky",
+"de": "Trompowsky-Eröffnung",
+"fr": "Attaque Trompowsky"
+},
+"english": {
+"en": "English Opening",
+"es": "Apertura inglesa",
+"de": "Englische Eröffnung",
+"fr": "Ouverture anglaise"
+},
+"reti-opening": {
+"en": "Réti Opening",
+"es": "Apertura Réti",
+"de": "Réti-Eröffnung",
+"fr": "Début Réti"
+},
+"bird": {
+"en": "Bird's Opening",
+"es": "Apertura Bird",
+"de": "Bird-Eröffnung",
+"fr": "Ouverture Bird"
+},
+"orangutan": {
+"en": "Sokolsky Opening",
+"es": "Apertura Sokolsky",
+"de": "Sokolski-Eröffnung",
+"fr": "Ouverture de l'orang-outang"
+},
+"bogo-indian": {
+"en": "Bogo-Indian Defence",
+"es": "Defensa Bogoindia",
+"de": "Bogoljubow-Indische Verteidigung"
+},
+"indian-defences": {
+"en": "Indian Defence",
+"de": "Indische Verteidigung",
+"fr": "Défense indienne"
+},
+"allgaier": {
+"en": "King's Gambit#Classical Variation"
+},
+"blackmar-diemer": {
+"en": "Blackmar–Diemer Gambit",
+"es": "Gambito Blackmar-Diemer",
+"de": "Blackmar-Diemer-Gambit"
+},
+"elephant-trap": {
+"en": "Queen's Gambit Declined, Elephant Trap",
+"fr": "Piège de l'éléphant"
+},
+"lasker-trap": {
+"en": "Albin Countergambit, Lasker Trap",
+"es": "Celada Lasker"
+},
+"noahs-ark": {
+"en": "Ruy Lopez, Noah's Ark Trap",
+"de": "Arche-Noah-Falle",
+"fr": "Piège de l'arche de Noé"
+},
+"blackburne-shilling": {
+"en": "Blackburne Shilling Gambit",
+"es": "Gambito Blackburne",
+"de": "Blackburne-Gambit"
+},
+"siberian": {
+"en": "Sicilian Defence, Smith–Morra Gambit, Siberian Trap",
+"de": "Sibirische Falle"
+},
+"rubinstein-trap": {
+"en": "Queen's Gambit Declined, Rubinstein Trap",
+"de": "Rubinstein-Falle"
+},
+"mortimer": {
+"en": "Ruy Lopez, Mortimer Trap",
+"fr": "Piège de Mortimer"
+},
+"immortal": {
+"en": "Immortal Game",
+"es": "Inmortal (partida de ajedrez)",
+"de": "Unsterbliche Partie",
+"fr": "Partie immortelle"
+},
+"evergreen": {
+"en": "Evergreen Game",
+"es": "Siempreviva (partida de ajedrez)",
+"de": "Immergrüne Partie",
+"fr": "La Toujours Jeune"
+},
+"opera": {
+"en": "Opera Game",
+"de": "Morphy – Karl von Braunschweig und Graf Isoard, Paris 1858",
+"fr": "Partie de l'opéra"
+},
+"lasker-bauer": {
+"en": "Lasker versus Bauer, Amsterdam, 1889",
+"de": "Lasker – Bauer, Amsterdam 1889",
+"fr": "Lasker - Bauer"
+},
+"century": {
+"en": "Game of the Century (chess)",
+"es": "Byrne-Fischer (partida de ajedrez)",
+"de": "Partie des Jahrhunderts",
+"fr": "Partie du siècle"
+},
+"kasparov-topalov": {
+"en": "Kasparov's Immortal",
+"es": "Inmortal de Kaspárov",
+"de": "Kasparow – Topalow, Wijk aan Zee 1999"
+},
+"world-championship": {
+"en": "World Chess Championship",
+"es": "Campeonato Mundial de Ajedrez",
+"de": "Schachweltmeisterschaft",
+"fr": "Championnat du monde d'échecs"
+},
+"candidates": {
+"en": "Candidates Tournament",
+"es": "Torneo de candidatos de la FIDE",
+"de": "Kandidatenturnier"
+},
+"fide": {
+"en": "FIDE",
+"es": "Federación Internacional de Ajedrez",
+"de": "FIDE",
+"fr": "Fédération internationale des échecs"
+},
+"olympiad": {
+"en": "Chess Olympiad",
+"es": "Olimpiadas de ajedrez",
+"de": "Schacholympiade"
+},
+"philidor": {
+"en": "François-André Danican Philidor",
+"es": "François-André Danican Philidor",
+"de": "François-André Danican Philidor",
+"fr": "François-André Danican Philidor"
+},
+"anderssen": {
+"en": "Adolf Anderssen",
+"es": "Adolf Anderssen",
+"de": "Adolf Anderssen"
+},
+"morphy": {
+"en": "Paul Morphy",
+"es": "Paul Morphy",
+"de": "Paul Morphy",
+"fr": "Paul Morphy"
+},
+"steinitz": {
+"en": "Wilhelm Steinitz",
+"es": "Wilhelm Steinitz",
+"de": "Wilhelm Steinitz",
+"fr": "Wilhelm Steinitz"
+},
+"lasker": {
+"en": "Emanuel Lasker",
+"es": "Emanuel Lasker",
+"de": "Emanuel Lasker",
+"fr": "Emanuel Lasker"
+},
+"capablanca": {
+"en": "José Raúl Capablanca",
+"es": "José Raúl Capablanca",
+"de": "José Raúl Capablanca",
+"fr": "José Raúl Capablanca"
+},
+"alekhine": {
+"en": "Alexander Alekhine",
+"es": "Alexander Alekhine",
+"de": "Alexander Alexandrowitsch Aljechin"
+},
+"euwe": {
+"en": "Max Euwe",
+"es": "Max Euwe",
+"de": "Max Euwe",
+"fr": "Max Euwe"
+},
+"botvinnik": {
+"en": "Mikhail Botvinnik",
+"es": "Mijaíl Botvínnik",
+"de": "Michail Moissejewitsch Botwinnik",
+"fr": "Mikhaïl Botvinnik"
+},
+"smyslov": {
+"en": "Vasily Smyslov",
+"es": "Vasili Smyslov",
+"de": "Wassili Wassiljewitsch Smyslow",
+"fr": "Vassily Smyslov"
+},
+"tal": {
+"en": "Mikhail Tal",
+"es": "Mijaíl Tal",
+"de": "Michail Tal",
+"fr": "Mikhaïl Tal"
+},
+"petrosian": {
+"en": "Tigran Petrosian",
+"es": "Tigrán Petrosián",
+"de": "Tigran Petrosjan",
+"fr": "Tigran Petrossian"
+},
+"spassky": {
+"en": "Boris Spassky",
+"es": "Borís Spaski",
+"de": "Boris Wassiljewitsch Spasski"
+},
+"fischer": {
+"en": "Bobby Fischer",
+"es": "Bobby Fischer",
+"de": "Bobby Fischer"
+},
+"karpov": {
+"en": "Anatoly Karpov",
+"es": "Anatoli Kárpov",
+"de": "Anatoli Jewgenjewitsch Karpow"
+},
+"kasparov": {
+"en": "Garry Kasparov",
+"es": "Garri Kaspárov",
+"de": "Garri Kimowitsch Kasparow",
+"fr": "Garry Kasparov"
+},
+"kramnik": {
+"en": "Vladimir Kramnik",
+"es": "Vladímir Krámnik",
+"de": "Wladimir Borissowitsch Kramnik",
+"fr": "Vladimir Kramnik"
+},
+"khalifman": {
+"en": "Alexander Khalifman",
+"es": "Aleksandr Jálifman",
+"de": "Alexander Walerjewitsch Chalifman"
+},
+"ponomariov": {
+"en": "Ruslan Ponomariov",
+"es": "Ruslán Ponomariov",
+"de": "Ruslan Ponomarjow",
+"fr": "Ruslan Ponomariov"
+},
+"kasimdzhanov": {
+"en": "Rustam Kasimdzhanov",
+"es": "Rustam Kasimdzhanov",
+"de": "Rustam Kasimjanov",
+"fr": "Rustam Qosimjonov"
+},
+"topalov": {
+"en": "Veselin Topalov",
+"es": "Veselin Topalov",
+"de": "Wesselin Topalow",
+"fr": "Veselin Topalov"
+},
+"anand": {
+"en": "Viswanathan Anand",
+"es": "Viswanathan Anand",
+"de": "Viswanathan Anand",
+"fr": "Viswanathan Anand"
+},
+"carlsen": {
+"en": "Magnus Carlsen",
+"es": "Magnus Carlsen",
+"de": "Magnus Carlsen",
+"fr": "Magnus Carlsen"
+},
+"ding": {
+"en": "Ding Liren",
+"es": "Ding Liren",
+"de": "Ding Liren",
+"fr": "Ding Liren"
+},
+"gukesh": {
+"en": "Gukesh Dommaraju",
+"es": "Gukesh Dommaraju",
+"de": "D. Gukesh",
+"fr": "Dommaraju Gukesh"
+},
+"sindarov": {
+"en": "Javokhir Sindarov",
+"es": "Javojir Sindarov",
+"de": "Javohir Sindarov",
+"fr": "Javokhir Sindarov"
+},
+"fivefold": {
+"en": "Threefold repetition#Fivefold repetition"
+},
+"fischer-clock": {
+"en": "Chess clock",
+"es": "Reloj de ajedrez",
+"de": "Schachuhr",
+"fr": "Pendule de jeu"
+},
+"fast-chess": {
+"en": "Fast chess#Rapid"
+},
+"candidate-move": {
+"en": "Candidate move",
+"de": "Kandidatenzug",
+"fr": "Coup candidat"
+},
+"kotov-syndrome": {
+"en": "Alexander Kotov#\"Kotov syndrome\""
+},
+"novelty": {
+"en": "Glossary of chess#Theoretical novelty"
+},
+"waiting-move": {
+"en": "Glossary of chess#Waiting move"
+},
+"xray": {
+"en": "X-ray (chess)",
+"es": "Rayos X (ajedrez)",
+"de": "Röntgenangriff",
+"fr": "Attaque aux rayons X"
+},
+"rook-lift": {
+"en": "Glossary of chess#Rook lift"
+},
+"alekhines-gun": {
+"en": "Alekhine's gun"
+},
+"connected-rooks": {
+"en": "Glossary of chess#Doubled rooks"
+},
+"maroczy-bind": {
+"en": "Maróczy Bind",
+"es": "Lazo de Maróczy",
+"fr": "Système Maróczy"
+},
+"iqp": {
+"en": "Isolated pawn#Isolated queen pawn"
+},
+"domination": {
+"en": "Domination (chess)",
+"de": "Figurenfang"
+},
+"artificial-castling": {
+"en": "Castling#Artificial castling"
+},
+"king-walk": {
+"en": "King walk",
+"de": "Wanderkönig (Schach)"
+},
+"trap": {
+"en": "List of chess traps"
+},
+"announced-mate": {
+"en": "Glossary of chess#announced mate"
+},
+"draw-offer": {
+"en": "Draw by agreement"
+},
+"theoretical-draw": {
+"en": "Draw (chess)#Terminology"
+},
+"tablebase": {
+"en": "Endgame tablebase",
+"es": "Base de datos de tablas de finales",
+"de": "Endspieldatenbank",
+"fr": "Table de finale"
+},
+"troitsky-line": {
+"en": "Two knights endgame#Troitsky line"
+},
+"saavedra": {
+"en": "Saavedra position",
+"es": "Posición Saavedra",
+"de": "Saavedra-Studie",
+"fr": "Position de Saavedra"
+},
+"evaluation": {
+"en": "Glossary of chess#centipawn"
+},
+"performance-rating": {
+"en": "Performance rating (chess)",
+"fr": "Performance Elo (échecs)"
+},
+"woman-titles": {
+"en": "FIDE titles#Woman Grandmaster (WGM)"
+},
+"chess-oscar": {
+"en": "Chess Oscar",
+"es": "Óscar del Ajedrez",
+"de": "Schach-Oscar",
+"fr": "Oscar des échecs"
+},
+"world-cup": {
+"en": "Chess World Cup",
+"es": "Copa del Mundo de Ajedrez",
+"de": "Schach-Weltpokal",
+"fr": "Coupe du monde d'échecs"
+},
+"variant": {
+"en": "Chess variant",
+"es": "Variante del ajedrez",
+"de": "Schachvariante",
+"fr": "Variante du jeu d'échecs"
+},
+"shogi-xiangqi": {
+"en": "Xiangqi",
+"es": "Xiangqi",
+"de": "Xiangqi",
+"fr": "Xiangqi"
+},
+"gottingen": {
+"en": "Göttingen manuscript",
+"es": "Manuscrito de Gotinga",
+"de": "Göttinger Handschrift",
+"fr": "Manuscrit de Göttingen"
+},
+"falkbeer": {
+"en": "Falkbeer Countergambit",
+"es": "Contragambito Falkbeer",
+"de": "Falkbeer-Gegengambit",
+"fr": "Contre-gambit Falkbeer"
+},
+"cunningham": {
+"en": "Alexander Cunningham (jurist)#Cunningham Gambit"
+},
+"latvian": {
+"en": "Latvian Gambit",
+"es": "Gambito letón",
+"de": "Lettisches Gambit",
+"fr": "Gambit letton"
+},
+"ponziani": {
+"en": "Ponziani Opening",
+"es": "Apertura Ponziani",
+"de": "Ponziani-Eröffnung",
+"fr": "Début Ponziani"
+},
+"max-lange": {
+"en": "Max Lange Attack",
+"de": "Max-Lange-Angriff",
+"fr": "Attaque Max Lange"
+},
+"goring": {
+"en": "Scotch Game#Göring Gambit"
+},
+"from": {
+"en": "Bird's Opening#From's Gambit"
+},
+"englund": {
+"en": "Englund Gambit",
+"es": "Gambito Englund",
+"de": "Englund-Gambit",
+"fr": "Gambit Englund"
+},
+"wing-gambit": {
+"en": "Wing Gambit",
+"es": "Gambito del ala",
+"de": "Flügelgambit",
+"fr": "Gambit de l'aile"
+},
+"closed-sicilian": {
+"en": "Sicilian Defence#Closed Sicilian"
+},
+"accelerated-dragon": {
+"en": "Sicilian Defence, Accelerated Dragon",
+"de": "Beschleunigte Drachenvariante",
+"fr": "Variante du dragon accéléré"
+},
+"modern-defence": {
+"en": "Modern Defense",
+"es": "Defensa moderna",
+"de": "Moderne Verteidigung",
+"fr": "Défense moderne"
+},
+"owen": {
+"en": "Owen's Defence",
+"es": "Defensa Owen",
+"de": "Owen-Verteidigung",
+"fr": "Défense Owen"
+},
+"nimzowitsch-defence": {
+"en": "Nimzowitsch Defence",
+"es": "Defensa Nimzowitsch",
+"de": "Nimzowitsch-Verteidigung",
+"fr": "Défense Nimzowitsch"
+},
+"chigorin-defence": {
+"en": "Chigorin Defense",
+"de": "Tschigorin-Verteidigung",
+"fr": "Défense Tchigorine"
+},
+"cambridge-springs": {
+"en": "Queen's Gambit Declined#Cambridge Springs Defense"
+},
+"meran": {
+"en": "Semi-Slav Defense",
+"es": "Defensa semieslava",
+"de": "Halbslawische Verteidigung",
+"fr": "Défense semi-slave"
+},
+"colle": {
+"en": "Colle System",
+"es": "Sistema Colle",
+"de": "Colle-System",
+"fr": "Système Colle"
+},
+"torre-attack": {
+"en": "Torre Attack",
+"es": "Ataque Torre",
+"de": "Torre-Angriff",
+"fr": "Attaque Torre"
+},
+"veresov": {
+"en": "Richter–Veresov Attack",
+"es": "Apertura Veresov",
+"de": "Weressow-Eröffnung",
+"fr": "Attaque Richter-Veressov"
+},
+"stonewall": {
+"en": "Stonewall Attack",
+"de": "Stonewall-Angriff",
+"fr": "Attaque Stonewall"
+},
+"old-indian": {
+"en": "Old Indian Defense",
+"es": "Defensa india antigua",
+"de": "Altindische Verteidigung",
+"fr": "Défense vieille-indienne"
+},
+"larsen-opening": {
+"en": "Nimzowitsch–Larsen Attack",
+"es": "Apertura Larsen",
+"de": "Larsen-System",
+"fr": "Début Larsen"
+},
+"grob": {
+"en": "Grob's Attack",
+"es": "Ataque Grob",
+"de": "Grobs Angriff",
+"fr": "Début Grob"
+}
+}

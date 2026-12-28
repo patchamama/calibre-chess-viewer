@@ -3,12 +3,15 @@ import { Chess } from 'chess.js'
 import { t } from '../i18n'
 import { Board, type Move } from '../chess/Board'
 import { LETTERS, spell } from '../chess/notation'
-import type { Term } from '../chess/terms'
+import { inLevel, type Level, type Term } from '../chess/terms'
 import { VERSION } from '../version'
 
 export type Tongue = 'en' | 'es' | 'de'
 export const TONGUES: Record<Tongue, string> = { en: 'English', es: 'Español', de: 'Deutsch' }
-export interface Entry { id: string; part: string; names: string[]; text: string; info?: string; result?: string; start?: string; line?: string[]; shown?: number }
+export interface Entry { id: string; part: string; names: string[]; text: string; info?: string; result?: string; start?: string; line?: string[]; shown?: number; said?: Said[]; wiki?: { language: string; title: string; url: string }; photo?: { src: string; author: string; licence: string; page: string }; card?: [string, string][]; match?: string }
+/** An entry in one of the four languages, with what its word means word for word. */
+interface Said { language: string; names: string[]; word?: string; means?: string }
+const FOUR: Record<string, string> = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français' }
 interface Table { id: string; title: string; head: string[]; rows: string[][]; note: string }
 export interface Book { language: Tongue; title: string; epub: string; markdown: string; source: string; parts: { id: string; name: string }[]; entries: Entry[]; tables: Table[] }
 
@@ -24,7 +27,7 @@ export function dictionaryOf(tongue: Tongue): Promise<Book> {
   return book
 }
 const short = (text: string) => { const s = text.replaceAll('*', ''); if (s.length <= 260) return s; const end = s.slice(0, 260).lastIndexOf('. '); return end > 80 ? s.slice(0, end + 1) : `${s.slice(0, s.lastIndexOf(' ', 250))}…` }
-export const termsOf = (book: Book, plain: ReadonlySet<string>): Term[] => book.entries.filter((e) => !plain.has(e.id)).map(({ id, names, text }) => ({ id, names, short: short(text) }))
+export const termsOf = (book: Book, level: Level): Term[] => book.entries.filter((e) => inLevel(level, e)).map(({ id, names, text }) => ({ id, names, short: short(text) }))
 const bare = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 /** What is found: first what is called so, then what only speaks of it. */
 export function findEntries(book: Pick<Book, 'entries'>, said: string, part = ''): Entry[] {
@@ -90,8 +93,12 @@ export function Dictionary({ tongue: first, entry, onOpen, onEntry, onClose }: P
             <h3>{shown.names[0]}</h3>
             {shown.names.length > 1 && <p className="also">{shown.names.slice(1).join(', ')}</p>}
             {shown.info && <p className="also">{shown.info}</p>}
+            <Person entry={shown} />
             {shown.text.split('\n').map((p, i) => <p key={i}>{p.split('*').map((s, k) => (k % 2 ? <em key={k}>{s}</em> : s))}</p>)}
+            {shown.match && <h4>{shown.match}</h4>}
             {shown.start && <Study entry={shown} tongue={tongue} />}
+            <Words entry={shown} />
+            {shown.wiki && <p className="also"><a href={shown.wiki.url} target="_blank" rel="noopener">Wikipedia: {shown.wiki.title}</a></p>}
           </article>}
           {table && <article>
             <h3>{table.title}</h3>
@@ -112,11 +119,35 @@ export function Dictionary({ tongue: first, entry, onOpen, onEntry, onClose }: P
   )
 }
 
+/** The photo of a player with its licence, and the lines of the card. */
+function Person({ entry: { photo, card, names } }: { entry: Entry }) {
+  if (!photo && !card) return null
+  return (
+    <div className="person">
+      {photo && <figure><img src={`dictionary/${photo.src}`} alt={names[0]} /><figcaption><a href={photo.page} target="_blank" rel="noopener">{[photo.author, photo.licence].filter(Boolean).join(', ')}</a></figcaption></figure>}
+      {card && <dl>{card.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+    </div>
+  )
+}
+/** How it is said in each language; a person whose name is written alike in all of them needs no table. */
+function Words({ entry: { said = [], part } }: { entry: Entry }) {
+  const person = part === 'champion' || part === 'player'
+  if (!said.length || (person && new Set(said.map((s) => s.names[0])).size < 2)) return null
+  return (
+    <dl className="tongues" aria-label={t.inLanguages}>
+      {said.map((s) => <div key={s.language}>
+        <dt>{FOUR[s.language]}</dt>
+        <dd lang={s.language}>{(person ? s.names.slice(0, 1) : s.names).join(', ')}{s.means && <span className="means"> {t.means(s.names.length > 1 || s.word !== s.names[0] ? s.word! : '', s.means.replaceAll('*', ''))}</span>}</dd>
+      </div>)}
+    </dl>
+  )
+}
+
 /** The line of an entry on a board: it is played with the buttons or the arrows, and any other move can be tried from it. */
 function Study({ entry, tongue }: { entry: Entry; tongue: Tongue }) {
   const line = useMemo(() => { const c = new Chess(entry.start); return (entry.line ?? []).map((san) => { const m = c.move(san); return { san: m.san, from: m.from as string, to: m.to as string, fen: c.fen() } }) }, [entry])
   // A game is seen from its beginning; an opening where it is defined.
-  const [at, setAt] = useState(entry.part === 'game' ? 0 : entry.shown ?? 0)
+  const [at, setAt] = useState(entry.part === 'game' || entry.match ? 0 : entry.shown ?? 0)
   const [tried, setTried] = useState<Move[]>([])
   const [flipped, setFlipped] = useState(false)
   const now = tried.at(-1) ?? line[at - 1] ?? null
