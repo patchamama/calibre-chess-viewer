@@ -3,7 +3,7 @@ import type { FromText, Opinion, ToText } from '../chess/protocol'
 import { watchMoves } from '../chess/mini'
 import { pgnOf } from '../chess/pgnOut'
 import { DIAGRAM_MARK, parseGameHeader, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
-import { fenAt } from '../chess/tree'
+import { fenAt, stepFrom } from '../chess/tree'
 import { boardsIn, type Box } from './findBoards'
 import { knownOf, look, type Seen } from './look'
 import { nameOf, playersIn } from './position'
@@ -199,11 +199,28 @@ function mark(key: string) {
   for (const m of marks) m.classList.toggle('cv-now', m.dataset.cv === key)
 }
 
+const press = (key: string) => document.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, bubbles: true, cancelable: true }))
+const inside = (m: HTMLElement) => { const r = m.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.left < window.innerWidth && r.top >= 0 && r.top < window.innerHeight }
+const paged = () => document.documentElement.scrollWidth > window.innerWidth + 1 || document.body.scrollWidth > window.innerWidth + 1
+/** Brings the marked move to the screen; with pages, calibre turns them as with its keys. */
+function reveal(turns = 60) {
+  const m = marks.find((x) => x.dataset.cv === now)
+  if (!m || inside(m)) return
+  if (!paged()) { m.scrollIntoView({ block: 'center' }); return }
+  const r = m.getBoundingClientRect()
+  const before = window.scrollX
+  press(r.left < 0 ? 'PageUp' : 'PageDown')
+  window.setTimeout(() => { if (turns && window.scrollX !== before) reveal(turns - 1) }, 30)
+}
+/** The board is asking which line to follow. */
+let asking = false
+
 window.addEventListener('message', (event) => {
   const message = event.data as ToText
   if (!message?.chessViewer) return
   event.stopImmediatePropagation()
-  if (message.chessViewer === 'show') mark(`${message.game}:${message.node}`)
+  if (message.chessViewer === 'show') { mark(`${message.game}:${message.node}`); reveal() }
+  if (message.chessViewer === 'asking') asking = message.on
   if (message.chessViewer === 'settings') {
     const before = JSON.stringify(settings?.diagrams)
     settings = message
@@ -211,7 +228,7 @@ window.addEventListener('message', (event) => {
     if (before !== JSON.stringify(message.diagrams)) { pictured.forEach((p) => void dress(p)); report() }
   }
   if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
-  if (message.chessViewer === 'key') document.dispatchEvent(new KeyboardEvent('keydown', { key: message.key, code: message.key, bubbles: true, cancelable: true }))
+  if (message.chessViewer === 'key') press(message.key)
   if (message.chessViewer === 'opinion') {
     opinions.set(message.opinion.fen, message.opinion)
     for (const p of pictured) if (p.done && p.seen.some((s) => s && (s.source === 'game' ? fenAt(games[s.game].tree, s.node) : s.fen)?.startsWith(message.opinion.fen.split(' ')[0]))) void dress(p)
@@ -220,21 +237,23 @@ window.addEventListener('message', (event) => {
 
 // The arrow keys go through the moves while the board is there and there are moves on the screen.
 window.addEventListener('keydown', (e) => {
+  if (asking && /^(Arrow(Up|Down|Left|Right)|Enter|Escape)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); say({ chessViewer: 'choose', key: e.key }); return }
   const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
   if (!by || !settings?.board || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.target as HTMLElement).closest?.('input, textarea, select')) return
-  const inside = (m: HTMLElement) => { const r = m.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.left < window.innerWidth && r.top >= 0 && r.top < window.innerHeight }
+  const stop = () => { e.preventDefault(); e.stopImmediatePropagation() }
+  const here = marks.find((m) => m.dataset.cv === now)
+  if (now !== null && (here ? inside(here) : now.endsWith(':null'))) {
+    const [game, node] = [Number(now.split(':')[0]), here ? now.slice(now.indexOf(':') + 1) : null]
+    if (games[game] && stepFrom(games[game].tree, node, by).to !== 'end') { stop(); say({ chessViewer: 'step', game, node, by }); return }
+  }
   const moves = marks.filter((m) => m.dataset.cv)
-  const to = stepTo(moves.map((m) => ({ key: m.dataset.cv!, seen: inside(m) })), now, by, games)
+  const to = stepTo(moves.map((m) => ({ key: m.dataset.cv!, seen: inside(m) })), now, by)
   if (to < 0) return
   const key = moves[to].dataset.cv!
   mark(key)
   say({ chessViewer: 'open', game: Number(key.split(':')[0]), node: key.slice(key.indexOf(':') + 1) })
-  const paged = document.documentElement.scrollWidth > window.innerWidth + 1 || document.body.scrollWidth > window.innerWidth + 1
-  // The move is on another page: calibre turns it, with this same key.
-  if (!inside(moves[to]) && paged) return
-  e.preventDefault()
-  e.stopImmediatePropagation()
-  if (!inside(moves[to])) moves[to].scrollIntoView({ block: 'center' })
+  stop()
+  reveal()
 }, true)
 
 // calibre builds each page in this same document and says so with this event.

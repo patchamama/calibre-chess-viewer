@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recognizeGames } from '../src/chess/shared'
 import { captionOf, layout } from '../src/content/redraw'
+import { stepFrom } from '../src/chess/tree'
 import { stepTo } from '../src/content/steps'
 import { opinionOf, styleFrom } from '../src/shell/useDiagrams'
 
@@ -53,18 +54,31 @@ describe('the arrow keys in the text', () => {
   const games = recognizeGames(text, { algorithm: 2 })
   const nodes = [...games[0].tree.nodes.values()].filter((n) => n.san && !n.invalid).sort((a, b) => a.charStart! - b.charStart!)
   const marks = (seen: (i: number) => boolean = () => true) => nodes.map((n, i) => ({ key: `0:${n.id}`, seen: seen(i) }))
-  const go = (from: string | null, by: 1 | -1, list = marks()) => { const i = stepTo(list, from && list[nodes.findIndex((n) => n.san === from)].key, by, games); return i < 0 ? null : nodes[i].san }
+  const go = (from: string | null, by: 1 | -1, list = marks()) => { const i = stepTo(list, from && list[nodes.findIndex((n) => n.san === from)].key, by); return i < 0 ? null : nodes[i].san }
   it('begin with the first move on the screen, or the last one going back', () => {
     expect(go(null, 1)).toBe('e4')
     expect(go(null, 1, marks((i) => i > 1))).toBe('Nf3')
     expect(go(null, -1)).toBe('dxe5')
   })
-  it('follow the game over its variations, and a variation inside it', () => {
-    expect(go('Bg4', 1)).toBe('dxe5')
-    expect(go('exd4', 1)).toBe('Nxd4')
-    expect(go('exd4', -1)).toBe('d4')
+  const id = (san: string, k = 0) => nodes.filter((n) => n.san === san)[k].id
+  const from = (at: string | null, by: 1 | -1) => { const s = stepFrom(games[0].tree, at, by); return s.to === 'ask' ? s.lines.map((n) => n.san) : s.to === 'move' ? nodes.find((n) => n.id === s.node)?.san ?? 'start' : null }
+  it('ask when a variation leaves the line there, the same line first', () => {
+    expect(from(id('d4'), 1)).toEqual(['Bg4', 'exd4'])
+    expect(from(id('Bg4'), 1)).toBe('dxe5')
+    expect(from(id('exd4'), 1)).toBe('Nxd4')
+    expect(from(id('exd4'), -1)).toBe('d4')
   })
-  it('go on with the text where a line ends', () => expect(go('Nf6', 1)).toBe('dxe5'))
+  it('go back from the end of a variation to the move it left from, and end with the game', () => {
+    expect(from(id('Nf6'), 1)).toBe('d4')
+    expect(from(id('dxe5', 1), 1)).toBeNull()
+    expect(from(id('e4'), -1)).toBe('start')
+    expect(from(null, -1)).toBeNull()
+  })
+  it('go from the end of a game to the next one of the text', () => {
+    const two = [{ key: '0:a', seen: true }, { key: '0:b', seen: true }, { key: '1:c', seen: true }]
+    expect(stepTo(two, '0:a', 1)).toBe(2)
+    expect(stepTo(two, '1:c', -1)).toBe(1)
+  })
   it('leave the key to the page when there is nothing more, or no move on the screen', () => {
     expect(go('e4', -1)).toBeNull()
     expect(go(null, 1, marks(() => false))).toBeNull()

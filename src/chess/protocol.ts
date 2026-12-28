@@ -15,6 +15,10 @@ export type FromText =
   /** The ChessReader entry of calibre's settings was pressed. */
   | { chessViewer: 'options' }
   | { chessViewer: 'closed' }
+  /** An arrow key in the text: the board goes on from this move, or asks which line to follow. */
+  | { chessViewer: 'step'; game: number; node: string | null; by: 1 | -1 }
+  /** A key pressed in the text while the board asks. */
+  | { chessViewer: 'choose'; key: string }
   /** The games of the page as PGN with the comments of the text. */
   | { chessViewer: 'pgn'; games: { name: string; pgn: string }[] }
 
@@ -30,4 +34,6 @@ export type ToText =
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }
+  /** The board asks which line to follow: the arrows, Enter and Escape are for it. */
+  | { chessViewer: 'asking'; on: boolean }
   | { chessViewer: 'pgn'; book: string }

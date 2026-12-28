@@ -19,6 +19,22 @@ export function previousOf(tree: GameTree, id: string | null): string | null {
   return parent && tree.nodes.get(parent)?.san ? parent : null
 }
 
+export type Step = { to: 'move'; node: string | null } | { to: 'ask'; lines: GameNode[] } | { to: 'end' }
+/**
+ * Where the next move goes: on with the line, or to a question when others leave it there. The end of a
+ * variation goes back to the move that it left from, where the question comes again. 'end': the end of the game.
+ */
+export function stepFrom(tree: GameTree, id: string | null, by: 1 | -1): Step {
+  if (by < 0) return id ? { to: 'move', node: previousOf(tree, id) } : { to: 'end' }
+  const lines = childrenOf(tree, id)
+  if (lines.length) return lines.length > 1 ? { to: 'ask', lines } : { to: 'move', node: lines[0].id }
+  for (let at = id; at; at = previousOf(tree, at)) {
+    const from = previousOf(tree, at)
+    if (childrenOf(tree, from)[0]?.id !== at) return { to: 'move', node: from }
+  }
+  return { to: 'end' }
+}
+
 /** "12." or "12…" before a move, when it is needed. */
 export const numberOf = (n: Pick<GameNode, 'moveNumber' | 'color'>, first: boolean) => (n.color === 'white' ? `${n.moveNumber}.` : first ? `${n.moveNumber}…` : '')
 

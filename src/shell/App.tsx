@@ -3,7 +3,7 @@ import { t } from '../i18n'
 import type { FromText, ToText } from '../chess/protocol'
 import { addBook, getBook, removeBook, type BookCard } from '../server/store'
 import { Games, type Written } from './Games'
-import { Panel, type Chosen } from './Panel'
+import { Panel, type Chosen, type Steer } from './Panel'
 import { Shelf } from './Shelf'
 import { Divider } from './Divider'
 import { Settings } from './Settings'
@@ -87,6 +87,7 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
   const [page, setPage] = useState<Extract<FromText, { chessViewer: 'games' }> | null>(null)
   const [chosen, setChosen] = useState<Chosen | null>(null)
   const [shown, setShown] = useState(true)
+  const steer = useRef<Steer | null>(null)
   const [setting, setSetting] = useState(false)
   const [written, setWritten] = useState<{ games: Written[] | null; first: number } | null>(null)
   const [title, setTitle] = useState('')
@@ -102,6 +103,8 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
       hearDiagram(m)
       if (m.chessViewer === 'closed') location.hash = ''
       else if (m.chessViewer === 'pgn') setWritten((w) => w && { ...w, games: m.games })
+      else if (m.chessViewer === 'step') steer.current?.step(m.game, m.node, m.by)
+      else if (m.chessViewer === 'choose') steer.current?.choose(m.key)
       else if (m.chessViewer === 'options') setSetting(true)
       // A new page keeps what is on the board: its games are chosen when one is pressed.
       else if (m.chessViewer === 'games') { setPage(m); setChosen((c) => (c ? { ...c, onPage: false } : c)) }
@@ -127,6 +130,7 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
     window.addEventListener('keydown', press)
     return () => window.removeEventListener('keydown', press)
   }, [send, toText])
+  const asking = useCallback((on: boolean) => send({ chessViewer: 'asking', on }), [send])
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
@@ -134,7 +138,7 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
       <Rough />
       <iframe ref={frame} title={t.title} src={`read/index.html?v=${VERSION}#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
       {shown && !options.floating && <Divider split={options.split} onChange={(split) => onOptions({ split })} />}
-      {shown && <Panel page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
+      {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
       {written && <Games {...written} book={title} onClose={() => { setWritten(null); toText() }} />}
       {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }} />}

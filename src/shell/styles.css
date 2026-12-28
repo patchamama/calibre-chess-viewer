@@ -171,3 +171,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 .minis .with { display: flex; align-items: center; gap: 0.6rem; }
 .minis .seen { background: #77736c; border-radius: 6px; line-height: 0; overflow: hidden; }
 @media (max-width: 460px) { .minis { grid-template-columns: 1fr; } .minis .seen { justify-self: center; } }
+.question { display: grid; gap: 0.35rem; border: 2px solid var(--now); border-radius: 8px; padding: 0.6rem; background: var(--soft); }
+.question p { margin: 0; font-weight: 600; }
+.question .hint { font-weight: 400; font-size: 0.82rem; }
+.question .to { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; flex: none; }
+.question .to[aria-current] { background: var(--now); color: #16231e; border-color: var(--now); }
+.question small { display: inline-block; min-width: 6.2em; }
