@@ -118,9 +118,11 @@ export async function recordAll(v: VoiceSettings, voice: string, lines: { say: s
 /** Asks a model how the foreign names of a text are written so that a voice of `lang` says them well. Only the lines it answers as asked. */
 export async function askNames(v: VoiceSettings, names: string[], lang: Lang, signal?: AbortSignal): Promise<string[]> {
   const of = { es: 'Spanish', en: 'English', de: 'German' }[lang]
-  const answer = await (await ask(v, 'chat/completions', json({ model: v.writes, temperature: 0, messages: [
-    { role: 'system', content: `A ${of} text-to-speech voice reads a chess book and says foreign names as if they were ${of}. For each name write how to spell it with ordinary ${of} letters so that it sounds as in its own language. Leave out the names it already says well. Answer one in each line, only "Name = spelling".` },
-    { role: 'user', content: names.join('\n') }] }), signal)).json() as { choices: { message: { content: string } }[] }
+  // Thinking takes a minute for a few names and changes little. A model that does not know this setting is asked without it.
+  const send = async (body: object) => { try { return await ask(v, 'chat/completions', json({ ...body, reasoning_effort: 'none' }), signal) } catch (e) { if (!/^4(00|22) /.test(String((e as Error).message))) throw e; return ask(v, 'chat/completions', json(body), signal) } }
+  const answer = await (await send({ model: v.writes, temperature: 0, messages: [
+    { role: 'system', content: `A ${of} text-to-speech voice reads a chess book and says foreign names as if they were ${of}. For each name write how to spell it with ordinary ${of} letters so that it sounds as in its own language. Leave out every word that is already ${of}, also names of countries, cities and people in their ${of} form, and the names it already says well: when in doubt, leave it out. Answer one in each line, only "Name = spelling".` },
+    { role: 'user', content: names.join('\n') }] })).json() as { choices: { message: { content: string } }[] }
   const known = new Set(names)
   return (answer.choices[0]?.message.content ?? '').split('\n').map((l) => l.replace(/[*"`]/g, '').trim()).filter((l) => { const m = /^([^=]+?)\s*=\s*([\p{L} '-]{1,60})$/u.exec(l); return m && known.has(m[1]) && m[1] !== m[2] })
 }
