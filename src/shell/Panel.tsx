@@ -30,7 +30,8 @@ const whole = (fen: string) => { const [board, turn = 'w', castling = '-', passi
 
 interface Props {
   steer: RefObject<Steer | null>
-  onAsking: (on: boolean) => void
+  /** The first moves of the lines to choose, and the one that is marked; none when there is no question. */
+  onAsking: (lines: string[], pick: number) => void
   page: Extract<FromText, { chessViewer: 'games' }> | null
   chosen: Chosen | null
   diagrams: Diagrams
@@ -127,14 +128,18 @@ export function Panel({ steer, onAsking, page, chosen, diagrams, options, onOpti
   const choose = (key: string) => {
     if (!question) return
     const n = question.lines.length
-    if (key === 'ArrowRight' || key === 'Enter') take(question.pick)
+    if (key.startsWith('#')) take(Number(key.slice(1)))
+    else if (key === 'ArrowRight' || key === 'Enter') take(question.pick)
     else if (key === 'ArrowDown' || key === 'ArrowUp') setAsking({ ...asking!, pick: (question.pick + (key === 'ArrowDown' ? 1 : n - 1)) % n })
     else setAsking(null)
   }
   const onward = () => { if (question) take(question.pick); else if (game && !mine.length) walk(place.index, node, 1) }
   useEffect(() => { steer.current = { step: walk, choose } })
   const isAsked = question !== null
-  useEffect(() => { onAsking(isAsked); return () => onAsking(false) }, [isAsked, onAsking])
+  const offered = question?.lines.map((n) => numberOf(n, true) + spell(n.san, options.letters)).join('\n') ?? ''
+  const pick = question?.pick ?? 0
+  useEffect(() => onAsking(offered ? offered.split('\n') : [], pick), [offered, pick, onAsking])
+  useEffect(() => () => onAsking([], 0), [onAsking])
   const end = () => { if (!tree) return; let at = node; for (let n = nextOf(tree, at); n; n = nextOf(tree, at)) at = n; go(at) }
   const onMove = (m: Move) => {
     const known = tree && !mine.length ? childrenOf(tree, node).find((c) => c.fen!.split(' ').slice(0, 2).join() === m.fen.split(' ').slice(0, 2).join()) : null

@@ -20,11 +20,24 @@ describe('the letters of the pieces', () => {
   })
 })
 describe('the style of the moves', () => {
-  it('has variations in italic and the main line as printed at first', () => {
+  it('has variations in italic and the main line in bold at first', () => {
     const { lines, main, letters } = optionsFrom(null)
-    expect([lines, main, letters]).toEqual(['italic', 'asis', 'asis'])
-    expect(notationCss(lines, main)).toContain('font-style:italic')
+    expect([lines, main, letters]).toEqual(['italic', 'bold', 'asis'])
+    expect(notationCss(lines, main)).toMatch(/font-style:italic.*font-weight:700/)
     expect(notationCss('asis', 'asis')).toBe('')
     expect(notationCss('asis', 'boldmark')).toMatch(/700.*background/)
+  })
+})
+
+describe('the look of one’s own', () => {
+  it('is light blue at first, and is kept without what is broken in it', () => {
+    expect(optionsFrom(null)).toMatchObject({ skin: 'custom', custom: { squares: { dark: '#8db7d4' } } })
+    const kept = optionsFrom(JSON.stringify({ skin: 'custom', main: 'asis', custom: { light: { page: '#ffeedd', ink: 'red' }, font: 'nothing' } }))
+    expect(kept.custom).toMatchObject({ light: { page: '#ffeedd', ink: '#15303f' }, font: 'classic' })
+    expect(kept.main).toBe('asis')
+  })
+  it('takes the place of the old first look, and not of one that was chosen', () => {
+    expect(optionsFrom('{"skin":"classic","main":"asis"}')).toMatchObject({ skin: 'custom', main: 'bold' })
+    expect(optionsFrom('{"skin":"lichess"}').skin).toBe('lichess')
   })
 })

@@ -22,6 +22,7 @@ const say = (message: FromText) => window.parent.postMessage(message, '*')
 const STYLE = `a.cv-move{color:inherit;text-decoration:none;cursor:pointer;border-radius:3px;box-shadow:inset 0 -.12em color-mix(in srgb,#2e8b6f 55%,transparent)}
 a.cv-move:hover{background:color-mix(in srgb,#2e8b6f 22%,transparent)}a.cv-move.cv-line{box-shadow:inset 0 -.12em color-mix(in srgb,#b0812b 55%,transparent)}
 a.cv-move.cv-loose{box-shadow:none;border-bottom:1px dotted currentColor}a.cv-move.cv-now{background:#f6c945!important;color:#1a1a1a!important}
+a.cv-wait{position:relative;display:inline-block;max-width:100%}a.cv-wait::after{content:'';position:absolute;left:var(--cv-x,calc(50% - 8px));top:var(--cv-y,calc(50% - 8px));width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:2.5px solid color-mix(in srgb,#2e8b6f 30%,transparent);border-top-color:#2e8b6f;background:var(--cv-paper,transparent);animation:cv-turn .8s linear infinite}@keyframes cv-turn{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){a.cv-wait::after{animation-duration:4s}}
 a.cv-move{-webkit-touch-callout:none}a.cv-diagram{cursor:pointer}a.cv-diagram img:hover,a.cv-diagram image:hover{outline:3px solid #2e8b6f;outline-offset:2px}`
 
 let marks: HTMLElement[] = []
@@ -86,6 +87,8 @@ function openDiagram(p: Pictured, k: number) {
 async function dress(p: Pictured) {
   const turn = ++p.turn
   const wanted = settings?.diagrams
+  const box = p.image.closest('a')
+  box?.classList.toggle('cv-wait', !!wanted?.redraw)
   if (!wanted?.redraw) {
     if (p.original) {
       p.image.src = p.original.src
@@ -102,7 +105,7 @@ async function dress(p: Pictured) {
   p.done = known.length
   p.left = p.boards.length - known.length
   report()
-  if (!known.length) return
+  if (!known.length) { box?.classList.remove('cv-wait'); return }
   if (!p.original) {
     const { image } = p
     const shown = image.getBoundingClientRect()
@@ -126,12 +129,17 @@ async function dress(p: Pictured) {
   Object.assign(p.image.style, { width: `${Math.round(place.width)}px`, height: 'auto', maxWidth: '100%', background: 'none', mixBlendMode: 'normal', filter: 'none' })
   p.places = p.boards.map((b) => ({ x: (place.old.x + b.x * width) / place.width, y: (place.old.y + b.y * height) / place.height, width: (b.width * width) / place.width, height: (b.height * height) / place.height }))
   if (old) URL.revokeObjectURL(old)
+  // The sign stays where the score will be, until the engine says it.
+  box?.classList.toggle('cv-wait', (wanted.caption || wanted.bar) && known.some((b) => b.legal && !opinions.has(b.fen)))
+  const at = wanted.caption ? { x: place.captions[0].x + place.captions[0].width - 16, y: place.captions[0].y + 1 } : { x: place.boards[0].x + 6, y: place.boards[0].y + 6 }
+  box?.style.setProperty('--cv-x', `${(at.x / place.width) * 100}%`)
+  box?.style.setProperty('--cv-y', `${(at.y / place.height) * 100}%`)
 }
 
 const skinStyle = document.createElement('style')
 /** Calibre empties the head for each page, so the look is put back with it. */
 function wear() {
-  skinStyle.textContent = settings?.skin ? textSkin(settings.skin, settings.mode).css : ''
+  skinStyle.textContent = settings?.skin ? textSkin(settings.skin, settings.mode, settings.custom).css : ''
   if (settings) skinStyle.textContent += notationCss(settings.lines, settings.main)
   if (!skinStyle.isConnected) document.head.appendChild(skinStyle)
 }
@@ -226,13 +234,38 @@ function reveal(turns = 60) {
 }
 /** The board is asking which line to follow. */
 let asking = false
+const offer = document.createElement('div')
+offer.style.cssText = 'position:fixed;z-index:2147483646;display:none;flex-wrap:wrap;gap:4px;padding:5px;max-width:min(92vw,420px);border-radius:8px;background:#f6c945;box-shadow:0 4px 18px #0006;font:600 14px/1.2 system-ui,sans-serif'
+/** The lines to choose, beside the move that they leave. */
+function offerLines(lines: string[], pick: number) {
+  const m = marks.find((x) => x.dataset.cv === now)
+  if (!lines.length || !m || !inside(m)) { offer.style.display = 'none'; return }
+  offer.replaceChildren(...lines.map((line, i) => {
+    const a = link('cv-choice', () => say({ chessViewer: 'choose', key: `#${i}` }))
+    a.textContent = line
+    a.style.cssText = 'padding:7px 10px;border-radius:5px;text-decoration:none;cursor:pointer'
+    // The look of the page gives its own colour to the links.
+    a.style.setProperty('color', i === pick ? '#fff' : '#1a1a1a', 'important')
+    a.style.setProperty('background', i === pick ? '#1f3b4d' : '#fff', 'important')
+    return a
+  }))
+  if (offer.parentNode !== document.documentElement) document.documentElement.appendChild(offer)
+  offer.style.display = 'flex'
+  const at = [...m.getClientRects()].at(-1) ?? m.getBoundingClientRect()
+  const beside = at.right + 8 + offer.offsetWidth <= window.innerWidth
+  offer.style.left = `${Math.max(4, beside ? at.right + 8 : Math.min(at.left, window.innerWidth - offer.offsetWidth - 4))}px`
+  offer.style.top = `${Math.max(4, beside ? Math.min(at.top + at.height / 2 - offer.offsetHeight / 2, window.innerHeight - offer.offsetHeight - 4) : at.bottom + 4)}px`
+}
+let offered: { lines: string[]; pick: number } = { lines: [], pick: 0 }
+window.addEventListener('scroll', () => offerLines(offered.lines, offered.pick), true)
+window.addEventListener('resize', () => offerLines(offered.lines, offered.pick))
 
 window.addEventListener('message', (event) => {
   const message = event.data as ToText
   if (!message?.chessViewer) return
   event.stopImmediatePropagation()
   if (message.chessViewer === 'show') { mark(`${message.game}:${message.node}`); reveal() }
-  if (message.chessViewer === 'asking') asking = message.on
+  if (message.chessViewer === 'asking') { asking = message.lines.length > 0; offered = message; offerLines(message.lines, message.pick) }
   if (message.chessViewer === 'settings') {
     const before = JSON.stringify([settings?.diagrams, settings?.letters, settings?.look, settings?.skin, settings?.mode])
     settings = message

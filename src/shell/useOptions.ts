@@ -1,4 +1,4 @@
-import { SKINS, type Mode, type Skin } from '../chess/looks'
+import { customFrom, FIRST_CUSTOM, fontOf, SKINS, type Custom, type Mode, type Skin } from '../chess/looks'
 import { LETTERS, LINES, MAINS, type Letters, type LineStyle, type MainStyle } from '../chess/notation'
 import { FIRST_MINI, miniFrom, type Mini } from '../chess/mini'
 import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from 'react'
@@ -8,6 +8,8 @@ export const MODES = ['auto', 'light', 'dark'] as const
 /** How the reader wants the study board and the page around it. */
 export interface Options {
   skin: Skin
+  /** The look that the reader made. */
+  custom: Custom
   /** By day, by night, or as the device is. */
   mode: (typeof MODES)[number]
   /** The skin also reaches the text of the book. */
@@ -35,7 +37,7 @@ export interface Options {
   /** The small boards over the moves. */
   mini: Mini
 }
-export const FIRST: Options = { skin: 'classic', mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'asis', letters: 'asis', mini: FIRST_MINI }
+export const FIRST: Options = { skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', letters: 'asis', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -55,6 +57,9 @@ export function optionsFrom(kept: string | null): Options {
   if (DEPTHS.includes(said.depth as number)) out.depth = said.depth!
   out.mini = miniFrom(said.mini)
   out.split = within(said.split, 0.2, 0.75, FIRST.split)
+  out.custom = customFrom(said.custom)
+  // Kept before there was a look of one's own: the new first look and the bold main line take the place of the old first ones.
+  if (kept && !said.custom) { if (out.skin === 'classic') out.skin = 'custom'; if (out.main === 'asis') out.main = 'bold' }
   const p = said.place
   out.place = { x: within(p?.x, 0, 10000, FIRST.place.x), y: within(p?.y, 0, 10000, FIRST.place.y), width: within(p?.width, 260, 1200, FIRST.place.width), height: within(p?.height, 240, 1600, FIRST.place.height) }
   return out
@@ -79,10 +84,12 @@ export function useOptions(): [Options, Change, Mode] {
     document.documentElement.dataset.skin = options.skin
     document.documentElement.dataset.lines = options.lines
     document.documentElement.dataset.main = options.main
+    const own = options.custom[mode]
+    for (const [name, value] of [['--c-page', own.page], ['--c-ink', own.ink], ['--c-accent', own.accent], ['--c-light', options.custom.squares.light], ['--c-dark', options.custom.squares.dark], ['--c-font', fontOf(options.custom.font) || "'Avenir Next', 'Segoe UI', 'Noto Sans', sans-serif"]]) document.documentElement.style.setProperty(name, value)
     const set = (name: string, value: string) => (options.own ? document.documentElement.style.setProperty(name, value) : document.documentElement.style.removeProperty(name))
     set('--light', options.light)
     set('--dark', options.dark)
-  }, [mode, options.lines, options.main, options.skin, options.own, options.light, options.dark])
+  }, [mode, options.custom, options.lines, options.main, options.skin, options.own, options.light, options.dark])
   const change = useCallback<Change>((c) => setOptions((old) => {
     const next = { ...old, ...c }
     localStorage.setItem('options', JSON.stringify(next))

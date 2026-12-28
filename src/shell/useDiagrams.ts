@@ -20,7 +20,7 @@ export function styleFrom(kept: string | null): DiagramStyle {
 }
 
 /** The diagrams have the look of the page, unless other squares were chosen for them. */
-export const diagramLook = (style: DiagramStyle, o: Options, mode: Mode) => lookOf(o.skin, mode, style.own ? style : o.own ? o : null, o.names)
+export const diagramLook = (style: DiagramStyle, o: Options, mode: Mode) => lookOf(o.skin, mode, style.own ? style : o.own ? o : null, o.names, o.custom)
 
 export function opinionOf(fen: string, lines: EngineLine[]): Opinion {
   const [best] = lines
@@ -39,7 +39,7 @@ export function useDiagrams(send: (message: ToText) => void, board: boolean, opt
   const { mini, skinText } = options
   const skin = skinText && !(options.skin === 'classic' && options.mode === 'auto') ? options.skin : null
   const look = useMemo(() => diagramLook(style, options, mode), [style, options, mode])
-  const settings = useCallback(() => send({ chessViewer: 'settings', board, across: options.across, diagrams: style, skin, mode, look, mini, lines: options.lines, main: options.main, letters: options.letters, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, options.across, style, skin, mode, look, mini, options.lines, options.main, options.letters])
+  const settings = useCallback(() => send({ chessViewer: 'settings', board, across: options.across, diagrams: style, skin, mode, custom: options.custom, look, mini, lines: options.lines, main: options.main, letters: options.letters, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, options.custom, options.across, style, skin, mode, look, mini, options.lines, options.main, options.letters])
   useEffect(settings, [settings])
   useEffect(() => () => { worker.current?.terminate(); worker.current = null }, [])
 

@@ -169,7 +169,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .sample { display: grid; grid-template-columns: 24px 24px; }
 .sample i { height: 24px; background: var(--a); }
 .sample i:nth-child(2), .sample i:nth-child(3) { background: var(--b); }
-[data-look='classic'] { --a: #e6ede4; --b: #6f9583; } [data-look='sketch'] { --a: #fffdf6; --b: repeating-linear-gradient(-48deg, #8d8672 0 1.5px, #e7e1cf 1.5px 5px); } [data-look='win95'] { --a: #dfdfdf; --b: #008080; } [data-look='lichess'] { --a: #f0d9b5; --b: #b58863; } [data-look='chesscom'] { --a: #ebecd0; --b: #739552; }
+[data-look='custom'] { --a: var(--c-light); --b: var(--c-dark); } [data-look='classic'] { --a: #e6ede4; --b: #6f9583; } [data-look='sketch'] { --a: #fffdf6; --b: repeating-linear-gradient(-48deg, #8d8672 0 1.5px, #e7e1cf 1.5px 5px); } [data-look='win95'] { --a: #dfdfdf; --b: #008080; } [data-look='lichess'] { --a: #f0d9b5; --b: #b58863; } [data-look='chesscom'] { --a: #ebecd0; --b: #739552; }
 @media (max-width: 760px) {
   .reader.beside { grid-template-columns: 1fr; grid-template-rows: minmax(0, calc(100% - var(--split) * 100%)) 14px minmax(0, 1fr); }
   .divider { border-width: 1px 0; cursor: row-resize; }

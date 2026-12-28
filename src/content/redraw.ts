@@ -53,7 +53,7 @@ export function layout(width: number, height: number, boxes: Box[], style: Pick<
 /** The words under a diagram: who moves, the score, the best line, and the other good first moves. */
 export function captionOf(board: Pick<Known, 'fen' | 'sureTurn' | 'numbered'>, opinion: Opinion | undefined, words: Words): { turn: string; score: string; lines: string[] } {
   const turn = (board.fen.split(' ')[1] === 'b' ? words.black : words.white) + (board.sureTurn ? '' : ` (${words.maybe})`)
-  if (!opinion?.lines.length) return { turn, score: '…', lines: [] }
+  if (!opinion?.lines.length) return { turn, score: '', lines: [] }
   const line = (...a: Parameters<typeof sanLine>) => spell(sanLine(...a), words.letters ?? 'asis')
   const others = opinion.lines.slice(1).map((l) => `${line(board.fen, l.pv, 1, false)} ${l.score}`)
   return { turn, score: opinion.score, lines: [line(board.fen, opinion.lines[0].pv, 5, board.numbered), ...(others.length ? [`${words.also}: ${others.join(', ')}`] : [])] }

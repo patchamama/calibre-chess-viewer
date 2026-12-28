@@ -1,5 +1,5 @@
 import { keepLang, lang, LANGS, t } from '../i18n'
-import { SKINS } from '../chess/looks'
+import { FIRST_CUSTOM, fontOf, SKINS, type Mode, type Palette, type Skin } from '../chess/looks'
 import { MODES, type Change, type Options } from './useOptions'
 
 /** The looks, each with a sample of its board. */
@@ -12,6 +12,22 @@ export function Skins({ options, onChange }: { options: Options; onChange: Chang
         </button>
       ))}
     </div>
+  )
+}
+
+/** The colours and the letter of one's own look, for the day or the night that is on. They are kept in this browser as they are changed. */
+export function OwnLook({ options, mode, onChange }: { options: Options; mode: Mode; onChange: Change }) {
+  const { custom } = options
+  const colour = (label: string, value: string, set: (v: string) => void) => <label><input type="color" value={value} onChange={(e) => set(e.target.value)} /> {label}</label>
+  const page = (key: keyof Palette, label: string) => colour(label, custom[mode][key], (v) => onChange({ custom: { ...custom, [mode]: { ...custom[mode], [key]: v } } }))
+  const square = (key: 'light' | 'dark', label: string) => colour(label, custom.squares[key], (v) => onChange({ custom: { ...custom, squares: { ...custom.squares, [key]: v } } }))
+  return (
+    <fieldset className="own">
+      <legend>{t.ownLook(t.modes[mode])}</legend>
+      {page('page', t.pageColour)}{page('ink', t.inkColour)}{page('accent', t.accentColour)}{square('light', t.light)}{square('dark', t.dark)}
+      <label>{t.letter} <select value={custom.font} onChange={(e) => onChange({ custom: { ...custom, font: e.target.value as Skin } })}>{SKINS.filter((s) => s !== 'custom').map((s) => <option key={s} value={s} style={{ fontFamily: fontOf(s) }}>{t.skins[s]}</option>)}</select></label>
+      <button type="button" onClick={() => onChange({ custom: FIRST_CUSTOM })}>{t.lightBlue}</button>
+    </fieldset>
   )
 }
 

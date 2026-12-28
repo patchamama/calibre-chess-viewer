@@ -54,3 +54,10 @@
 
 /* The black pieces that were taken, on a dark page. */
 [data-mode='dark'] .side .lost img { filter: drop-shadow(0 0 0.7px #fff) drop-shadow(0 0 0.7px #fff); }
+
+/* The look of the reader: everything comes from three colours. */
+:root[data-skin='custom'] { --page: var(--c-page); --ink: var(--c-ink); --brass: var(--c-accent); --light: var(--c-light); --dark: var(--c-dark); --felt: color-mix(in srgb, var(--c-accent) 58%, #0a1a26); --soft: color-mix(in srgb, var(--c-accent) 11%, var(--c-page)); --edge: color-mix(in srgb, var(--c-accent) 38%, var(--c-page)); --ui: var(--c-font); }
+[data-skin='custom'] .board { border-radius: 4px; overflow: hidden; }
+[data-skin='custom'] .board .light { color: color-mix(in srgb, var(--c-dark) 70%, #000); }
+[data-skin='custom'] .board .dark { color: color-mix(in srgb, var(--c-light) 80%, #fff); }
+.own { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.35rem 1rem; border: 1px solid var(--edge); border-radius: 8px; }

@@ -87,12 +87,12 @@ export function App() {
   if (open?.as === 'video') return <>
     <Rough />
     <Player key={open.id} id={open.id} options={options} voice={voice} onVoice={setVoice} onSettings={() => setSetting(true)} onClose={leave} />
-    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
+    {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
   </>
   if (open) return <Reader key={open.id} id={open.id} aloud={open.as === 'aloud'} mode={mode} options={options} onOptions={setOptions} voice={voice} onVoice={setVoice} />
   return <>
     <Rough />
-    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
+    {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
     {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
     <Shelf onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
@@ -157,7 +157,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
     const timer = setTimeout(() => (frame.current?.contentWindow as unknown as { chessReaderView?: { start_read_aloud: () => void } })?.chessReaderView?.start_read_aloud(), 600)
     return () => clearTimeout(timer)
   }, [page])
-  const asking = useCallback((on: boolean) => send({ chessViewer: 'asking', on }), [send])
+  const asking = useCallback((lines: string[], pick: number) => send({ chessViewer: 'asking', lines, pick }), [send])
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
@@ -168,7 +168,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
       {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
       {written && <Games {...written} book={title} onClose={() => { setWritten(null); toText() }} />}
-      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} voice={voice} onVoice={onVoice} /></Settings>}
+      {setting && <Settings mode={mode} options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} voice={voice} onVoice={onVoice} /></Settings>}
     </div>
   )
 }

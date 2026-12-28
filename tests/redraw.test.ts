@@ -55,7 +55,7 @@ describe('the words under a diagram', () => {
     expect(captionOf({ fen: AFTER, sureTurn: false, numbered: false }, opinion, words)).toEqual({ turn: 'Black to move (supposed)', score: '−0.30', lines: ['c5 Nf3'] })
     expect(opinion.share).toBeLessThan(0.5)
   })
-  it('wait for the engine', () => expect(captionOf({ fen: START, sureTurn: true, numbered: false }, undefined, words)).toEqual({ turn: 'White to move', score: '…', lines: [] }))
+  it('wait for the engine', () => expect(captionOf({ fen: START, sureTurn: true, numbered: false }, undefined, words)).toEqual({ turn: 'White to move', score: '', lines: [] }))
 })
 
 describe('the style that was kept', () => {

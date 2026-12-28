@@ -1,16 +1,17 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { t } from '../i18n'
 import { LETTER_NAMES, LETTERS, LINES, MAINS } from '../chess/notation'
+import type { Mode } from '../chess/looks'
 import { MiniOptions } from './MiniOptions'
-import { Language, Modes, Skins } from './Choose'
+import { Language, Modes, OwnLook, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
 import { DEPTHS, type Change, type Options } from './useOptions'
 
-interface Props { options: Options; onChange: Change; diagrams?: Diagrams; onClose: () => void; children?: ReactNode }
+interface Props { options: Options; mode: Mode; onChange: Change; diagrams?: Diagrams; onClose: () => void; children?: ReactNode }
 
 /** Everything of chess that can be chosen. It opens from the settings of calibre, from the board and from the shelf. */
-export function Settings({ options, onChange, diagrams, onClose, children }: Props) {
+export function Settings({ options, mode, onChange, diagrams, onClose, children }: Props) {
   const box = useRef<HTMLDialogElement>(null)
   useEffect(() => { const d = box.current!; if (!d.open) d.showModal() }, [])
   const check = (key: 'skinText' | 'names' | 'bar' | 'best' | 'captured' | 'castling' | 'across' | 'floating', label: string) => (
@@ -23,6 +24,7 @@ export function Settings({ options, onChange, diagrams, onClose, children }: Pro
         <h3>{t.look}</h3>
         <Skins options={options} onChange={onChange} />
         <Modes options={options} onChange={onChange} />
+        {options.skin === 'custom' && <OwnLook options={options} mode={mode} onChange={onChange} />}
         {check('skinText', t.skinText)}
         <Language />
       </section>

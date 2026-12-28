@@ -12,7 +12,7 @@ describe('the options of the board', () => {
   })
   it('keep what is right and drop what is not', () => {
     expect(optionsFrom(JSON.stringify({ skin: 'win95', depth: 14, split: 9, names: false, light: 'red', dark: '#112233' }))).toMatchObject({ skin: 'win95', depth: 14, split: 0.75, names: false, light: FIRST.light, dark: '#112233' })
-    expect(optionsFrom(JSON.stringify({ skin: 'other', depth: 99, bar: 'yes', place: { x: -5, width: 5 } }))).toMatchObject({ skin: 'classic', depth: 20, bar: true, place: { x: 0, width: 260 } })
+    expect(optionsFrom(JSON.stringify({ skin: 'other', depth: 99, bar: 'yes', place: { x: -5, width: 5 } }))).toMatchObject({ skin: 'custom', depth: 20, bar: true, place: { x: 0, width: 260 } })
   })
   it('keep the window on the screen', () => {
     expect(inScreen({ x: 900, y: 900, width: 380, height: 620 }, 800, 600)).toEqual({ x: 420, y: 520, width: 380, height: 600 })
