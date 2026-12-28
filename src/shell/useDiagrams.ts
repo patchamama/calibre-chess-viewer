@@ -25,13 +25,13 @@ export function opinionOf(fen: string, lines: EngineLine[]): Opinion {
 export interface Diagrams { style: DiagramStyle; count: { done: number; left: number } | null; onChange: (change: Partial<DiagramStyle>) => void }
 
 /** The diagrams of the text drawn again: how, and what Stockfish says of each, one after the other. */
-export function useDiagrams(send: (message: ToText) => void, board: boolean): Diagrams & { hear: (m: FromText) => void } {
+export function useDiagrams(send: (message: ToText) => void, board: boolean, skin: string | null): Diagrams & { hear: (m: FromText) => void } {
   const [style, setStyle] = useState(() => styleFrom(localStorage.getItem('diagrams')))
   const [count, setCount] = useState<Diagrams['count']>(null)
   const worker = useRef<Worker | null>(null)
   const queue = useRef<string[]>([])
   const known = useRef(new Map<string, Opinion>())
-  const settings = useCallback(() => send({ chessViewer: 'settings', board, diagrams: style, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, style])
+  const settings = useCallback(() => send({ chessViewer: 'settings', board, diagrams: style, skin, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, style, skin])
   useEffect(settings, [settings])
   useEffect(() => () => { worker.current?.terminate(); worker.current = null }, [])
 

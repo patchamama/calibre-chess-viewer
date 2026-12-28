@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { t } from '../i18n'
 import type { FromText, ToText } from '../chess/protocol'
 import { addBook, removeBook, type BookCard } from '../server/store'
 import { Panel, type Chosen } from './Panel'
 import { Shelf } from './Shelf'
+import { Divider } from './Divider'
+import { Settings } from './Settings'
 import { useDiagrams } from './useDiagrams'
+import { useOptions, type Change, type Options } from './useOptions'
 
 /** `#epub=<address>`: a book of this same site, opened by a link. An address of another site is not read. */
 export function epubInHash(hash: string, here: string): string | null {
@@ -20,6 +23,8 @@ const bookInHash = () => Number(/^#book=(\d+)/.exec(location.hash)?.[1]) || null
 
 export function App() {
   const [open, setOpen] = useState(bookInHash)
+  const [options, setOptions] = useOptions()
+  const [setting, setSetting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [change, setChange] = useState(0)
@@ -64,18 +69,26 @@ export function App() {
     return () => { window.removeEventListener('dragover', over); window.removeEventListener('drop', drop) }
   }, [addFile])
 
-  if (open) return <Reader key={open} id={open} />
-  return <Shelf busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard) => { location.hash = `book=${b.id}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+  if (open) return <Reader key={open} id={open} options={options} onOptions={setOptions} />
+  return <>
+    <Rough />
+    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)} />}
+    <Shelf onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard) => { location.hash = `book=${b.id}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+  </>
 }
 
-function Reader({ id }: { id: number }) {
+/** Makes the lines of the sketch tremble. */
+const Rough = () => <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={4} /><feDisplacementMap in="SourceGraphic" scale={4} /></filter></svg>
+
+function Reader({ id, options, onOptions }: { id: number; options: Options; onOptions: Change }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [page, setPage] = useState<Extract<FromText, { chessViewer: 'games' }> | null>(null)
   const [chosen, setChosen] = useState<Chosen | null>(null)
   const [shown, setShown] = useState(true)
+  const [setting, setSetting] = useState(false)
 
   const send = useCallback((message: ToText) => frame.current?.contentWindow?.postMessage(message, location.origin), [])
-  const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown)
+  const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown, options.skinText && options.skin !== 'classic' ? options.skin : null)
 
   useEffect(() => {
     const hear = (event: MessageEvent<FromText>) => {
@@ -83,6 +96,7 @@ function Reader({ id }: { id: number }) {
       const m = event.data
       hearDiagram(m)
       if (m.chessViewer === 'closed') location.hash = ''
+      else if (m.chessViewer === 'options') setSetting(true)
       // A new page keeps what is on the board: its games are chosen when one is pressed.
       else if (m.chessViewer === 'games') { setPage(m); setChosen((c) => (c ? { ...c, onPage: false } : c)) }
       else if (m.chessViewer !== 'redrawn' && m.chessViewer !== 'evaluate') { setChosen({ message: m, onPage: true, at: Date.now() }); setShown(true) }
@@ -93,10 +107,13 @@ function Reader({ id }: { id: number }) {
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
-    <div className={shown ? 'reader' : 'reader alone'}>
+    <div className={shown && !options.floating ? 'reader beside' : 'reader alone'} style={{ '--split': options.split } as CSSProperties}>
+      <Rough />
       <iframe ref={frame} title={t.title} src={`read/index.html#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
-      {shown && <Panel page={page} chosen={chosen} diagrams={diagrams} onShow={show} onHide={() => setShown(false)} />}
+      {shown && !options.floating && <Divider split={options.split} onChange={(split) => onOptions({ split })} />}
+      {shown && <Panel page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
+      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => setSetting(false)} />}
     </div>
   )
 }

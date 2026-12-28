@@ -109,3 +109,45 @@ button:disabled { opacity: 0.45; cursor: default; }
 .pairs { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 .pairs button, .pairs input { width: 36px; height: 36px; min-height: 0; padding: 0; border: 1px solid var(--edge); border-radius: 4px; }
 .pairs [aria-pressed='true'] { outline: 3px solid var(--now); }
+.reader.beside { grid-template-columns: minmax(0, calc(100% - var(--split) * 100%)) 10px minmax(0, 1fr); }
+[data-drag] iframe { pointer-events: none; }
+.divider { background: var(--soft); border: solid var(--edge); border-width: 0 1px; cursor: col-resize; touch-action: none; display: grid; place-items: center; }
+.divider::after { content: ''; width: 4px; height: 44px; border-radius: 2px; background: var(--edge); }
+.divider:is(:hover, :focus-visible)::after { background: var(--brass); }
+.divider:focus-visible { outline-offset: -3px; }
+.panel { background: var(--page); }
+.grip { display: flex; align-items: center; gap: 0.35rem; margin: -0.75rem -0.75rem 0; padding: 0.35rem 0.35rem 0.35rem 0.75rem; background: var(--soft); }
+.grip h2 { flex: 1; font: 600 0.95rem var(--ui); margin: 0; }
+.grip button { min-height: 0; width: 34px; height: 32px; padding: 0; display: grid; place-items: center; background: transparent; border-color: transparent; }
+.grip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.panel.floating { position: fixed; z-index: 5; resize: both; min-width: 260px; min-height: 240px; border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 12px 40px #0006; }
+.panel.floating .grip { cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; position: sticky; top: -0.75rem; z-index: 2; }
+.side { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; min-height: 24px; font-size: 0.82rem; }
+.side .lost { display: flex; align-items: center; }
+.side .lost img { width: 19px; height: 19px; margin-right: -5px; }
+.side .lost img + b { margin-left: 9px; }
+.side .castling { margin-left: auto; }
+.play.bare { grid-template-columns: minmax(0, 1fr); }
+.settings { width: min(620px, 94vw); max-height: 88dvh; padding: 0; border: 1px solid var(--edge); border-radius: 12px; background: var(--page); color: var(--ink); overflow: auto; }
+.settings::backdrop { background: #0007; }
+.settings > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; background: var(--soft); padding: 0.5rem 0.5rem 0.5rem 1.1rem; }
+.settings > header h2 { flex: 1; margin: 0; font: 600 1.1rem var(--ui); }
+.settings > header button { font-size: 1.3rem; line-height: 1; }
+.settings section { padding: 0.9rem 1.1rem; border-top: 1px solid var(--edge); }
+.settings h3 { margin: 0 0 0.5rem; font: 600 1rem var(--ui); }
+.settings label { display: block; margin: 0.45rem 0; }
+.settings p { margin: 0.4rem 0; font-size: 0.9rem; }
+.settings .redraw { border: 0; padding: 0; font-size: inherit; }
+.skins { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 0.5rem; }
+.settings .skins button { display: grid; justify-items: center; gap: 0.35rem; font-size: 0.85rem; line-height: 1.2; padding: 0.55rem 0.3rem; align-content: start; }
+.skins [aria-checked='true'] { outline: 3px solid var(--now); outline-offset: 1px; }
+.sample { display: grid; grid-template-columns: 24px 24px; }
+.sample i { height: 24px; background: var(--a); }
+.sample i:nth-child(2), .sample i:nth-child(3) { background: var(--b); }
+[data-look='classic'] { --a: #e6ede4; --b: #6f9583; } [data-look='sketch'] { --a: #fffdf6; --b: repeating-linear-gradient(-48deg, #8d8672 0 1.5px, #e7e1cf 1.5px 5px); } [data-look='win95'] { --a: #dfdfdf; --b: #008080; } [data-look='lichess'] { --a: #f0d9b5; --b: #b58863; } [data-look='chesscom'] { --a: #ebecd0; --b: #739552; }
+@media (max-width: 760px) {
+  .reader.beside { grid-template-columns: 1fr; grid-template-rows: minmax(0, calc(100% - var(--split) * 100%)) 14px minmax(0, 1fr); }
+  .divider { border-width: 1px 0; cursor: row-resize; }
+  .divider::after { width: 44px; height: 4px; }
+  .panel { border-top: 0; }
+}

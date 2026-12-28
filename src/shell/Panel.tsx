@@ -1,15 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Chess } from 'chess.js'
-import { Board, type Arrow, type Move } from '../chess/Board'
+import { Board, pieceUrl, type Arrow, type Move } from '../chess/Board'
 import type { FromText } from '../chess/protocol'
 import { sanLine } from '../chess/san'
+import { capturedOf, castlingOf, type Castling } from '../chess/state'
 import type { RecognizedGame } from '../chess/shared'
 import { childrenOf, fenAt, listOf, nextOf, previousOf, START, type Item } from '../chess/tree'
 import { useEngine, whiteScore } from '../chess/useEngine'
 import { t } from '../i18n'
 import { DiagramOptions } from './DiagramOptions'
 import { SetUp } from './SetUp'
+import { held } from './held'
 import type { Diagrams } from './useDiagrams'
+import { inScreen, type Change, type Options } from './useOptions'
 
 type Pressed = Extract<FromText, { chessViewer: 'open' | 'square' | 'diagram' }>
 export interface Chosen { message: Pressed; onPage: boolean; at: number }
@@ -25,6 +28,9 @@ interface Props {
   page: Extract<FromText, { chessViewer: 'games' }> | null
   chosen: Chosen | null
   diagrams: Diagrams
+  options: Options
+  onOptions: Change
+  onSettings: () => void
   onShow: (game: number, node: string | null) => void
   onHide: () => void
 }
@@ -35,7 +41,7 @@ function squaresOfMove(before: string, san: string | undefined): { from: string;
   try { const m = new Chess(before).move(san); return { from: m.from, to: m.to } } catch { return null }
 }
 
-export function Panel({ page, chosen, diagrams, onShow, onHide }: Props) {
+export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, onShow, onHide }: Props) {
   const [place, setPlace] = useState<Place>(NOWHERE)
   const [flipped, setFlipped] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -122,7 +128,7 @@ export function Panel({ page, chosen, diagrams, onShow, onHide }: Props) {
     return () => window.removeEventListener('keydown', press)
   }, [])
 
-  const { evaluation, error } = useEngine(fen, engine && !setting)
+  const { evaluation, error } = useEngine(fen, engine && !setting && (options.bar || options.best), 3, options.depth)
   const best = evaluation?.lines[0]
   const score = best ? whiteScore(best, fen) : null
   const last = useMemo(() => {
@@ -130,23 +136,39 @@ export function Panel({ page, chosen, diagrams, onShow, onHide }: Props) {
     return tree && node ? squaresOfMove(fenAt(tree, previousOf(tree, node)), tree.nodes.get(node)?.san) : null
   }, [mine, tree, node])
   const next = tree && !mine.length ? childrenOf(tree, node) : []
-  const arrows: Arrow[] = (evaluation?.lines ?? []).filter((l) => l.pv[0]).slice(0, 2).map((l, i) => ({ from: l.pv[0].slice(0, 2), to: l.pv[0].slice(2, 4), kind: i ? 'other' : 'best' }))
+  const arrows: Arrow[] = !options.best ? [] : (evaluation?.lines ?? []).filter((l) => l.pv[0]).slice(0, 2).map((l, i) => ({ from: l.pv[0].slice(0, 2), to: l.pv[0].slice(2, 4), kind: i ? 'other' : 'best' }))
+  // The moves that led to this position, for the castling of each side.
+  const played = useMemo(() => {
+    const out = mine.map((m) => ({ white: m.fen.split(' ')[1] === 'b', san: m.san }))
+    for (let at = node; tree && at; at = previousOf(tree, at)) { const n = tree.nodes.get(at); if (n) out.unshift({ white: n.color === 'white', san: n.san }) }
+    return out
+  }, [mine, node, tree])
+  const sides = useMemo(() => ({ lost: capturedOf(fen), castling: castlingOf(fen, played) }), [fen, played])
+  const side = (white: boolean) => (options.captured || options.castling) && <Side white={white} options={options} lost={white ? sides.lost.black : sides.lost.white} ahead={white ? sides.lost.ahead : -sides.lost.ahead} castling={white ? sides.castling.white : sides.castling.black} />
   const list = useMemo(() => (tree ? listOf(tree) : []), [tree])
 
-  if (setting) return <aside className="panel"><SetUp fen={fen} picture={diagram?.picture ?? null} flipped={flipped} onCancel={() => setSetting(false)} onDone={(f) => { setPlace({ ...NOWHERE, fen: f }); setSetting(false) }} /></aside>
-  return (
-    <aside className="panel" aria-label={t.title}>
+    const frame = (children: ReactNode) => (
+    <Window floating={options.floating} place={options.place} onPlace={(place) => onOptions({ place })} buttons={<>
+      <button type="button" onClick={() => onOptions({ floating: !options.floating })} aria-label={options.floating ? t.toSide : t.toWindow} title={options.floating ? t.toSide : t.toWindow}><Icon d={options.floating ? 'M4 5h16v14H4zM14 5v14' : 'M9 4h11v11H9zM15 15v5H4V9h5'} /></button>
+      <button type="button" onClick={onSettings} aria-label={t.settings} title={t.settings}><Icon d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5" /></button>
+      <button type="button" onClick={onHide} aria-label={t.hide} title={t.hide}><Icon d="M6 6l12 12M18 6L6 18" /></button>
+    </>}>{children}</Window>
+  )
+  if (setting) return frame(<SetUp fen={fen} picture={diagram?.picture ?? null} flipped={flipped} onCancel={() => setSetting(false)} onDone={(f) => { setPlace({ ...NOWHERE, fen: f }); setSetting(false) }} />)
+  return frame(
+    <>
       <div className="top">
         <select aria-label={t.game} value={onPage ? place.index : ''} onChange={(e) => open(Number(e.target.value))} disabled={!page?.games.length}>
           <option value="" disabled>{page && !page.games.length ? t.noGames : t.pressMove}</option>
           {page?.games.map((g, i) => <option key={i} value={i}>{page.labels[i] || `${t.game} ${i + 1}`}</option>)}
         </select>
-        <button type="button" className="hide" onClick={onHide} aria-label={t.hide} title={t.hide}>×</button>
       </div>
-      <div className="play">
-        <div className="bar" role="img" aria-label={`${t.eval}: ${score?.text ?? '…'}`} data-flipped={flipped || undefined}>{engine && <><i style={{ height: `${(score?.share ?? 0.5) * 100}%` }} /><b className={(score?.share ?? 0.5) >= 0.5 ? 'white' : 'black'}>{score?.text.replace(/^[+−](?=\d)/, '').replace(/(\.\d)\d$/, '$1')}</b></>}</div>
-        <Board fen={fen} flipped={flipped} last={last} arrows={engine ? arrows : []} marked={square} onMove={onMove} />
+      {side(flipped)}
+      <div className={options.bar ? 'play' : 'play bare'}>
+        {options.bar && <div className="bar" role="img" aria-label={`${t.eval}: ${score?.text ?? '…'}`} data-flipped={flipped || undefined}>{engine && <><i style={{ height: `${(score?.share ?? 0.5) * 100}%` }} /><b className={(score?.share ?? 0.5) >= 0.5 ? 'white' : 'black'}>{score?.text.replace(/^[+−](?=\d)/, '').replace(/(\.\d)\d$/, '$1')}</b></>}</div>}
+        <Board names={options.names} fen={fen} flipped={flipped} last={last} arrows={engine ? arrows : []} marked={square} onMove={onMove} />
       </div>
+      {side(!flipped)}
       <div className="controls">
         <button type="button" onClick={() => go(null)} disabled={!tree} aria-label={t.start} title={t.start}><Icon d="M6 5v14M19 5l-9 7 9 7z" /></button>
         <button type="button" onClick={back} disabled={!mine.length && !node} aria-label={t.previous} title={t.previous}><Icon d="M16 5l-9 7 9 7z" /></button>
@@ -167,11 +189,60 @@ export function Panel({ page, chosen, diagrams, onShow, onHide }: Props) {
       <section className="engine">
         <label><input type="checkbox" checked={engine} onChange={(e) => { setEngine(e.target.checked); localStorage.setItem('engine', e.target.checked ? 'on' : 'off') }} /> {t.engine}</label>
         {engine && best && <span>Stockfish 18, {t.depth} {best.depth}</span>}
-        {engine && (error ? <p role="alert">{error}</p> : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> {sanLine(fen, l.pv)}</li>)}</ol> : <p>{t.thinking}</p>)}
+        {engine && (error ? <p role="alert">{error}</p> : !options.best ? null : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> {sanLine(fen, l.pv)}</li>)}</ol> : <p>{t.thinking}</p>)}
       </section>
-      <DiagramOptions {...diagrams} />
+      <details className="redraw"><summary>{t.diagrams}</summary><DiagramOptions {...diagrams} /><p>{t.keys}</p></details>
       {list.length > 0 && <div className="moves"><Moves items={list} now={mine.length ? null : node} onGo={go} /></div>}
+    </>,
+  )
+}
+
+/** The board beside the text, or in a window that is dragged by its bar, moved with the arrow keys and resized by its corner. */
+function Window({ floating, place, onPlace, buttons, children }: { floating: boolean; place: Options['place']; onPlace: (p: Options['place']) => void; buttons: ReactNode; children: ReactNode }) {
+  const box = useRef<HTMLElement>(null)
+  const from = useRef<{ x: number; y: number } | null>(null)
+  const [, redraw] = useState(0)
+  useEffect(() => {
+    if (!floating) return
+    const again = () => redraw((n) => n + 1)
+    window.addEventListener('resize', again)
+    return () => window.removeEventListener('resize', again)
+  }, [floating])
+  const at = floating ? inScreen(place, window.innerWidth, window.innerHeight) : null
+  const sized = () => ({ width: box.current!.offsetWidth, height: box.current!.offsetHeight })
+  const to = (x: number, y: number) => onPlace(inScreen({ x, y, ...sized() }, window.innerWidth, window.innerHeight))
+  return (
+    <aside ref={box} className={floating ? 'panel floating' : 'panel'} aria-label={t.title} style={at ? { left: at.x, top: at.y, width: at.width, height: at.height } : undefined}
+      // The corner that the browser gives has changed the size.
+      onPointerUp={() => { const s = floating && box.current && sized(); if (at && s && (Math.abs(s.width - at.width) > 1 || Math.abs(s.height - at.height) > 1)) onPlace({ ...at, ...s }) }}>
+      <div className="grip" tabIndex={floating ? 0 : undefined} role={floating ? 'group' : undefined} aria-label={floating ? t.moveWindow : undefined}
+        onPointerDown={(e) => { if (!at || (e.target as HTMLElement).closest('button')) return; e.currentTarget.setPointerCapture(e.pointerId); held(true); from.current = { x: e.clientX - at.x, y: e.clientY - at.y } }}
+        onPointerMove={(e) => { if (from.current) to(e.clientX - from.current.x, e.clientY - from.current.y) }}
+        onPointerUp={() => { held(false); from.current = null }} onPointerCancel={() => { held(false); from.current = null }}
+        onKeyDown={(e) => {
+          const by = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key]
+          if (!at || !by || e.target !== e.currentTarget) return
+          e.preventDefault()
+          e.stopPropagation()
+          to(at.x + by[0], at.y + by[1])
+        }}>
+        <h2>{t.board}</h2>{buttons}
+      </div>
+      {children}
     </aside>
+  )
+}
+
+/** What one side has taken and its castling, next to its edge of the board. */
+function Side({ white, options, lost, ahead, castling }: { white: boolean; options: Options; lost: string[]; ahead: number; castling: Castling }) {
+  const name = white ? t.white : t.black
+  const said = castling.done ? t.castled(castling.done) : castling.short || castling.long ? t.mayCastle(castling.short, castling.long) : t.cannotCastle
+  return (
+    <div className="side">
+      <span>{name}</span>
+      {options.captured && lost.length > 0 && <span className="lost" role="img" aria-label={`${t.taken} ${(white ? t.black : t.white).toLowerCase()}: ${lost.length}`}>{lost.map((p, i) => <img key={i} src={pieceUrl(p)} alt="" />)}{ahead > 0 && <b>+{ahead}</b>}</span>}
+      {options.castling && <span className="castling">{said}</span>}
+    </div>
   )
 }
 

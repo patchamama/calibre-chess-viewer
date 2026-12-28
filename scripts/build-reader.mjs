@@ -13,7 +13,11 @@ const inScript = (code) => code.replace(/<\/script/gi, '<\\/script').replace(/<!
 
 const [server, content] = await Promise.all(['src/server/main.ts', 'src/content/main.ts'].map(bundle))
 if (/__[A-Z][A-Z_0-9]*[A-Z0-9]__/.test(content)) throw new Error('The script of the text has a name that calibre would replace')
-const page = readFileSync('vendor/calibre/index-generated.html', 'utf8')
+const source = readFileSync('vendor/calibre/index-generated.html', 'utf8')
+// The section of ChessReader in calibre's own list of settings.
+const LAST = 'ci(_("Keyboard shortcuts"), "keyboard", _("Customize the keyboard shortcuts"));'
+if (source.split(LAST).length !== 2) throw new Error('The settings of calibre are not where they were')
+const page = source.replace(LAST, () => `${LAST}\nitems.push(create_item(window.chessReader.title, window.chessReader.open, window.chessReader.hint));`)
 const at = page.indexOf('<script id="main_js">')
 const end = page.lastIndexOf('</script>')
 if (at < 0 || end < at) throw new Error('This page of calibre is not the one expected')

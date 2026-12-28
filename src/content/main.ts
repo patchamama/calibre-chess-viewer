@@ -9,6 +9,7 @@ import { boardsIn, type Box } from './findBoards'
 import { fenOfDiagram, findNode, turnIn, nameOf } from './position'
 import { placementOf, readPicture, seenFromBlack } from './readPieces'
 import { layout, redraw, type Known } from './redraw'
+import { TEXT_SKINS } from './skins'
 import { stepTo } from './steps'
 
 /**
@@ -149,6 +150,13 @@ async function dress(p: Pictured) {
   if (old) URL.revokeObjectURL(old)
 }
 
+const skinStyle = document.createElement('style')
+/** Calibre empties the head for each page, so the look is put back with it. */
+function wear() {
+  skinStyle.textContent = (settings?.skin && TEXT_SKINS[settings.skin]?.css) || ''
+  if (!skinStyle.isConnected) document.head.appendChild(skinStyle)
+}
+
 function report() {
   say({ chessViewer: 'redrawn', done: pictured.reduce((n, p) => n + p.done, 0), left: pictured.reduce((n, p) => n + p.left, 0) })
 }
@@ -214,6 +222,7 @@ function read() {
   const style = document.createElement('style')
   style.textContent = STYLE
   document.head.appendChild(style)
+  wear()
   say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => named(g)) })
 }
 
@@ -230,6 +239,7 @@ window.addEventListener('message', (event) => {
   if (message.chessViewer === 'settings') {
     const before = JSON.stringify(settings?.diagrams)
     settings = message
+    wear()
     if (before !== JSON.stringify(message.diagrams)) { pictured.forEach((p) => void dress(p)); report() }
   }
   if (message.chessViewer === 'opinion') {

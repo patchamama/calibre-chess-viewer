@@ -3,9 +3,9 @@ import { t } from '../i18n'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
 
-interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void }
+interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void }
 
-export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove }: Props) {
+export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove, onSettings }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [books, setBooks] = useState<BookCard[] | null>(null)
   useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
@@ -17,6 +17,7 @@ export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove 
         <div className="actions">
           <button type="button" className="main" disabled={busy} onClick={() => input.current?.click()}>{busy ? t.adding : t.open}</button>
           <button type="button" disabled={busy} onClick={onSample}>{t.sample}</button>
+          <button type="button" onClick={onSettings}>{t.settings}</button>
           <span>{t.drop}</span>
         </div>
         <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />

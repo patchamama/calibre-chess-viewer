@@ -15,6 +15,8 @@ interface Props {
   last?: { from: string; to: string } | null
   arrows?: Arrow[]
   marked?: string | null
+  /** The letters and numbers at the edges. */
+  names?: boolean
   onMove?: (move: Move) => void
   /** Setting up a position: every square answers, and no rule is asked for. */
   onSquare?: (square: string) => void
@@ -22,7 +24,7 @@ interface Props {
 
 const nameOf = (i: number) => `${'abcdefgh'[i % 8]}${8 - (i >> 3)}`
 
-export function Board({ fen, flipped = false, last, arrows = [], marked, onMove, onSquare }: Props) {
+export function Board({ fen, flipped = false, last, arrows = [], marked, names = true, onMove, onSquare }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const [picked, setPicked] = useState<{ fen: string; square: string } | null>(null)
   const [drag, setDrag] = useState<{ square: string; x: number; y: number } | null>(null)
@@ -86,8 +88,8 @@ export function Board({ fen, flipped = false, last, arrows = [], marked, onMove,
             // A press on a piece of the side to move is answered when it is let go; this is for the others and for the keyboard.
             onClick={(e) => { const own = !onSquare && onMove && chess?.get(square as Square)?.color === chess?.turn(); if (!own || e.detail === 0) press(square) }}>
             {letter && <img src={pieceUrl(letter)} alt="" draggable={false} />}
-            {k % 8 === 0 && <span className="rank">{square[1]}</span>}
-            {k >= 56 && <span className="file">{square[0]}</span>}
+            {names && k % 8 === 0 && <span className="rank">{square[1]}</span>}
+            {names && k >= 56 && <span className="file">{square[0]}</span>}
           </button>
         )
       })}

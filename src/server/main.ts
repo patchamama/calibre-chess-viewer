@@ -1,3 +1,5 @@
+import { TEXT_SKINS } from '../content/skins'
+import { t } from '../i18n'
 import { answer } from './answers'
 
 /**
@@ -37,11 +39,23 @@ class LocalRequest extends Real {
 }
 window.XMLHttpRequest = LocalRequest
 
+// The entry of ChessReader in calibre's settings (scripts/build-reader.mjs puts it there).
+Object.assign(window, { chessReader: { title: 'ChessReader', hint: t.settingsHint, open: () => window.parent.postMessage({ chessViewer: 'options' }, location.origin) } })
+
+/** The margins around the text are of this page, not of the frame of the text. */
+const margins = document.createElement('style')
+const dress = (name: string | null) => {
+  const skin = name ? TEXT_SKINS[name] : null
+  margins.textContent = skin ? `body,#book-container,#book-iframe-container,[id^='book-'][id$='-margin'],.book-side-margin{background:${skin.paper}!important;color:${skin.ink}!important}` : ''
+  if (!margins.isConnected) document.head?.append(margins)
+}
+
 // The frame of the text speaks to the board through this page, since it is inside it.
 window.addEventListener('message', (event) => {
   if (event.data?.chessViewer && window.parent !== window) {
     // calibre's own listener takes only its encrypted messages.
     event.stopImmediatePropagation()
+    if (event.data.chessViewer === 'settings') dress(event.data.skin)
     if (event.source === window.parent) document.querySelectorAll('iframe').forEach((f) => f.contentWindow?.postMessage(event.data, '*'))
     else window.parent.postMessage(event.data, location.origin)
   }

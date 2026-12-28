@@ -11,6 +11,8 @@ export type FromText =
   | { chessViewer: 'redrawn'; done: number; left: number }
   /** A diagram on the page wants the engine's opinion. */
   | { chessViewer: 'evaluate'; fen: string }
+  /** The ChessReader entry of calibre's settings was pressed. */
+  | { chessViewer: 'options' }
   | { chessViewer: 'closed' }
 
 /** How the diagrams of the book are drawn. */
@@ -21,5 +23,5 @@ export interface Opinion { fen: string; score: string; share: number; lines: { s
 export type ToText =
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; /** The look of the text, or null for that of calibre. */ skin: string | null; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
