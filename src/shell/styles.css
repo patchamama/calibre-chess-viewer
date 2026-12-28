@@ -239,3 +239,9 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .wait { min-height: 100vh; display: grid; align-content: center; justify-items: center; gap: 0.8rem; padding: 1.5rem; text-align: center; }
 .wait progress { width: min(24rem, 80vw); }
 .old { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.taking { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.coming { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.8rem; }
+.free-list .icon { padding: 0.25rem 0.5rem; line-height: 0; }
+.link-of { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; width: 100%; }
+.link-of input { min-width: 0; }
+.link-of a { grid-column: 1 / -1; }

@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from './Link'
+import { Progress, useTaking } from './Progress'
 import { t } from '../i18n'
-import { booksHere, findBooks, LANGS, PAGE, takeBook, type FreeBook } from './library'
-import { sayTitle } from './title'
+import { booksHere, findBooks, LANGS, PAGE, type FreeBook } from './library'
 import { LETTER_NAMES } from '../chess/notation'
 
 const PLACES = [['Project Gutenberg', 'https://www.gutenberg.org/ebooks/search/?query=chess'], ['Internet Archive', 'https://archive.org/search?query=chess&and[]=mediatype%3A%22texts%22'], ['Open Library', 'https://openlibrary.org/search?q=chess&has_fulltext=true'], ['Wikisource', 'https://en.wikisource.org/wiki/Portal:Chess'], ['HathiTrust', 'https://catalog.hathitrust.org/Search/Home?lookfor=chess&ft=ft']]
 
 /** Free chess books, by pages. The chosen one goes to the shelf and opens. */
-export function Free({ onBook }: { onBook: (read: () => Promise<Uint8Array>, name: string) => Promise<void> }) {
+export function Free({ onBook }: { onBook: (book: FreeBook) => void }) {
   const [words, setWords] = useState('')
   const [asked, setAsked] = useState({ words: '', lang: '', page: 0 })
   const [here, setHere] = useState<FreeBook[]>([])
   const [found, setFound] = useState<{ total: number; books: FreeBook[] } | null>(null)
   const [error, setError] = useState('')
-  const [taking, setTaking] = useState<{ id: string; come: number; whole: number } | null>(null)
-  const stop = useRef<AbortController | null>(null)
+  const taking = useTaking()
   const top = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { void booksHere().then(setHere); return () => stop.current?.abort() }, [])
+  useEffect(() => { void booksHere().then(setHere)}, [])
   useEffect(() => {
     const c = new AbortController()
     findBooks(asked.words, asked.lang, asked.page, c.signal).then((f) => { setFound(f); setError('') }, (e) => { if (!c.signal.aborted) { setFound(null); setError(`${t.freeError} (${(e as Error).message})`) } })
@@ -24,16 +24,6 @@ export function Free({ onBook }: { onBook: (read: () => Promise<Uint8Array>, nam
   }, [asked])
   const ask = (c: Partial<typeof asked>) => { setFound(null); setAsked({ ...asked, page: 0, ...c }) }
   const turn = (page: number) => { ask({ page }); top.current?.scrollIntoView({ block: 'start' }) }
-  const take = async (b: FreeBook) => {
-    const c = (stop.current = new AbortController())
-    setTaking({ id: b.id, come: 0, whole: 0 })
-    setError('')
-    try {
-      const { bytes, name } = await takeBook(b, (come, whole) => { setTaking({ id: b.id, come, whole }); sayTitle(b.title, whole ? come / whole : 0) }, c.signal)
-      await onBook(async () => bytes, name)
-    } catch (e) { sayTitle(''); if (!c.signal.aborted) setError(`${t.freeError} (${(e as Error).message})`) }
-    setTaking(null)
-  }
   const list = (books: FreeBook[]) => (
     <ul className="free-list">{books.map((b) => (
       <li key={b.id}>
@@ -43,8 +33,9 @@ export function Free({ onBook }: { onBook: (read: () => Promise<Uint8Array>, nam
           <span>{[b.author, b.year].filter(Boolean).join(', ')}</span>
           {b.old && <span className="tag">{t.oldTag}</span>}
           {b.scan && <span className="tag">{t.scanTag}</span>}
-          {taking?.id === b.id ? <span className="taking"><progress value={taking.whole ? taking.come / taking.whole : undefined} max={1} aria-label={b.title} /> <small>{t.megas(taking.come, taking.whole)}</small> <button type="button" onClick={() => stop.current?.abort()}>{t.stop}</button></span>
-            : <button type="button" disabled={!!taking} onClick={() => take(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
+          {taking?.book.id === b.id ? <Progress taking={taking} />
+            : <button type="button" disabled={!!taking && taking.stopped !== 'failed'} onClick={() => onBook(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
+          <Link book={b} />
         </div>
       </li>))}</ul>
   )

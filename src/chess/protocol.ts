@@ -32,7 +32,7 @@ export interface Opinion { fen: string; score: string; share: number; lines: { s
 export type ToText =
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; /** The moves are underlined with colours. */ marks: boolean; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }

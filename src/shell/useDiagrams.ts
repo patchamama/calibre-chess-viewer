@@ -39,7 +39,7 @@ export function useDiagrams(send: (message: ToText) => void, board: boolean, opt
   const { mini, skinText } = options
   const skin = skinText && !(options.skin === 'classic' && options.mode === 'auto') ? options.skin : null
   const look = useMemo(() => diagramLook(style, options, mode), [style, options, mode])
-  const settings = useCallback(() => send({ chessViewer: 'settings', board, across: options.across, diagrams: style, skin, mode, custom: options.custom, look, mini, lines: options.lines, main: options.main, letters: options.letters, old: options.old, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, options.custom, options.across, style, skin, mode, look, mini, options.lines, options.main, options.letters, options.old])
+  const settings = useCallback(() => send({ chessViewer: 'settings', board, across: options.across, diagrams: style, skin, mode, custom: options.custom, look, mini, lines: options.lines, main: options.main, marks: options.marks, letters: options.letters, old: options.old, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, options.custom, options.across, style, skin, mode, look, mini, options.lines, options.main, options.marks, options.letters, options.old])
   useEffect(settings, [settings])
   useEffect(() => () => { worker.current?.terminate(); worker.current = null }, [])
 

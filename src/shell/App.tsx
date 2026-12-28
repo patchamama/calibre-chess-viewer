@@ -16,8 +16,10 @@ import { useVoice, type VoiceChange } from './useVoice'
 import type { VoiceSettings } from '../voice/api'
 import { Settings } from './Settings'
 import { VERSION } from '../version'
-import { sayTitle, useTitle } from './title'
-import { whole } from './library'
+import { useTitle } from './title'
+import { taking as job } from './download'
+import { useTaking } from './Progress'
+import type { FreeBook } from './library'
 import { diagramLook, styleFrom, useDiagrams } from './useDiagrams'
 import { useOptions, type Change, type Options } from './useOptions'
 
@@ -45,7 +47,11 @@ export function App() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [change, setChange] = useState(0)
-  useTitle(busy ? t.opening : open ? null : '')
+  const coming = useTaking()
+  useTitle(open ? null : busy ? t.opening : coming ? coming.book.title : '', !busy && coming?.whole ? coming.come / coming.whole : undefined)
+  // A book that comes while another is read goes to the shelf.
+  const reading = useRef(false)
+  useEffect(() => { reading.current = !!open }, [open])
   useEffect(() => {
     const go = () => setOpen(inHash())
     window.addEventListener('hashchange', go)
@@ -55,16 +61,17 @@ export function App() {
   const add = useCallback(async (read: () => Promise<Uint8Array>, name: string) => {
     setBusy(true)
     setError(null)
-    try { location.hash = `book=${(await addBook(await read(), name)).id}` } catch (e) { setError((e as Error).message) }
+    try { const { id } = await addBook(await read(), name); if (!reading.current) location.hash = `book=${id}` } catch (e) { setError((e as Error).message) }
     setBusy(false)
     setChange((n) => n + 1)
   }, [])
   const addFile = useCallback((file: File) => add(async () => new Uint8Array(await file.arrayBuffer()), file.name), [add])
-  const addFrom = useCallback((url: string, name: string) => add(async () => {
-    const answer = await fetch(url)
-    if (!answer.ok) throw new Error(`${name}: ${answer.status}`)
-    return whole(answer, (come, all) => sayTitle(name, all ? come / all : undefined))
-  }, name), [add])
+  const done = useCallback((bytes: Uint8Array, name: string) => add(async () => bytes, name), [add])
+  const addFree = useCallback((book: FreeBook) => { setError(null); void job.start(book, done) }, [done])
+  const addFrom = useCallback((url: string, name: string) => addFree({ id: url, title: name.replace(/\.epub$/i, ''), author: '', year: '', lang: '', cover: '', file: url }), [addFree])
+  const goOn = useCallback(() => { void job.resume(done) }, [done])
+  // What was left half taken when the page was closed goes on by itself.
+  useEffect(() => { if (!epubInHash(location.hash, location.href)) goOn() }, [goOn])
   const addSample = () => addFrom('sample.epub', 'sample.epub')
   useEffect(() => {
     const go = () => {
@@ -72,7 +79,7 @@ export function App() {
       if (!url) return
       // Taken from the address first: going back must not add the book again.
       history.replaceState(null, '', location.pathname + location.search)
-      void addFrom(url, decodeURIComponent(url.split('/').pop()!))
+      addFrom(url, decodeURIComponent(url.split('/').pop()!))
     }
     go()
     window.addEventListener('hashchange', go)
@@ -98,7 +105,7 @@ export function App() {
     <Rough />
     {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
     {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} old={options.old} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
-    <Shelf onBook={add} onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+    <Shelf onBook={addFree} onGoOn={goOn} onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
 }
 

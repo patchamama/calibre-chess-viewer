@@ -33,39 +33,17 @@ export async function booksHere(): Promise<FreeBook[]> {
   try { const answer = await fetch('free/books.json'); return answer.ok ? await answer.json() as FreeBook[] : [] } catch { return [] }
 }
 
-/** Reads an address, telling how much of it has come. */
-async function take(url: string, size: number, progress: (come: number, whole: number) => void, signal: AbortSignal): Promise<Uint8Array> {
-  const answer = await fetch(url, { signal })
-  if (!answer.ok) throw new Error(`${new URL(url, location.href).hostname}: ${answer.status}`)
-  return whole(answer, progress, size)
-}
-
-/** The body of an answer, telling how much of it has come. */
-export async function whole(answer: Response, progress: (come: number, whole: number) => void, size = 0): Promise<Uint8Array> {
-  if (!answer.body) return new Uint8Array(await answer.arrayBuffer())
-  const all = size || Number(answer.headers.get('content-length')) || 0
-  const parts: Uint8Array[] = []
-  let come = 0
-  for (const reader = answer.body.getReader(); ;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    parts.push(value)
-    come += value.length
-    progress(come, Math.max(all, all && come))
-  }
-  if (size && come < size) throw new Error(`${come} / ${size}`)
-  return new Uint8Array(await new Blob(parts as BlobPart[]).arrayBuffer())
-}
-
-export async function takeBook(book: FreeBook, progress: (come: number, whole: number) => void, signal: AbortSignal): Promise<{ bytes: Uint8Array; name: string }> {
-  const name = `${book.title}.epub`
-  if (book.file) return { bytes: await take(book.file, 0, progress, signal), name }
+/** Where the file of a book is: for this page (`url`), and to be copied (`link`), since the Archive has another address for each. */
+export async function addressOf(book: FreeBook, signal: AbortSignal): Promise<{ url: string; link: string; size: number }> {
+  if (book.file) return { url: book.file, link: new URL(book.file, location.href).href, size: 0 }
   const id = encodeURIComponent(book.id)
   const answer = await fetch(`https://archive.org/metadata/${id}/files`, { signal })
+  if (!answer.ok) throw new Error(`archive.org: ${answer.status}`)
   const { result = [] } = await answer.json() as { result?: { name: string; size?: string }[] }
   const epubs = result.filter((f) => /\.epub$/i.test(f.name))
   // The one with its pictures, for the diagrams.
   const file = epubs.find((f) => /images\.epub$/i.test(f.name)) ?? epubs[0]
   if (!file) throw new Error('archive.org: EPUB?')
-  return { bytes: await take(`https://archive.org/cors/${id}/${file.name.split('/').map(encodeURIComponent).join('/')}`, Number(file.size) || 0, progress, signal), name }
+  const path = `${id}/${file.name.split('/').map(encodeURIComponent).join('/')}`
+  return { url: `https://archive.org/cors/${path}`, link: `https://archive.org/download/${path}`, size: Number(file.size) || 0 }
 }

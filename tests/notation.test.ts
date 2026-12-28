@@ -41,3 +41,8 @@ describe('the look of one’s own', () => {
     expect(optionsFrom('{"skin":"lichess"}').skin).toBe('lichess')
   })
 })
+
+it('underlines the moves unless it is asked not to', () => {
+  expect(notationCss('italic', 'bold')).not.toContain('box-shadow')
+  expect(notationCss('italic', 'bold', false)).toContain('a.cv-move{box-shadow:none!important;border-bottom:0!important}')
+})

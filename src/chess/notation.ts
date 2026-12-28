@@ -30,8 +30,8 @@ export function respell(printed: string, san: string, to: Letters): string {
 }
 
 /** The style of the moves in the text of the book. */
-export function notationCss(lines: LineStyle, main: MainStyle): string {
+export function notationCss(lines: LineStyle, main: MainStyle, marks = true): string {
   const mains = 'a.cv-move[data-cv]:not(.cv-line)'
   const weight = { asis: '', bold: '700', boldmark: '700', mark: '', plain: '400' }[main]
-  return `${lines === 'italic' ? 'a.cv-move.cv-line,a.cv-move.cv-line *{font-style:italic!important;font-weight:400!important}' : ''}${weight && `${mains},${mains} *{font-weight:${weight}!important}`}${/mark$/.test(main) ? `${mains}:not(.cv-now){background:color-mix(in srgb,#f6c945 32%,transparent)!important}` : ''}`
+  return `${marks ? '' : 'a.cv-move{box-shadow:none!important;border-bottom:0!important}'}${lines === 'italic' ? 'a.cv-move.cv-line,a.cv-move.cv-line *{font-style:italic!important;font-weight:400!important}' : ''}${weight && `${mains},${mains} *{font-weight:${weight}!important}`}${/mark$/.test(main) ? `${mains}:not(.cv-now){background:color-mix(in srgb,#f6c945 32%,transparent)!important}` : ''}`
 }

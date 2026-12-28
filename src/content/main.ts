@@ -96,8 +96,25 @@ function openDiagram(p: Pictured, k: number) {
   say({ chessViewer: 'diagram', fen, source, turned, picture, game, node })
 }
 
+/** A picture that will be drawn again is not seen as it was printed. */
+const free = (image: Element) => image.classList.remove('cv-hold')
+const holdStyle = document.createElement('style')
+holdStyle.textContent = 'img.cv-hold{opacity:0!important}'
+/** Before the page is painted: the settings of the first one have not come yet, and this frame cannot read the store, so its pictures wait for them. */
+function hold() {
+  if (settings && !settings.diagrams.redraw) return
+  document.head.appendChild(holdStyle)
+  document.querySelectorAll('img').forEach((image) => { if (!image.closest('a')) image.classList.add('cv-hold') })
+  // Whatever goes wrong, the pictures of the book are there.
+  if (!settings) window.setTimeout(() => { if (!settings) document.querySelectorAll('.cv-hold').forEach(free) }, 3000)
+}
 /** Draws a picture of the page as the reader asked, or puts back the one of the book. */
 async function dress(p: Pictured) {
+  const turn = p.turn + 1
+  // When it is asked for again meanwhile, the last turn shows it.
+  try { await draw(p) } finally { if (turn === p.turn) free(p.image) }
+}
+async function draw(p: Pictured) {
   const turn = ++p.turn
   const wanted = settings?.diagrams
   const box = p.image.closest('a')
@@ -137,6 +154,10 @@ async function dress(p: Pictured) {
   if (!blob || turn !== p.turn) return
   const old = p.url
   p.url = URL.createObjectURL(blob)
+  const ready = new Image()
+  ready.src = p.url
+  await ready.decode().catch(() => {})
+  if (turn !== p.turn) return
   p.image.src = p.url
   const place = layout(width, height, known.map((b) => b.box), wanted, known.every((b) => b.told))
   Object.assign(p.image.style, { width: `${Math.round(place.width)}px`, height: 'auto', maxWidth: '100%', background: 'none', mixBlendMode: 'normal', filter: 'none' })
@@ -153,7 +174,7 @@ const skinStyle = document.createElement('style')
 /** Calibre empties the head for each page, so the look is put back with it. */
 function wear() {
   skinStyle.textContent = settings?.skin ? textSkin(settings.skin, settings.mode, settings.custom).css : ''
-  if (settings) skinStyle.textContent += notationCss(settings.lines, settings.main)
+  if (settings) skinStyle.textContent += notationCss(settings.lines, settings.main, settings.marks)
   if (!skinStyle.isConnected) document.head.appendChild(skinStyle)
 }
 
@@ -209,7 +230,7 @@ function read() {
       watch.unobserve(image)
       if (!image.naturalWidth) { image.addEventListener('load', () => watch.observe(image), { once: true }); continue }
       const boards = boardsIn(image)
-      if (!boards.length) continue
+      if (!boards.length) { free(image); continue }
       const p: Pictured = { image, at: at[pictures.indexOf(image)], boards, places: boards, seen: boards.map(() => null), original: null, turn: 0, url: null, left: 0, done: 0 }
       const a = link('cv-diagram', (e) => {
         const box = image.getBoundingClientRect()
@@ -221,9 +242,10 @@ function read() {
       a.appendChild(image)
       pictured.push(p)
       if (settings?.diagrams.redraw) void dress(p)
+      else if (settings) free(image)
     }
   }, { rootMargin: '100%' })
-  pictures.forEach((image) => watch.observe(image))
+  pictures.forEach((image) => { image.addEventListener('error', () => free(image), { once: true }); watch.observe(image) })
   const style = document.createElement('style')
   style.textContent = STYLE
   document.head.appendChild(style)
@@ -288,6 +310,7 @@ window.addEventListener('message', (event) => {
     settings = message
     wear()
     write()
+    if (!message.diagrams.redraw) document.querySelectorAll('.cv-hold').forEach(free)
     if (before !== JSON.stringify([message.diagrams, message.letters, message.look, message.skin, message.mode])) { pictured.forEach((p) => void dress(p)); report() }
   }
   if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
@@ -343,4 +366,4 @@ const pgns = (book: string) => games.map((g, i) => {
 })
 
 let waiting = 0
-document.addEventListener('DOMContentLoaded', () => { window.clearTimeout(waiting); waiting = window.setTimeout(read, 60) })
+document.addEventListener('DOMContentLoaded', () => { window.clearTimeout(waiting); hold(); waiting = window.setTimeout(read, 60) })
