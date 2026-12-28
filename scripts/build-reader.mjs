@@ -17,7 +17,10 @@ const source = readFileSync('vendor/calibre/index-generated.html', 'utf8')
 // The section of ChessReader in calibre's own list of settings.
 const LAST = 'ci(_("Keyboard shortcuts"), "keyboard", _("Customize the keyboard shortcuts"));'
 if (source.split(LAST).length !== 2) throw new Error('The settings of calibre are not where they were')
-const page = source.replace(LAST, () => `${LAST}\nitems.push(create_item(window.chessReader.title, window.chessReader.open, window.chessReader.hint));`)
+// "Read aloud" can be started from the page around the reader.
+const ALOUD = 'this.start_read_aloud = View.prototype.start_read_aloud.bind(this);'
+if (source.split(ALOUD).length !== 2) throw new Error('Read aloud of calibre is not where it was')
+const page = source.replace(ALOUD, () => `${ALOUD}\nwindow.chessReaderView = this;\n// Opened to be heard: the page with the first help would cover the text.\nif (/as=aloud/.test(window.parent.location.hash)) this.controls_help_shown_count = this.controls_help_shown_count_rtl_page_progression = true;`).replace(LAST, () => `${LAST}\nitems.push(create_item(window.chessReader.title, window.chessReader.open, window.chessReader.hint));`)
 const at = page.indexOf('<script id="main_js">')
 const end = page.lastIndexOf('</script>')
 if (at < 0 || end < at) throw new Error('This page of calibre is not the one expected')

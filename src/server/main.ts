@@ -1,4 +1,5 @@
-import { TEXT_SKINS } from '../content/skins'
+import { textSkin } from '../content/skins'
+import type { Mode, Skin } from '../chess/looks'
 import { t } from '../i18n'
 import { answer } from './answers'
 import { installSpeech } from './speak'
@@ -52,8 +53,8 @@ Object.assign(window, { chessReader: { title: 'ChessReader', hint: t.settingsHin
 
 /** The margins around the text are of this page, not of the frame of the text. */
 const margins = document.createElement('style')
-const dress = (name: string | null) => {
-  const skin = name ? TEXT_SKINS[name] : null
+const dress = (name: Skin | null, mode: Mode) => {
+  const skin = name && textSkin(name, mode)
   margins.textContent = skin ? `body,#book-container,#book-iframe-container,[id^='book-'][id$='-margin'],.book-side-margin{background:${skin.paper}!important;color:${skin.ink}!important}` : ''
   if (!margins.isConnected) document.head?.append(margins)
 }
@@ -63,7 +64,7 @@ window.addEventListener('message', (event) => {
   if (event.data?.chessViewer && window.parent !== window) {
     // calibre's own listener takes only its encrypted messages.
     event.stopImmediatePropagation()
-    if (event.data.chessViewer === 'settings') dress(event.data.skin)
+    if (event.data.chessViewer === 'settings') dress(event.data.skin, event.data.mode)
     if (event.source === window.parent) document.querySelectorAll('iframe').forEach((f) => f.contentWindow?.postMessage(event.data, '*'))
     else window.parent.postMessage(event.data, location.origin)
   }

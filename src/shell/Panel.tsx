@@ -1,3 +1,4 @@
+import { spell, type Letters } from '../chess/notation'
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Chess } from 'chess.js'
 import { Board, pieceUrl, type Arrow, type Move } from '../chess/Board'
@@ -227,7 +228,7 @@ export function Panel({ steer, onAsking, page, chosen, diagrams, options, onOpti
           <p>{t.whichLine}</p>
           {question.lines.map((n, i) => (
             <button key={n.id} type="button" className="to" aria-current={i === question.pick || undefined} onClick={() => take(i)} data-fen={n.fen} data-from={n.from} data-to={n.to}>
-              <small>{i ? t.variation(i) : t.sameLine}{i && followed.has(`${place.index}:${n.id}`) ? ` ✓` : ''}</small> <b>{numberOf(n, true)}{n.san}</b> {aheadOf(tree!, n.id)}
+              <small>{i ? t.variation(i) : t.sameLine}{i && followed.has(`${place.index}:${n.id}`) ? ` ✓` : ''}</small> <b>{numberOf(n, true)}{spell(n.san, options.letters)}</b> {spell(aheadOf(tree!, n.id), options.letters)}
             </button>
           ))}
           <p className="hint">{t.whichKeys}</p>
@@ -248,15 +249,15 @@ export function Panel({ steer, onAsking, page, chosen, diagrams, options, onOpti
           <p>{diagram.source === 'text' ? t.printed : diagram.source === 'game' ? t.guessed : t.read} <button type="button" onClick={() => setSetting(true)}>{t.setUp}</button></p>
         </div>
       )}
-      {next.length > 1 && !question && <div className="branches" role="group" aria-label={t.which}>{next.map((n) => <button key={n.id} type="button" onClick={() => go(n.id)}>{n.color === 'white' ? `${n.moveNumber}.` : `${n.moveNumber}…`}{n.san}</button>)}</div>}
-      {mine.length > 0 && <p className="mine"><b>{t.yours}</b> {mine.map((m) => m.san).join(' ')} <button type="button" onClick={() => setPlace({ ...place, mine: [] })}>{t.returnText}</button></p>}
+      {next.length > 1 && !question && <div className="branches" role="group" aria-label={t.which}>{next.map((n) => <button key={n.id} type="button" onClick={() => go(n.id)}>{n.color === 'white' ? `${n.moveNumber}.` : `${n.moveNumber}…`}{spell(n.san, options.letters)}</button>)}</div>}
+      {mine.length > 0 && <p className="mine"><b>{t.yours}</b> {spell(mine.map((m) => m.san).join(' '), options.letters)} <button type="button" onClick={() => setPlace({ ...place, mine: [] })}>{t.returnText}</button></p>}
       <section className="engine">
         <label><input type="checkbox" checked={engine} onChange={(e) => { setEngine(e.target.checked); localStorage.setItem('engine', e.target.checked ? 'on' : 'off') }} /> {t.engine}</label>
         {engine && best && <span>Stockfish 18, {t.depth} {best.depth}</span>}
-        {engine && (error ? <p role="alert">{error}</p> : !options.best ? null : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> <Line fen={fen} pv={l.pv} onPlay={(moves) => { setPlaying(false); setPlace({ ...place, mine: [...mine, ...moves] }) }} /></li>)}</ol> : <p>{t.thinking}</p>)}
+        {engine && (error ? <p role="alert">{error}</p> : !options.best ? null : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> <Line letters={options.letters} fen={fen} pv={l.pv} onPlay={(moves) => { setPlaying(false); setPlace({ ...place, mine: [...mine, ...moves] }) }} /></li>)}</ol> : <p>{t.thinking}</p>)}
       </section>
       <details className="redraw"><summary>{t.diagrams}</summary><DiagramOptions {...diagrams} /><p>{t.keys}</p></details>
-      {list.length > 0 && <div className="moves"><Moves items={list} now={mine.length ? null : node} onGo={go} /></div>}
+      {list.length > 0 && <div className="moves"><Moves letters={options.letters} items={list} now={mine.length ? null : node} onGo={go} /></div>}
     </>,
   )
 }
@@ -320,15 +321,15 @@ function aheadOf(tree: NonNullable<RecognizedGame['tree']>, id: string): string 
 }
 
 /** An engine line; each move of it can be pressed to go there. */
-function Line({ fen, pv, onPlay }: { fen: string; pv: string[]; onPlay: (moves: Move[]) => void }) {
+function Line({ fen, pv, letters, onPlay }: { fen: string; letters: Letters; pv: string[]; onPlay: (moves: Move[]) => void }) {
   const steps = stepsOf(fen, pv)
-  return steps.map((s, i) => <span key={i}><button type="button" className="step" data-fen={s.fen} data-from={s.from} data-to={s.to} onClick={() => onPlay(steps.slice(0, i + 1))}>{s.text}</button> </span>)
+  return steps.map((s, i) => <span key={i}><button type="button" className="step" data-fen={s.fen} data-from={s.from} data-to={s.to} onClick={() => onPlay(steps.slice(0, i + 1))}>{spell(s.text, letters)}</button> </span>)
 }
 
-function Moves({ items, now, onGo }: { items: Item[]; now: string | null; onGo: (id: string) => void }) {
+function Moves({ items, now, letters, onGo }: { letters: Letters; items: Item[]; now: string | null; onGo: (id: string) => void }) {
   return items.map((item, i) => item.kind === 'line'
-    ? <span key={i} className="line">(<Moves items={item.items} now={now} onGo={onGo} />) </span>
-    : <span key={item.node.id}><button type="button" data-fen={item.node.fen} data-from={item.node.from} data-to={item.node.to} aria-current={item.node.id === now || undefined} ref={item.node.id === now ? intoView : undefined} onClick={() => onGo(item.node.id)}>{item.number}{item.node.san}</button> </span>)
+    ? <span key={i} className="line">(<Moves letters={letters} items={item.items} now={now} onGo={onGo} />) </span>
+    : <span key={item.node.id}><button type="button" data-fen={item.node.fen} data-from={item.node.from} data-to={item.node.to} aria-current={item.node.id === now || undefined} ref={item.node.id === now ? intoView : undefined} onClick={() => onGo(item.node.id)}>{item.number}{spell(item.node.san, letters)}</button> </span>)
 }
 /** Scrolls only the list of moves, never the page around it. */
 function intoView(e: HTMLElement | null) {

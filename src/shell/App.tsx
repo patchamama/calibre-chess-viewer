@@ -6,9 +6,16 @@ import { Games, type Written } from './Games'
 import { Panel, type Chosen, type Steer } from './Panel'
 import { Shelf } from './Shelf'
 import { Divider } from './Divider'
+import type { Mode } from '../chess/looks'
+import { Dialog } from './Dialog'
+import { Downloads } from './Downloads'
+import { narrator, Player } from './Player'
+import { Voice } from './Voice'
+import { useVoice, type VoiceChange } from './useVoice'
+import type { VoiceSettings } from '../voice/api'
 import { Settings } from './Settings'
 import { VERSION } from '../version'
-import { useDiagrams } from './useDiagrams'
+import { diagramLook, styleFrom, useDiagrams } from './useDiagrams'
 import { useOptions, type Change, type Options } from './useOptions'
 
 /** `#epub=<address>`: a book of this same site, opened by a link. An address of another site is not read. */
@@ -21,17 +28,22 @@ export function epubInHash(hash: string, here: string): string | null {
   } catch { return null }
 }
 
-const bookInHash = () => Number(/^#book=(\d+)/.exec(location.hash)?.[1]) || null
+type As = 'read' | 'aloud' | 'video'
+/** `#book=3`, `#book=3&as=aloud` (read aloud in the text) or `#book=3&as=video` (it plays by itself, with the board). */
+const inHash = () => { const m = /^#book=(\d+)(?:&as=(aloud|video))?/.exec(location.hash); return m ? { id: Number(m[1]), as: (m[2] ?? 'read') as As } : null }
 
 export function App() {
-  const [open, setOpen] = useState(bookInHash)
-  const [options, setOptions] = useOptions()
+  const [open, setOpen] = useState(inHash)
+  const [options, setOptions, mode] = useOptions()
+  const [voice, setVoice] = useVoice()
+  const [taking, setTaking] = useState<BookCard | null>(null)
+  const leave = useCallback(() => { location.hash = '' }, [])
   const [setting, setSetting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [change, setChange] = useState(0)
   useEffect(() => {
-    const go = () => setOpen(bookInHash())
+    const go = () => setOpen(inHash())
     window.addEventListener('hashchange', go)
     return () => window.removeEventListener('hashchange', go)
   }, [])
@@ -71,18 +83,25 @@ export function App() {
     return () => { window.removeEventListener('dragover', over); window.removeEventListener('drop', drop) }
   }, [addFile])
 
-  if (open) return <Reader key={open} id={open} options={options} onOptions={setOptions} />
+  const kept = styleFrom(localStorage.getItem('diagrams'))
+  if (open?.as === 'video') return <>
+    <Rough />
+    <Player key={open.id} id={open.id} options={options} voice={voice} onVoice={setVoice} onSettings={() => setSetting(true)} onClose={leave} />
+    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
+  </>
+  if (open) return <Reader key={open.id} id={open.id} aloud={open.as === 'aloud'} mode={mode} options={options} onOptions={setOptions} voice={voice} onVoice={setVoice} />
   return <>
     <Rough />
-    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)} />}
-    <Shelf options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard) => { location.hash = `book=${b.id}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+    {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
+    {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
+    <Shelf onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
 }
 
 /** Makes the lines of the sketch tremble. */
 const Rough = () => <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={2} seed={4} /><feDisplacementMap in="SourceGraphic" scale={4} /></filter></svg>
 
-function Reader({ id, options, onOptions }: { id: number; options: Options; onOptions: Change }) {
+function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: number; aloud: boolean; mode: Mode; options: Options; onOptions: Change; voice: VoiceSettings; onVoice: VoiceChange }) {
   const frame = useRef<HTMLIFrameElement>(null)
   const [page, setPage] = useState<Extract<FromText, { chessViewer: 'games' }> | null>(null)
   const [chosen, setChosen] = useState<Chosen | null>(null)
@@ -94,7 +113,7 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
   useEffect(() => { getBook(id).then((b) => setTitle(b?.title ?? ''), () => {}) }, [id])
 
   const send = useCallback((message: ToText) => frame.current?.contentWindow?.postMessage(message, location.origin), [])
-  const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown, options.skinText && options.skin !== 'classic' ? options.skin : null, options.mini)
+  const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown, options, mode)
 
   useEffect(() => {
     const hear = (event: MessageEvent<FromText>) => {
@@ -130,6 +149,14 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
     window.addEventListener('keydown', press)
     return () => window.removeEventListener('keydown', press)
   }, [send, toText])
+  // Opened to be heard: calibre's Read aloud starts with the first page.
+  const started = useRef(!aloud)
+  useEffect(() => {
+    if (started.current || !page) return
+    started.current = true
+    const timer = setTimeout(() => (frame.current?.contentWindow as unknown as { chessReaderView?: { start_read_aloud: () => void } })?.chessReaderView?.start_read_aloud(), 600)
+    return () => clearTimeout(timer)
+  }, [page])
   const asking = useCallback((on: boolean) => send({ chessViewer: 'asking', on }), [send])
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
@@ -141,7 +168,7 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
       {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
       {written && <Games {...written} book={title} onClose={() => { setWritten(null); toText() }} />}
-      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }} />}
+      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} voice={voice} onVoice={onVoice} /></Settings>}
     </div>
   )
 }

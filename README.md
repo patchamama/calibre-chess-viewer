@@ -11,7 +11,12 @@ The book stays in the browser. Nothing is uploaded.
 - **Plays the lines** on the board: forward, back, branches, automatic playing, and your own moves.
 - **Reads the diagrams**, even when they are only a picture: it goes to that move of the game, or sets up the position with the side to move that the text says.
 - **Draws the diagrams of the book again**, if you ask for it ("Diagrams of the book"): your colours, the evaluation of Stockfish and the best moves under each one, and an evaluation bar beside it. A diagram that could not be read for sure stays as printed, and the board says how many. The book itself does not change.
-- **Goes through the moves with ← and →** when the screen has moves and the board is open, and the page turns with them. Where a variation leaves the line, the board asks which one to follow; at the end of a variation it goes back to the move where it began and asks again. Page Up and Page Down always turn it, and so do the arrows with the board hidden.
+- **Goes through the moves with ← and →** when the screen has moves and the board is open, and the page turns with them. At the end of a game it stays there; the settings can make it go on to the next one. Where a variation leaves the line, the board asks which one to follow; at the end of a variation it goes back to the move where it began and asks again. Page Up and Page Down always turn it, and so do the arrows with the board hidden.
+- **Writes the moves your way**: the letters of the pieces in nine languages or as symbols, variations in italic, and the main line in bold or highlighted, in the text, the study board, the engine and the diagrams.
+- **Light and dark** in every look, and diagrams drawn again in the look that is chosen.
+- **Plays the book by itself** (Videobook), with the board or the picture that the voice speaks of, or reads it aloud in the text.
+- **Uses the voices of a service** with the audio API of OpenAI (LiteLLM, Kokoro…), or those of the device. A model can write how foreign words are said.
+- **Takes the book away**: EPUB and Markdown with the diagrams drawn again, chapters in MP3, and the whole audiobook in MP4 with its chapters.
 - **Shows a small board over each move**, of the text and of the engine lines: the last move, a light for the side to move and the captured pieces. The pointer on a move or a long press opens it; colours, size and contents are in the settings.
 - **Writes the games as PGN**, with their variations and the words of the book as comments: to copy, to save, or to a new private study of your Lichess account.
 - **Changes its look**: classic, sketch, and the styles of Windows 95, Lichess and Chess.com, for the page, the board and the text. The language and the look are chosen on the first page.

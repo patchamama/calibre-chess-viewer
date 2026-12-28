@@ -1,3 +1,5 @@
+import type { Letters, LineStyle, MainStyle } from './notation'
+import type { DiagramLook, Mode, Skin } from './looks'
 import type { Mini } from './mini'
 import type { RecognizedGame } from './shared'
 
@@ -23,14 +25,14 @@ export type FromText =
   | { chessViewer: 'pgn'; games: { name: string; pgn: string }[] }
 
 /** How the diagrams of the book are drawn. */
-export interface DiagramStyle { redraw: boolean; light: string; dark: string; caption: boolean; bar: boolean }
+export interface DiagramStyle { redraw: boolean; /** The squares have the colours below, and not those of the look. */ own: boolean; light: string; dark: string; caption: boolean; bar: boolean }
 /** What the engine says of a position, for White: the score and White's part of the bar, and its best moves (UCI) with their scores. */
 export interface Opinion { fen: string; score: string; share: number; lines: { score: string; pv: string[] }[] }
 
 export type ToText =
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: string | null; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; letters: Letters; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }

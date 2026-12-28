@@ -1,6 +1,8 @@
 /* The looks. They recall known programs with our own drawing: no logo and no piece of theirs. */
 :root[data-skin='sketch'] { --felt: #3d5a80; --ink: #2b2b2b; --page: #fbf8ef; --soft: #fffdf6; --edge: #2b2b2b; --dark: #cfc8b4; --light: #fffdf6; --brass: #a14f2c; --ui: 'Bradley Hand', 'Segoe Print', 'Chalkboard SE', 'Comic Neue', 'Comic Sans MS', cursive; --book: var(--ui); color-scheme: light; }
-[data-skin='sketch'] :is(.panel, .settings, .shelf) button, [data-skin='sketch'] select, [data-skin='sketch'] .settings, [data-skin='sketch'] .panel.floating { border: 1.6px solid var(--edge); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
+:root[data-skin='sketch'][data-mode='dark'] { --felt: #33524a; --ink: #edf0e8; --page: #25312d; --soft: #2e3c37; --edge: #c9d0c6; --dark: #9aa79f; --light: #d3d9cf; --brass: #f0b48f; color-scheme: dark; }
+[data-skin='sketch'][data-mode='dark'] .board .dark { background: repeating-linear-gradient(-48deg, #5d6b64 0 1.5px, #9aa79f 1.5px 6px) !important; }
+[data-skin='sketch'] :is(.panel, .settings, .shelf, .player) button:not(.board *, .moves *, .engine li *, .cover), [data-skin='sketch'] select, [data-skin='sketch'] .settings, [data-skin='sketch'] .panel.floating { border: 1.6px solid var(--edge); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
 [data-skin='sketch'] .board { outline: 2px solid var(--edge); outline-offset: 1px; filter: url(#rough); }
 [data-skin='sketch'] .board > button { border: 0; border-radius: 0; }
 [data-skin='sketch'] .board .dark { background: repeating-linear-gradient(-48deg, #8d8672 0 1.5px, #e7e1cf 1.5px 6px); }
@@ -8,20 +10,23 @@
 [data-skin='sketch'] .arrows .best { stroke: #c2452d; fill: #c2452d; }
 [data-skin='sketch'] .bar { outline: 1.6px solid var(--edge); }
 
-:root[data-skin='win95'] { --felt: #008080; --ink: #000; --page: #c0c0c0; --soft: #c0c0c0; --edge: #808080; --dark: #008080; --light: #dfdfdf; --brass: #000080; --now: #ffff00; --ui: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Geneva, Verdana, sans-serif; --book: 'Times New Roman', Times, serif; color-scheme: light; }
+:root[data-skin='win95'] { --felt: #008080; --ink: #000; --face: #c0c0c0; --lit: #fff; --half: #dfdfdf; --shade: #808080; --deep: #404040; --field: #fff; --page: var(--face); --soft: var(--face); --edge: #808080; --dark: #008080; --light: #dfdfdf; --brass: #000080; --now: #ffff00; --ui: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Geneva, Verdana, sans-serif; --book: 'Times New Roman', Times, serif; color-scheme: light; }
+:root[data-skin='win95'][data-mode='dark'] { --face: #3a3a3a; --lit: #8a8a8a; --half: #555; --shade: #1f1f1f; --deep: #000; --field: #101010; --ink: #f0f0f0; --edge: #707070; --dark: #006868; --light: #c0c0c0; --brass: #8fb4ff; color-scheme: dark; }
 [data-skin='win95'] body { font-size: 14px; }
-[data-skin='win95'] :is(.panel, .settings, .shelf) button:not(.board *, .moves *, .cover, .pairs *), [data-skin='win95'] .show-board { background: #c0c0c0; color: #000; border: 2px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; font-weight: 400; }
-[data-skin='win95'] :is(.panel, .settings, .shelf) button:not(.board *, .moves *, .cover, .pairs *):is(:active, [aria-checked='true'], [aria-pressed='true']) { border-color: #404040 #fff #fff #404040; box-shadow: inset 1px 1px #808080; }
-[data-skin='win95'] select, [data-skin='win95'] input:not([type='checkbox'], [type='color']) { background: #fff; color: #000; border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; box-shadow: inset 1px 1px #404040; }
-[data-skin='win95'] .panel, [data-skin='win95'] .settings { background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; border-radius: 0; }
+[data-skin='win95'] :is(.panel, .settings, .shelf, .player) button:not(.board *, .moves *, .engine li *, .cover, .pairs *), [data-skin='win95'] .show-board { background: var(--face); color: var(--ink); border: 2px solid; border-color: var(--lit) var(--deep) var(--deep) var(--lit); border-radius: 0; box-shadow: inset -1px -1px var(--shade), inset 1px 1px var(--half); font-weight: 400; }
+[data-skin='win95'] :is(.panel, .settings, .shelf, .player) button:not(.board *, .moves *, .engine li *, .cover, .pairs *):is(:active, [aria-checked='true'], [aria-pressed='true']) { border-color: var(--deep) var(--lit) var(--lit) var(--deep); box-shadow: inset 1px 1px var(--shade); }
+[data-skin='win95'] select, [data-skin='win95'] input:not([type='checkbox'], [type='color']) { background: var(--field); color: var(--ink); border: 2px solid; border-color: var(--shade) var(--lit) var(--lit) var(--shade); border-radius: 0; box-shadow: inset 1px 1px var(--deep); }
+[data-skin='win95'] .panel, [data-skin='win95'] .settings { background: var(--face); border: 2px solid; border-color: var(--lit) var(--deep) var(--deep) var(--lit); border-radius: 0; }
 [data-skin='win95'] .grip, [data-skin='win95'] .settings > header { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; }
-[data-skin='win95'] .board, [data-skin='win95'] .moves, [data-skin='win95'] .bar { border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; }
-[data-skin='win95'] .moves { background: #fff; padding: 0.3rem 0.5rem; }
-[data-skin='win95'] .divider { background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff; }
+[data-skin='win95'] .board, [data-skin='win95'] .moves, [data-skin='win95'] .bar { border: 2px solid; border-color: var(--shade) var(--lit) var(--lit) var(--shade); border-radius: 0; }
+[data-skin='win95'] .moves { background: var(--field); padding: 0.3rem 0.5rem; }
+[data-skin='win95'] .divider { background: var(--face); border: 2px solid; border-color: var(--lit) var(--deep) var(--deep) var(--lit); }
 [data-skin='win95'] .shelf section { background: #008080; color: #fff; }
-[data-skin='win95'] .shelf > header { background: #c0c0c0; color: #000; border-bottom: 2px solid #404040; }
+[data-skin='win95'] .shelf > header { background: var(--face); color: var(--ink); border-bottom: 2px solid var(--deep); }
 
 :root[data-skin='lichess'] { --felt: #262421; --ink: #bababa; --page: #161512; --soft: #302e2c; --edge: #404040; --dark: #b58863; --light: #f0d9b5; --brass: #d59020; --now: #cdd26a; --ui: 'Noto Sans', 'Segoe UI', Helvetica, Arial, sans-serif; --book: var(--ui); color-scheme: dark; }
+:root[data-skin='lichess'][data-mode='light'] { --felt: #3d3a36; --ink: #4d4d4d; --page: #edebe9; --soft: #f7f6f5; --edge: #cfccc8; --brass: #a35c00; color-scheme: light; }
+[data-skin='lichess'][data-mode='light'] .panel { background: #fff !important; }
 [data-skin='lichess'] .panel { background: #262421; }
 [data-skin='lichess'] .board, [data-skin='lichess'] .play .bar { border-radius: 4px; overflow: hidden; }
 [data-skin='lichess'] .board .light { color: #946f51; }
@@ -35,8 +40,10 @@
 [data-skin='lichess'] .moves button[aria-current] { background: #3692e780; color: #fff; }
 
 :root[data-skin='chesscom'] { --felt: #262522; --ink: #e7e6e5; --page: #302e2b; --soft: #45433f; --edge: #4b4847; --dark: #739552; --light: #ebecd0; --brass: #a3d160; --now: #f5f682; --ui: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; --book: var(--ui); color-scheme: dark; }
+:root[data-skin='chesscom'][data-mode='light'] { --felt: #3c3a37; --ink: #312e2b; --page: #f3f2f0; --soft: #e4e2df; --edge: #c9c6c2; --brass: #4d7a26; color-scheme: light; }
+[data-skin='chesscom'][data-mode='light'] .panel { background: #fff !important; }
 [data-skin='chesscom'] .panel { background: #262522; }
-[data-skin='chesscom'] :is(.panel, .settings, .shelf) button:not(.board *, .moves *, .cover, .pairs *) { border: 0; border-radius: 8px; font-weight: 700; box-shadow: inset 0 -3px #00000040; }
+[data-skin='chesscom'] :is(.panel, .settings, .shelf, .player) button:not(.board *, .moves *, .engine li *, .cover, .pairs *) { border: 0; border-radius: 8px; font-weight: 700; box-shadow: inset 0 -3px #00000040; }
 [data-skin='chesscom'] .main, [data-skin='chesscom'] .shelf .actions .main { background: #81b64c; color: #fff; }
 [data-skin='chesscom'] .board { border-radius: 4px; overflow: hidden; }
 [data-skin='chesscom'] .board .light { color: #739552; }
@@ -46,4 +53,4 @@
 [data-skin='chesscom'] .arrows .best { stroke: #ffaa00; fill: #ffaa00; }
 
 /* The black pieces that were taken, on a dark page. */
-:is([data-skin='lichess'], [data-skin='chesscom']) .side .lost img { filter: drop-shadow(0 0 0.7px #fff) drop-shadow(0 0 0.7px #fff); }
+[data-mode='dark'] .side .lost img { filter: drop-shadow(0 0 0.7px #fff) drop-shadow(0 0 0.7px #fff); }

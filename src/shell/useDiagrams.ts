@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createStockfishWorker } from '../chess/engineWorker'
 import type { DiagramStyle, FromText, Opinion, ToText } from '../chess/protocol'
 import { whiteScore, type EngineLine } from '../chess/useEngine'
-import type { Mini } from '../chess/mini'
+import { lookOf, type Mode } from '../chess/looks'
+import type { Options } from './useOptions'
 import { t } from '../i18n'
 
 const DEPTH = 14
-const FIRST: DiagramStyle = { redraw: false, light: '#f0d9b5', dark: '#b58863', caption: true, bar: true }
+const FIRST: DiagramStyle = { redraw: false, own: false, light: '#f0d9b5', dark: '#b58863', caption: true, bar: true }
 const COLOUR = /^#[0-9a-f]{6}$/i
 
 /** The style kept in this browser; what is missing or broken in it is as at first. */
@@ -14,9 +15,12 @@ export function styleFrom(kept: string | null): DiagramStyle {
   let said: Partial<DiagramStyle> = {}
   try { said = JSON.parse(kept ?? '{}') ?? {} } catch { /* as at first */ }
   const colour = (key: 'light' | 'dark') => (COLOUR.test(String(said[key])) ? said[key]! : FIRST[key])
-  const yes = (key: 'redraw' | 'caption' | 'bar') => (typeof said[key] === 'boolean' ? said[key]! : FIRST[key])
-  return { redraw: yes('redraw'), light: colour('light'), dark: colour('dark'), caption: yes('caption'), bar: yes('bar') }
+  const yes = (key: 'redraw' | 'own' | 'caption' | 'bar') => (typeof said[key] === 'boolean' ? said[key]! : FIRST[key])
+  return { redraw: yes('redraw'), own: yes('own'), light: colour('light'), dark: colour('dark'), caption: yes('caption'), bar: yes('bar') }
 }
+
+/** The diagrams have the look of the page, unless other squares were chosen for them. */
+export const diagramLook = (style: DiagramStyle, o: Options, mode: Mode) => lookOf(o.skin, mode, style.own ? style : o.own ? o : null, o.names)
 
 export function opinionOf(fen: string, lines: EngineLine[]): Opinion {
   const [best] = lines
@@ -26,13 +30,16 @@ export function opinionOf(fen: string, lines: EngineLine[]): Opinion {
 export interface Diagrams { style: DiagramStyle; count: { done: number; left: number } | null; onChange: (change: Partial<DiagramStyle>) => void }
 
 /** The diagrams of the text drawn again: how, and what Stockfish says of each, one after the other. */
-export function useDiagrams(send: (message: ToText) => void, board: boolean, skin: string | null, mini: Mini): Diagrams & { hear: (m: FromText) => void } {
+export function useDiagrams(send: (message: ToText) => void, board: boolean, options: Options, mode: Mode): Diagrams & { hear: (m: FromText) => void } {
   const [style, setStyle] = useState(() => styleFrom(localStorage.getItem('diagrams')))
   const [count, setCount] = useState<Diagrams['count']>(null)
   const worker = useRef<Worker | null>(null)
   const queue = useRef<string[]>([])
   const known = useRef(new Map<string, Opinion>())
-  const settings = useCallback(() => send({ chessViewer: 'settings', board, diagrams: style, skin, mini, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, style, skin, mini])
+  const { mini, skinText } = options
+  const skin = skinText && !(options.skin === 'classic' && options.mode === 'auto') ? options.skin : null
+  const look = useMemo(() => diagramLook(style, options, mode), [style, options, mode])
+  const settings = useCallback(() => send({ chessViewer: 'settings', board, across: options.across, diagrams: style, skin, mode, look, mini, lines: options.lines, main: options.main, letters: options.letters, words: { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also } }), [send, board, options.across, style, skin, mode, look, mini, options.lines, options.main, options.letters])
   useEffect(settings, [settings])
   useEffect(() => () => { worker.current?.terminate(); worker.current = null }, [])
 

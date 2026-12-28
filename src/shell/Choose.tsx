@@ -1,5 +1,6 @@
 import { keepLang, lang, LANGS, t } from '../i18n'
-import { SKINS, type Change, type Options } from './useOptions'
+import { SKINS } from '../chess/looks'
+import { MODES, type Change, type Options } from './useOptions'
 
 /** The looks, each with a sample of its board. */
 export function Skins({ options, onChange }: { options: Options; onChange: Change }) {
@@ -10,6 +11,15 @@ export function Skins({ options, onChange }: { options: Options; onChange: Chang
           <span className="sample" aria-hidden="true"><i /><i /><i /><i /></span>{t.skins[s]}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** By day, by night, or as the device is. */
+export function Modes({ options, onChange }: { options: Options; onChange: Change }) {
+  return (
+    <div className="modes" role="radiogroup" aria-label={t.mode}>
+      {MODES.map((m) => <button key={m} type="button" role="radio" aria-checked={options.mode === m} onClick={() => onChange({ mode: m })}>{t.modes[m]}</button>)}
     </div>
   )
 }

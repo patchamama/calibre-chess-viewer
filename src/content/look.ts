@@ -9,7 +9,7 @@ import { fenOfDiagram, findNode, turnIn } from './position'
 import { placementOf, readPicture, seenFromBlack } from './readPieces'
 import type { Known } from './redraw'
 
-const FEN = /(?:[pnbrqkPNBRQK1-8]{1,8}\/){7}[pnbrqkPNBRQK1-8]{1,8}(?: [wb](?: (?:K?Q?k?q?|-)(?: (?:[a-h][36]|-)(?: \d+ \d+)?)?)?)?/
+export const FEN = /(?:[pnbrqkPNBRQK1-8]{1,8}\/){7}[pnbrqkPNBRQK1-8]{1,8}(?: [wb](?: (?:-|K?Q?k?q?)(?: (?:[a-h][36]|-)(?: \d+ \d+)?)?)?)?/
 
 /** A diagram of a picture: what it says, once it has been looked at, and the picture that it is in the book. */
 export type Seen = Omit<Extract<FromText, { chessViewer: 'diagram' }>, 'chessViewer'> & { sure: boolean; sureTurn: boolean }
@@ -41,5 +41,5 @@ export function knownOf(box: Box, s: Seen, games: RecognizedGame[]): Known | nul
   const said = s.source === 'game' ? fenAt(games[s.game].tree, s.node) : s.fen
   if (!s.sure || !said) return null
   const fen = / /.test(said) ? said : `${said} w - - 0 1`
-  return { box, fen, turned: s.turned, sureTurn: s.sureTurn, numbered: s.source === 'game', legal: playable(fen) }
+  return { box, fen, turned: s.turned, sureTurn: s.sureTurn, told: s.source === 'text', numbered: s.source === 'game', legal: playable(fen) }
 }

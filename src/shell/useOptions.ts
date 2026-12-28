@@ -1,12 +1,15 @@
+import { SKINS, type Mode, type Skin } from '../chess/looks'
+import { LETTERS, LINES, MAINS, type Letters, type LineStyle, type MainStyle } from '../chess/notation'
 import { FIRST_MINI, miniFrom, type Mini } from '../chess/mini'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
-export const SKINS = ['classic', 'sketch', 'win95', 'lichess', 'chesscom'] as const
-export type Skin = (typeof SKINS)[number]
+export const MODES = ['auto', 'light', 'dark'] as const
 
 /** How the reader wants the study board and the page around it. */
 export interface Options {
   skin: Skin
+  /** By day, by night, or as the device is. */
+  mode: (typeof MODES)[number]
   /** The skin also reaches the text of the book. */
   skinText: boolean
   /** Colours of the squares of the study board; those of the skin when `own` is false. */
@@ -19,14 +22,20 @@ export interface Options {
   depth: number
   captured: boolean
   castling: boolean
+  /** The arrows go from the end of a game to the next one of the text. */
+  across: boolean
   /** The part of the page that the board takes, 0.2 to 0.75. */
   split: number
   floating: boolean
   place: { x: number; y: number; width: number; height: number }
+  /** How the moves of variations and of the main line are written, and with which letters. */
+  lines: LineStyle
+  main: MainStyle
+  letters: Letters
   /** The small boards over the moves. */
   mini: Mini
 }
-export const FIRST: Options = { skin: 'classic', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, mini: FIRST_MINI }
+export const FIRST: Options = { skin: 'classic', mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'asis', letters: 'asis', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -36,9 +45,13 @@ export function optionsFrom(kept: string | null): Options {
   let said: Partial<Options> = {}
   try { said = JSON.parse(kept ?? '{}') ?? {} } catch { /* as at first */ }
   const out = { ...FIRST }
-  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'floating'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
+  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'across', 'floating'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
   for (const key of ['light', 'dark'] as const) if (/^#[0-9a-f]{6}$/i.test(String(said[key]))) out[key] = said[key]!
   if (SKINS.includes(said.skin as Skin)) out.skin = said.skin!
+  if (MODES.includes(said.mode as Options['mode'])) out.mode = said.mode!
+  if (LINES.includes(said.lines as LineStyle)) out.lines = said.lines!
+  if (MAINS.includes(said.main as MainStyle)) out.main = said.main!
+  if (typeof said.letters === 'string' && Object.hasOwn(LETTERS, said.letters)) out.letters = said.letters
   if (DEPTHS.includes(said.depth as number)) out.depth = said.depth!
   out.mini = miniFrom(said.mini)
   out.split = within(said.split, 0.2, 0.75, FIRST.split)
@@ -55,18 +68,25 @@ export const inScreen = (place: Options['place'], width: number, height: number)
 }
 
 export type Change = (change: Partial<Options>) => void
-export function useOptions(): [Options, Change] {
+const night = () => window.matchMedia('(prefers-color-scheme: dark)')
+const followNight = (changed: () => void) => { const n = night(); n.addEventListener('change', changed); return () => n.removeEventListener('change', changed) }
+export function useOptions(): [Options, Change, Mode] {
   const [options, setOptions] = useState(() => optionsFrom(localStorage.getItem('options')))
-  useEffect(() => {
+  const dark = useSyncExternalStore(followNight, () => night().matches)
+  const mode: Mode = options.mode === 'auto' ? (dark ? 'dark' : 'light') : options.mode
+  useLayoutEffect(() => {
+    document.documentElement.dataset.mode = mode
     document.documentElement.dataset.skin = options.skin
+    document.documentElement.dataset.lines = options.lines
+    document.documentElement.dataset.main = options.main
     const set = (name: string, value: string) => (options.own ? document.documentElement.style.setProperty(name, value) : document.documentElement.style.removeProperty(name))
     set('--light', options.light)
     set('--dark', options.dark)
-  }, [options.skin, options.own, options.light, options.dark])
+  }, [mode, options.lines, options.main, options.skin, options.own, options.light, options.dark])
   const change = useCallback<Change>((c) => setOptions((old) => {
     const next = { ...old, ...c }
     localStorage.setItem('options', JSON.stringify(next))
     return next
   }), [])
-  return [options, change]
+  return [options, change, mode]
 }

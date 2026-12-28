@@ -13,20 +13,22 @@ export interface VoiceSettings {
   voice: string
   second: string
   speed: number
-  /** Also in calibre's own Read aloud. */
+  /** Books are read aloud with the service, and not with the voices of the device. */
   aloud: boolean
+  /** The voice of the device that was chosen. */
+  device: string
   /** One in each line: "Euwe = Oive". */
   said: string
 }
-export const NO_VOICE: VoiceSettings = { url: '', key: '', speaks: '', hears: '', writes: '', voice: '', second: '', speed: 1, aloud: false, said: '' }
+export const NO_VOICE: VoiceSettings = { url: '', key: '', speaks: '', hears: '', writes: '', voice: '', second: '', speed: 1, aloud: true, device: '', said: '' }
 
 export function voiceFrom(kept: string | null): VoiceSettings {
   let said: Partial<VoiceSettings> = {}
   try { said = JSON.parse(kept ?? '{}') ?? {} } catch { /* as at first */ }
   const out = { ...NO_VOICE }
-  for (const key of ['url', 'key', 'speaks', 'hears', 'writes', 'voice', 'second', 'said'] as const) if (typeof said[key] === 'string') out[key] = said[key]!
+  for (const key of ['url', 'key', 'speaks', 'hears', 'writes', 'voice', 'second', 'said', 'device'] as const) if (typeof said[key] === 'string') out[key] = said[key]!
   if (typeof said.speed === 'number' && said.speed >= 0.5 && said.speed <= 2) out.speed = said.speed
-  out.aloud = said.aloud === true
+  out.aloud = said.aloud !== false
   return out
 }
 export const ready = (v: VoiceSettings) => /^https?:\/\/\S+/.test(v.url) && !!v.speaks && !!v.voice
@@ -114,11 +116,11 @@ export async function recordAll(v: VoiceSettings, voice: string, lines: { say: s
 }
 
 /** Asks a model how the foreign names of a text are written so that a voice of `lang` says them well. Only the lines it answers as asked. */
-export async function askNames(v: VoiceSettings, names: string[], lang: Lang): Promise<string[]> {
+export async function askNames(v: VoiceSettings, names: string[], lang: Lang, signal?: AbortSignal): Promise<string[]> {
   const of = { es: 'Spanish', en: 'English', de: 'German' }[lang]
   const answer = await (await ask(v, 'chat/completions', json({ model: v.writes, temperature: 0, messages: [
     { role: 'system', content: `A ${of} text-to-speech voice reads a chess book and says foreign names as if they were ${of}. For each name write how to spell it with ordinary ${of} letters so that it sounds as in its own language. Leave out the names it already says well. Answer one in each line, only "Name = spelling".` },
-    { role: 'user', content: names.join('\n') }] }))).json() as { choices: { message: { content: string } }[] }
+    { role: 'user', content: names.join('\n') }] }), signal)).json() as { choices: { message: { content: string } }[] }
   const known = new Set(names)
   return (answer.choices[0]?.message.content ?? '').split('\n').map((l) => l.replace(/[*"`]/g, '').trim()).filter((l) => { const m = /^([^=]+?)\s*=\s*([\p{L} '-]{1,60})$/u.exec(l); return m && known.has(m[1]) && m[1] !== m[2] })
 }

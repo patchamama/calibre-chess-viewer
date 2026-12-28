@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { t } from '../i18n'
+import { LETTER_NAMES, LETTERS, LINES, MAINS } from '../chess/notation'
 import { MiniOptions } from './MiniOptions'
-import { Language, Skins } from './Choose'
+import { Language, Modes, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
 import { DEPTHS, type Change, type Options } from './useOptions'
@@ -12,7 +13,7 @@ interface Props { options: Options; onChange: Change; diagrams?: Diagrams; onClo
 export function Settings({ options, onChange, diagrams, onClose, children }: Props) {
   const box = useRef<HTMLDialogElement>(null)
   useEffect(() => { const d = box.current!; if (!d.open) d.showModal() }, [])
-  const check = (key: 'skinText' | 'names' | 'bar' | 'best' | 'captured' | 'castling' | 'floating', label: string) => (
+  const check = (key: 'skinText' | 'names' | 'bar' | 'best' | 'captured' | 'castling' | 'across' | 'floating', label: string) => (
     <label><input type="checkbox" checked={options[key]} onChange={(e) => onChange({ [key]: e.target.checked } as Partial<Options>)} /> {label}</label>
   )
   return (
@@ -21,8 +22,18 @@ export function Settings({ options, onChange, diagrams, onClose, children }: Pro
       <section>
         <h3>{t.look}</h3>
         <Skins options={options} onChange={onChange} />
+        <Modes options={options} onChange={onChange} />
         {check('skinText', t.skinText)}
         <Language />
+      </section>
+      <section>
+        <h3>{t.notation}</h3>
+        <label>{t.pieces} <select value={options.letters} onChange={(e) => onChange({ letters: e.target.value as Options['letters'] })}>
+          <option value="asis">{t.asPrinted}</option>
+          {(Object.keys(LETTERS) as (keyof typeof LETTERS)[]).map((l) => <option key={l} value={l}>{LETTER_NAMES[l] || t.symbols} ({LETTERS[l].join(' ')})</option>)}
+        </select></label>
+        <label>{t.mainLine} <select value={options.main} onChange={(e) => onChange({ main: e.target.value as Options['main'] })}>{MAINS.map((m) => <option key={m} value={m}>{t.mains[m]}</option>)}</select></label>
+        <label>{t.variations} <select value={options.lines} onChange={(e) => onChange({ lines: e.target.value as Options['lines'] })}>{LINES.map((m) => <option key={m} value={m}>{t.lineStyles[m]}</option>)}</select></label>
       </section>
       <section>
         <h3>{t.board}</h3>
@@ -33,6 +44,7 @@ export function Settings({ options, onChange, diagrams, onClose, children }: Pro
         {check('names', t.names)}
         {check('captured', t.captured)}
         {check('castling', t.castling)}
+        {check('across', t.across)}
         {check('bar', t.boardBar)}
         {check('best', t.bestMoves)}
         <label>{t.depthOf} <select value={options.depth} onChange={(e) => onChange({ depth: Number(e.target.value) })}>{DEPTHS.map((d) => <option key={d}>{d}</option>)}</select></label>

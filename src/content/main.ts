@@ -1,4 +1,5 @@
 import { extractProseText, piecesByTextNode, planMoveTargets, type MoveTarget } from '../chess/proseText'
+import { notationCss, respell } from '../chess/notation'
 import type { FromText, Opinion, ToText } from '../chess/protocol'
 import { watchMoves } from '../chess/mini'
 import { pgnOf } from '../chess/pgnOut'
@@ -8,7 +9,7 @@ import { boardsIn, type Box } from './findBoards'
 import { knownOf, look, type Seen } from './look'
 import { nameOf, playersIn } from './position'
 import { DRAWINGS, layout, redraw } from './redraw'
-import { TEXT_SKINS } from './skins'
+import { textSkin } from './skins'
 import { stepTo } from './steps'
 
 /**
@@ -24,6 +25,9 @@ a.cv-move.cv-loose{box-shadow:none;border-bottom:1px dotted currentColor}a.cv-mo
 a.cv-move{-webkit-touch-callout:none}a.cv-diagram{cursor:pointer}a.cv-diagram img:hover,a.cv-diagram image:hover{outline:3px solid #2e8b6f;outline-offset:2px}`
 
 let marks: HTMLElement[] = []
+/** What the book says in each move, and the move that it is. */
+let printed: { a: HTMLElement; words: string; san: string }[] = []
+const write = () => { for (const { a, words, san } of printed) { const now = respell(words, san, settings?.letters ?? 'asis'); if (a.textContent !== now) a.textContent = now } }
 let games: RecognizedGame[] = []
 let text = ''
 let now: string | null = null
@@ -56,7 +60,10 @@ function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['
         else if (target.kind === 'iso') say({ chessViewer: 'square', square: target.iso.square, piece: target.iso.piece, game: target.gameIndex })
       })
       if (target.kind === 'node') a.dataset.cv = `${target.gameIndex}:${target.node.id}`
-      a.append(whole.slice(start, end))
+      const words = whole.slice(start, end)
+      a.append(words)
+      const san = target.kind === 'node' ? target.node.san : target.kind === 'iso' && target.iso.piece ? target.iso.piece.toUpperCase() : null
+      if (san) printed.push({ a, words, san })
       if (start > done) parts.push(document.createTextNode(whole.slice(done, start)))
       parts.push(a)
       done = end
@@ -108,21 +115,24 @@ async function dress(p: Pictured) {
   }
   const { copy, width, height } = p.original
   if (wanted.caption || wanted.bar) for (const { fen, legal } of known) if (legal && !opinions.has(fen)) say({ chessViewer: 'evaluate', fen })
-  const blob = await redraw(copy, width, height, known, wanted, opinions, settings!.words)
+  // On the paper and with the ink of the page, whoever gave them.
+  const around = getComputedStyle(p.image.closest('a')?.parentElement ?? document.body)
+  const blob = await redraw(copy, width, height, known, wanted, { ...settings!.look, ink: around.color, font: settings!.look.font || around.fontFamily }, opinions, { ...settings!.words, letters: settings!.letters })
   if (!blob || turn !== p.turn) return
   const old = p.url
   p.url = URL.createObjectURL(blob)
   p.image.src = p.url
-  const place = layout(width, height, known.map((b) => b.box), wanted)
-  Object.assign(p.image.style, { width: `${Math.round(place.width)}px`, height: 'auto', maxWidth: '100%' })
-  p.places = p.boards.map((b) => ({ x: (place.left + b.x * width) / place.width, y: (b.y * height) / place.height, width: (b.width * width) / place.width, height: (b.height * height) / place.height }))
+  const place = layout(width, height, known.map((b) => b.box), wanted, known.every((b) => b.told))
+  Object.assign(p.image.style, { width: `${Math.round(place.width)}px`, height: 'auto', maxWidth: '100%', background: 'none', mixBlendMode: 'normal', filter: 'none' })
+  p.places = p.boards.map((b) => ({ x: (place.old.x + b.x * width) / place.width, y: (place.old.y + b.y * height) / place.height, width: (b.width * width) / place.width, height: (b.height * height) / place.height }))
   if (old) URL.revokeObjectURL(old)
 }
 
 const skinStyle = document.createElement('style')
 /** Calibre empties the head for each page, so the look is put back with it. */
 function wear() {
-  skinStyle.textContent = (settings?.skin && TEXT_SKINS[settings.skin]?.css) || ''
+  skinStyle.textContent = settings?.skin ? textSkin(settings.skin, settings.mode).css : ''
+  if (settings) skinStyle.textContent += notationCss(settings.lines, settings.main)
   if (!skinStyle.isConnected) document.head.appendChild(skinStyle)
 }
 
@@ -132,6 +142,7 @@ function report() {
 
 function read() {
   marks = []
+  printed = []
   now = null
   for (const p of pictured) { p.turn++; if (p.url) URL.revokeObjectURL(p.url) }
   pictured = []
@@ -163,6 +174,7 @@ function read() {
   const at = pictures.map(placeOf)
   const targets = planMoveTargets(text, games, unanchoredMoves(text, games))
   paint(targets, map)
+  write()
   performance.mark('cv-paint')
   // Pictures are looked at when the reader comes near them: a page can have hundreds.
   const watch = new IntersectionObserver((entries) => {
@@ -222,10 +234,11 @@ window.addEventListener('message', (event) => {
   if (message.chessViewer === 'show') { mark(`${message.game}:${message.node}`); reveal() }
   if (message.chessViewer === 'asking') asking = message.on
   if (message.chessViewer === 'settings') {
-    const before = JSON.stringify(settings?.diagrams)
+    const before = JSON.stringify([settings?.diagrams, settings?.letters, settings?.look, settings?.skin, settings?.mode])
     settings = message
     wear()
-    if (before !== JSON.stringify(message.diagrams)) { pictured.forEach((p) => void dress(p)); report() }
+    write()
+    if (before !== JSON.stringify([message.diagrams, message.letters, message.look, message.skin, message.mode])) { pictured.forEach((p) => void dress(p)); report() }
   }
   if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
   if (message.chessViewer === 'key') press(message.key)
@@ -247,7 +260,8 @@ window.addEventListener('keydown', (e) => {
     if (games[game] && stepFrom(games[game].tree, node, by).to !== 'end') { stop(); say({ chessViewer: 'step', game, node, by }); return }
   }
   const moves = marks.filter((m) => m.dataset.cv)
-  const to = stepTo(moves.map((m) => ({ key: m.dataset.cv!, seen: inside(m) })), now, by)
+  const to = stepTo(moves.map((m) => ({ key: m.dataset.cv!, seen: inside(m) })), now, by, settings.across)
+  if (to === null) { stop(); return }
   if (to < 0) return
   const key = moves[to].dataset.cv!
   mark(key)

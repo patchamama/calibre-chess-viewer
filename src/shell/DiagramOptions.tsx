@@ -25,7 +25,10 @@ export function DiagramOptions({ style, count, onChange }: Diagrams) {
     <div className="redraw">
       {check('redraw', t.redraw)}
       <fieldset disabled={!style.redraw}>
-        <Pairs light={style.light} dark={style.dark} onChange={onChange} />
+        <div className="colours">
+          <label><input type="checkbox" checked={!style.own} onChange={(e) => onChange({ own: !e.target.checked })} /> {t.skinColours}</label>
+          <Pairs light={style.light} dark={style.dark} off={!style.own} onChange={(c) => onChange({ ...c, own: true })} />
+        </div>
         {check('caption', t.caption)}
         {check('bar', t.evalBar)}
       </fieldset>

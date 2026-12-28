@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
-import { Language, Skins } from './Choose'
+import { Language, Modes, Skins } from './Choose'
 import type { Change, Options } from './useOptions'
 
-interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
+interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
 
-export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove, onSettings, options, onOptions }: Props) {
+export function Shelf({ busy, error, change, onFile, onSample, onOpen, onTake, onRemove, onSettings, options, onOptions }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [books, setBooks] = useState<BookCard[] | null>(null)
   useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
@@ -16,6 +16,7 @@ export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove,
       <div className="choose">
         <span aria-hidden="true">{t.look}</span>
         <Skins options={options} onChange={onOptions} />
+        <Modes options={options} onChange={onOptions} />
         <Language />
       </div>
       <header>
@@ -33,14 +34,14 @@ export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove,
       <section aria-labelledby="books">
         <h2 id="books">{t.shelf}</h2>
         {books?.length === 0 && <p>{t.empty}</p>}
-        <ul>{books?.map((b) => <Book key={b.id} book={b} onOpen={() => onOpen(b)} onRemove={() => onRemove(b)} />)}</ul>
+        <ul>{books?.map((b) => <Book key={b.id} book={b} onOpen={(as) => onOpen(b, as)} onTake={() => onTake(b)} onRemove={() => onRemove(b)} />)}</ul>
       </section>
       <footer>{t.credits} <a href="https://github.com/patchamama/calibre-chess-viewer">{t.source}</a> <a href="https://calibre-ebook.com">calibre</a> <span>v{VERSION}</span></footer>
     </main>
   )
 }
 
-function Book({ book, onOpen, onRemove }: { book: BookCard; onOpen: () => void; onRemove: () => void }) {
+function Book({ book, onOpen, onTake, onRemove }: { book: BookCard; onOpen: (as?: 'aloud' | 'video') => void; onTake: () => void; onRemove: () => void }) {
   const [cover, setCover] = useState<string | null>(null)
   const [asking, setAsking] = useState(false)
   useEffect(() => {
@@ -51,11 +52,17 @@ function Book({ book, onOpen, onRemove }: { book: BookCard; onOpen: () => void; 
   }, [book.id])
   return (
     <li>
-      <button type="button" className="cover" onClick={onOpen}>
+      <button type="button" className="cover" onClick={() => onOpen()}>
         {cover ? <img src={cover} alt="" /> : <span className="plain" aria-hidden="true">{book.title}</span>}
         <strong>{book.title}</strong>
         {book.author && <span>{book.author}</span>}
       </button>
+      <div className="ways">
+        <button type="button" onClick={() => onOpen()} aria-label={`${t.readIt}: ${book.title}`}>{t.readIt}</button>
+        <button type="button" onClick={() => onOpen('aloud')} aria-label={`${t.listen}: ${book.title}`} title={t.listenWhat}>{t.listen}</button>
+        <button type="button" onClick={() => onOpen('video')} aria-label={`${t.video}: ${book.title}`} title={t.videoWhat}>{t.video}</button>
+        <button type="button" onClick={onTake} aria-label={`${t.take}: ${book.title}`}>{t.take}</button>
+      </div>
       {asking ? (
         <div role="group" aria-label={t.removeAsk} className="ask"><p>{t.removeAsk}</p><button type="button" onClick={onRemove}>{t.yes}</button> <button type="button" onClick={() => setAsking(false)}>{t.no}</button></div>
       ) : <button type="button" className="remove" aria-label={`${t.remove}: ${book.title}`} onClick={() => setAsking(true)}>{t.remove}</button>}

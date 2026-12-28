@@ -7,8 +7,14 @@ interface Stored extends BookCard { cover: Blob | null }
 const NAME = 'calibre-chess-viewer'
 let opening: Promise<IDBDatabase> | null = null
 const db = () => (opening ??= new Promise((resolve, reject) => {
-  const r = indexedDB.open(NAME, 1)
-  r.onupgradeneeded = () => { r.result.createObjectStore('books', { keyPath: 'id', autoIncrement: true }); r.result.createObjectStore('files') }
+  const r = indexedDB.open(NAME, 2)
+  r.onupgradeneeded = () => { 
+    const had = r.result.objectStoreNames
+    if (!had.contains('books')) r.result.createObjectStore('books', { keyPath: 'id', autoIncrement: true })
+    if (!had.contains('files')) r.result.createObjectStore('files')
+    // The chapters recorded: [book, chapter, voice].
+    if (!had.contains('audio')) r.result.createObjectStore('audio')
+  }
   r.onsuccess = () => resolve(r.result)
   r.onerror = () => { opening = null; reject(r.error) }
 }))
@@ -51,5 +57,8 @@ export async function addBook(bytes: Uint8Array, file: string): Promise<BookCard
 }
 
 export async function removeBook(id: number): Promise<void> {
-  await run(['books', 'files'], 'readwrite', (t) => { t.objectStore('books').delete(id); return t.objectStore('files').delete(id) })
+  await run(['books', 'files', 'audio'], 'readwrite', (t) => { t.objectStore('books').delete(id); t.objectStore('audio').delete(IDBKeyRange.bound([id], [id, []])); return t.objectStore('files').delete(id) })
 }
+
+export const keepAudio = (book: number, chapter: number, voice: string, mp3: Uint8Array) => run(['audio'], 'readwrite', (t) => t.objectStore('audio').put(mp3, [book, chapter, voice]))
+export const getAudio = (book: number, chapter: number, voice: string) => run<Uint8Array | undefined>(['audio'], 'readonly', (t) => t.objectStore('audio').get([book, chapter, voice]))
