@@ -2,11 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import { Board, type Arrow, type Move } from '../chess/Board'
 import type { FromText } from '../chess/protocol'
+import { sanLine } from '../chess/san'
 import type { RecognizedGame } from '../chess/shared'
 import { childrenOf, fenAt, listOf, nextOf, previousOf, START, type Item } from '../chess/tree'
 import { useEngine, whiteScore } from '../chess/useEngine'
 import { t } from '../i18n'
+import { DiagramOptions } from './DiagramOptions'
 import { SetUp } from './SetUp'
+import type { Diagrams } from './useDiagrams'
 
 type Pressed = Extract<FromText, { chessViewer: 'open' | 'square' | 'diagram' }>
 export interface Chosen { message: Pressed; onPage: boolean; at: number }
@@ -21,19 +24,9 @@ const whole = (fen: string) => { const [board, turn = 'w', castling = '-', passi
 interface Props {
   page: Extract<FromText, { chessViewer: 'games' }> | null
   chosen: Chosen | null
+  diagrams: Diagrams
   onShow: (game: number, node: string | null) => void
   onHide: () => void
-}
-
-/** The moves of an engine line in letters, from the position it starts in. */
-export function sanLine(fen: string, pv: string[], most = 8): string {
-  const chess = new Chess(fen)
-  const out: string[] = []
-  for (const uci of pv.slice(0, most)) {
-    const before = chess.turn() === 'w' ? `${chess.moveNumber()}.` : out.length ? '' : `${chess.moveNumber()}…`
-    try { out.push(before + chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san) } catch { break }
-  }
-  return out.join(' ')
 }
 
 /** The squares of the move that led from one position to the next. */
@@ -42,7 +35,7 @@ function squaresOfMove(before: string, san: string | undefined): { from: string;
   try { const m = new Chess(before).move(san); return { from: m.from, to: m.to } } catch { return null }
 }
 
-export function Panel({ page, chosen, onShow, onHide }: Props) {
+export function Panel({ page, chosen, diagrams, onShow, onHide }: Props) {
   const [place, setPlace] = useState<Place>(NOWHERE)
   const [flipped, setFlipped] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -176,6 +169,7 @@ export function Panel({ page, chosen, onShow, onHide }: Props) {
         {engine && best && <span>Stockfish 18, {t.depth} {best.depth}</span>}
         {engine && (error ? <p role="alert">{error}</p> : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> {sanLine(fen, l.pv)}</li>)}</ol> : <p>{t.thinking}</p>)}
       </section>
+      <DiagramOptions {...diagrams} />
       {list.length > 0 && <div className="moves"><Moves items={list} now={mine.length ? null : node} onGo={go} /></div>}
     </aside>
   )

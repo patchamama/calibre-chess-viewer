@@ -7,6 +7,19 @@ export type FromText =
   | { chessViewer: 'square'; square: string; piece: string; game: number }
   /** `source`: the text of the picture gives the position, or it is that of the game there, or it was read from the picture. */
   | { chessViewer: 'diagram'; fen: string | null; source: 'text' | 'game' | 'picture'; turned: boolean; picture: string | null; game: number; node: string | null }
+  /** How many diagrams of the page were drawn again, and how many stay as printed because they could not be read for sure. */
+  | { chessViewer: 'redrawn'; done: number; left: number }
+  /** A diagram on the page wants the engine's opinion. */
+  | { chessViewer: 'evaluate'; fen: string }
   | { chessViewer: 'closed' }
 
-export type ToText = { chessViewer: 'show'; game: number; node: string | null }
+/** How the diagrams of the book are drawn. */
+export interface DiagramStyle { redraw: boolean; light: string; dark: string; caption: boolean; bar: boolean }
+/** What the engine says of a position, for White: the score and White's part of the bar, and its best moves (UCI) with their scores. */
+export interface Opinion { fen: string; score: string; share: number; lines: { score: string; pv: string[] }[] }
+
+export type ToText =
+  | { chessViewer: 'show'; game: number; node: string | null }
+  /** `board`: the board is next to the text, so the arrow keys go through the moves. */
+  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'opinion'; opinion: Opinion }

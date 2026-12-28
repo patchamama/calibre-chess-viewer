@@ -4,6 +4,7 @@ import type { FromText, ToText } from '../chess/protocol'
 import { addBook, removeBook, type BookCard } from '../server/store'
 import { Panel, type Chosen } from './Panel'
 import { Shelf } from './Shelf'
+import { useDiagrams } from './useDiagrams'
 
 /** `#epub=<address>`: a book of this same site, opened by a link. An address of another site is not read. */
 export function epubInHash(hash: string, here: string): string | null {
@@ -73,24 +74,28 @@ function Reader({ id }: { id: number }) {
   const [chosen, setChosen] = useState<Chosen | null>(null)
   const [shown, setShown] = useState(true)
 
+  const send = useCallback((message: ToText) => frame.current?.contentWindow?.postMessage(message, location.origin), [])
+  const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown)
+
   useEffect(() => {
     const hear = (event: MessageEvent<FromText>) => {
       if (event.source !== frame.current?.contentWindow || !event.data?.chessViewer) return
       const m = event.data
+      hearDiagram(m)
       if (m.chessViewer === 'closed') location.hash = ''
       // A new page keeps what is on the board: its games are chosen when one is pressed.
       else if (m.chessViewer === 'games') { setPage(m); setChosen((c) => (c ? { ...c, onPage: false } : c)) }
-      else { setChosen({ message: m, onPage: true, at: Date.now() }); setShown(true) }
+      else if (m.chessViewer !== 'redrawn' && m.chessViewer !== 'evaluate') { setChosen({ message: m, onPage: true, at: Date.now() }); setShown(true) }
     }
     window.addEventListener('message', hear)
     return () => window.removeEventListener('message', hear)
-  }, [])
-  const show = useCallback((game: number, node: string | null) => frame.current?.contentWindow?.postMessage({ chessViewer: 'show', game, node } satisfies ToText, location.origin), [])
+  }, [hearDiagram])
+  const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
     <div className={shown ? 'reader' : 'reader alone'}>
       <iframe ref={frame} title={t.title} src={`read/index.html#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
-      {shown && <Panel page={page} chosen={chosen} onShow={show} onHide={() => setShown(false)} />}
+      {shown && <Panel page={page} chosen={chosen} diagrams={diagrams} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
     </div>
   )

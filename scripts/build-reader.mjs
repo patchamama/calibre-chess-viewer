@@ -7,7 +7,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { build } from 'esbuild'
 
-const bundle = async (entry) => (await build({ entryPoints: [entry], bundle: true, format: 'iife', target: 'es2021', minify: true, write: false, legalComments: 'none', charset: 'utf8', loader: { '.json': 'json' } })).outputFiles[0].text
+const bundle = async (entry) => (await build({ entryPoints: [entry], bundle: true, format: 'iife', target: 'es2021', minify: true, write: false, legalComments: 'none', charset: 'utf8', loader: { '.json': 'json', '.svg': 'dataurl' } })).outputFiles[0].text
 // Inside a script tag, and in a template that replaces __NAMES__.
 const inScript = (code) => code.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--')
 

@@ -100,3 +100,12 @@ button:disabled { opacity: 0.45; cursor: default; }
   .play { max-width: 44dvh; width: 100%; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+.redraw { font-size: 0.88rem; border-top: 1px solid var(--edge); padding-top: 0.5rem; }
+.redraw summary { font-weight: 600; cursor: pointer; }
+.redraw label { display: block; margin: 0.4rem 0; }
+.redraw p { margin: 0.4rem 0 0; }
+.redraw fieldset { border: 0; margin: 0; padding: 0; }
+.redraw fieldset:disabled { opacity: 0.5; }
+.pairs { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.pairs button, .pairs input { width: 36px; height: 36px; min-height: 0; padding: 0; border: 1px solid var(--edge); border-radius: 4px; }
+.pairs [aria-pressed='true'] { outline: 3px solid var(--now); }

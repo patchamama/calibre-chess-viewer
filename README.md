@@ -10,6 +10,8 @@ The book stays in the browser. Nothing is uploaded.
 - **Finds the games in the text**, in figurines or in letters, English or Spanish, with their variations. Every move can be pressed.
 - **Plays the lines** on the board: forward, back, branches, automatic playing, and your own moves.
 - **Reads the diagrams**, even when they are only a picture: it goes to that move of the game, or sets up the position with the side to move that the text says.
+- **Draws the diagrams of the book again**, if you ask for it ("Diagrams of the book"): your colours, the evaluation of Stockfish and the best moves under each one, and an evaluation bar beside it. A diagram that could not be read for sure stays as printed, and the board says how many. The book itself does not change.
+- **Goes through the moves with ← and →** when the screen has moves and the board is open; at the end of the screen the page turns. Page Up and Page Down always turn it, and so do the arrows with the board hidden.
 - **Studies the position** with Stockfish 18 in the browser: evaluation bar, best lines and arrows.
 
 ## Run it
