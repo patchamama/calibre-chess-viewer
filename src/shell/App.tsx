@@ -5,6 +5,16 @@ import { addBook, removeBook, type BookCard } from '../server/store'
 import { Panel, type Chosen } from './Panel'
 import { Shelf } from './Shelf'
 
+/** `#epub=<address>`: a book of this same site, opened by a link. An address of another site is not read. */
+export function epubInHash(hash: string, here: string): string | null {
+  const given = /^#epub=(.+)/.exec(hash)?.[1]
+  if (!given) return null
+  try {
+    const url = new URL(decodeURIComponent(given), here)
+    return url.origin === new URL(here).origin && /\.epub$/i.test(url.pathname) ? url.href : null
+  } catch { return null }
+}
+
 const bookInHash = () => Number(/^#book=(\d+)/.exec(location.hash)?.[1]) || null
 
 export function App() {
@@ -26,11 +36,24 @@ export function App() {
     setChange((n) => n + 1)
   }, [])
   const addFile = useCallback((file: File) => add(async () => new Uint8Array(await file.arrayBuffer()), file.name), [add])
-  const addSample = () => add(async () => {
-    const answer = await fetch('sample.epub')
-    if (!answer.ok) throw new Error(`sample.epub: ${answer.status}`)
+  const addFrom = useCallback((url: string, name: string) => add(async () => {
+    const answer = await fetch(url)
+    if (!answer.ok) throw new Error(`${name}: ${answer.status}`)
     return new Uint8Array(await answer.arrayBuffer())
-  }, 'sample.epub')
+  }, name), [add])
+  const addSample = () => addFrom('sample.epub', 'sample.epub')
+  useEffect(() => {
+    const go = () => {
+      const url = epubInHash(location.hash, location.href)
+      if (!url) return
+      // Taken from the address first: going back must not add the book again.
+      history.replaceState(null, '', location.pathname + location.search)
+      void addFrom(url, decodeURIComponent(url.split('/').pop()!))
+    }
+    go()
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
+  }, [addFrom])
 
   useEffect(() => {
     const over = (e: DragEvent) => e.preventDefault()

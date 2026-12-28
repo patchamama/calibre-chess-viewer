@@ -22,7 +22,13 @@ async function run<T>(stores: string[], mode: IDBTransactionMode, work: (t: IDBT
   })
 }
 
-const digest = async (bytes: Uint8Array) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes as BufferSource))].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('')
+/** Tells one file from another. Browsers give SHA-256 only to https pages; on a server of your own network (http) two sums of 32 bits and the size do. */
+export async function digest(bytes: Uint8Array, subtle: SubtleCrypto | undefined = globalThis.crypto?.subtle): Promise<string> {
+  if (subtle) return [...new Uint8Array(await subtle.digest('SHA-256', bytes as BufferSource))].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('')
+  let a = 0x811c9dc5, b = 5381
+  for (const x of bytes) { a = Math.imul(a ^ x, 0x01000193); b = (Math.imul(b, 33) + x) | 0 }
+  return [a, b, bytes.length].map((n) => (n >>> 0).toString(16).padStart(8, '0')).join('')
+}
 
 export const listBooks = async (): Promise<BookCard[]> => (await run<Stored[]>(['books'], 'readonly', (t) => t.objectStore('books').getAll())).sort((a, b) => b.added - a.added)
 export const getBook = (id: number) => run<Stored | undefined>(['books'], 'readonly', (t) => t.objectStore('books').get(id))
