@@ -225,13 +225,6 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .free p { max-width: 70ch; }
 .free form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .free form input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
-.shelf .free-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem 1.4rem; list-style: none; padding: 0; }
-.free-list li { display: grid; grid-template-columns: 4.4rem 1fr; gap: 0.8rem; align-items: start; }
-.free-list img { width: 4.4rem; height: 6.4rem; object-fit: cover; background: var(--soft); border: 1px solid var(--edge); }
-.free-list div { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
-.free-list strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
-.free-list .tag { font-size: 0.82rem; padding: 0.05rem 0.45rem; border-radius: 4px; background: var(--now); color: #16231e; }
-.free-list .taking { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .free .pages { display: flex; gap: 0.6rem; align-items: center; margin: 1.2rem 0; }
 .free .places a { margin-right: 0.9rem; }
 .spin { display: inline-block; width: 1em; height: 1em; border: 2.5px solid var(--edge); border-top-color: var(--ink); border-radius: 50%; vertical-align: -0.15em; animation: turn 0.8s linear infinite; }
@@ -241,7 +234,33 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .old { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .taking { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .coming { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.8rem; }
-.free-list .icon { padding: 0.25rem 0.5rem; line-height: 0; }
+
 .link-of { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; width: 100%; }
 .link-of input { min-width: 0; }
 .link-of a { grid-column: 1 / -1; }
+
+/* The books, here and in the free libraries: each one standing by itself, with what can be done with it in one row. */
+.shelf .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.25rem, 1fr)); gap: 1.6rem 1.25rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.cards > li { position: relative; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; font-size: 0.95rem; }
+.cards .cover { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; min-height: 0; padding: 0; border: 0; background: none; text-align: left; flex: none; }
+.jacket { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 7; margin-bottom: 0.5rem; padding: 1.1rem 0.8rem; overflow: hidden; text-align: center; font: 600 1.05rem/1.25 var(--book); color: #f4f1e4; background: var(--felt); border-radius: 3px 8px 8px 3px; box-shadow: 0 1px 2px #0003, 0 10px 22px -12px #0008; transition: transform 0.18s, box-shadow 0.18s; }
+.jacket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jacket::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 9px; background: linear-gradient(90deg, #0000 0 5px, #0003 6px, #fff3 8px, #0000); }
+.cards > li:hover .jacket { transform: translateY(-3px); box-shadow: 0 2px 3px #0003, 0 18px 28px -14px #0009; }
+.cards strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
+.cards small { font-size: 0.84rem; line-height: 1.35; opacity: 0.82; overflow-wrap: anywhere; }
+.cards .tag { opacity: 1; color: var(--brass); font-weight: 600; }
+.acts { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: stretch; margin-top: auto; padding-top: 0.5rem; }
+.acts button, .acts a.button { min-height: 32px; padding: 0.15rem 0.7rem; font-size: 0.86rem; border-radius: 16px; }
+.acts .main { background: var(--now); color: #16231e; border-color: var(--now); font-weight: 600; flex: 1 1 auto; }
+.acts .icon { display: grid; place-items: center; width: 32px; padding: 0; line-height: 0; }
+.acts.four { display: grid; grid-template-columns: 1fr 1fr; }
+.acts.four button { padding-inline: 0.2rem; }
+.acts .taking { width: 100%; justify-content: space-between; }
+.acts .taking progress { flex: 1 1 100%; height: 6px; }
+.cards .remove { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 30px; min-height: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: #14201bcc; color: #fff; }
+.acts .link-of { padding-top: 0.2rem; }
+.acts .link-of input { font: inherit; font-size: 0.84rem; padding: 0.3rem 0.5rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
+.acts .link-of a { display: grid; place-items: center; text-align: center; border: 1px solid var(--edge); background: var(--soft); color: inherit; text-decoration: none; }
+@media (max-width: 460px) { .shelf .cards { grid-template-columns: 1fr 1fr; gap: 1.4rem 0.9rem; } }
+@media (prefers-reduced-motion: reduce) { .jacket { transition: none; } .cards > li:hover .jacket { transform: none; } }

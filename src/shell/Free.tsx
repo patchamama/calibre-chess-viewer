@@ -25,16 +25,15 @@ export function Free({ onBook }: { onBook: (book: FreeBook) => void }) {
   const ask = (c: Partial<typeof asked>) => { setFound(null); setAsked({ ...asked, page: 0, ...c }) }
   const turn = (page: number) => { ask({ page }); top.current?.scrollIntoView({ block: 'start' }) }
   const list = (books: FreeBook[]) => (
-    <ul className="free-list">{books.map((b) => (
+    <ul className="cards">{books.map((b) => (
       <li key={b.id}>
-        <img src={b.cover} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
-        <div>
-          <strong>{b.title}</strong>
-          <span>{[b.author, b.year].filter(Boolean).join(', ')}</span>
-          {b.old && <span className="tag">{t.oldTag}</span>}
-          {b.scan && <span className="tag">{t.scanTag}</span>}
+        <span className="jacket"><span aria-hidden="true">{b.title}</span><img src={b.cover} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} /></span>
+        <strong title={b.title}>{b.title}</strong>
+        <small>{[b.author, b.year].filter(Boolean).join(', ')}</small>
+        {(b.old || b.scan) && <small className="tag">{[b.old && t.oldTag, b.scan && t.scanTag].filter(Boolean).join('. ')}</small>}
+        <div className="acts">
           {taking?.book.id === b.id ? <Progress taking={taking} />
-            : <button type="button" disabled={!!taking && taking.stopped !== 'failed'} onClick={() => onBook(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
+            : <button type="button" className="main" disabled={!!taking && taking.stopped !== 'failed'} onClick={() => onBook(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
           <Link book={b} />
         </div>
       </li>))}</ul>
