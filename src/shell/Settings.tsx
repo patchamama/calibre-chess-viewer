@@ -7,6 +7,7 @@ import { Language, Modes, OldToggle, OwnLook, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
 import { DEPTHS, type Change, type Options } from './useOptions'
+import { LEVELS } from '../chess/terms'
 
 interface Props { options: Options; mode: Mode; onChange: Change; diagrams?: Diagrams; onClose: () => void; children?: ReactNode }
 
@@ -14,7 +15,7 @@ interface Props { options: Options; mode: Mode; onChange: Change; diagrams?: Dia
 export function Settings({ options, mode, onChange, diagrams, onClose, children }: Props) {
   const box = useRef<HTMLDialogElement>(null)
   useEffect(() => { const d = box.current!; if (!d.open) d.showModal() }, [])
-  const check = (key: 'skinText' | 'names' | 'bar' | 'best' | 'captured' | 'castling' | 'across' | 'floating' | 'marks' | 'terms', label: string) => (
+  const check = (key: 'skinText' | 'names' | 'bar' | 'best' | 'captured' | 'castling' | 'across' | 'floating' | 'marks' | 'halve', label: string) => (
     <label><input type="checkbox" checked={options[key]} onChange={(e) => onChange({ [key]: e.target.checked } as Partial<Options>)} /> {label}</label>
   )
   return (
@@ -37,8 +38,9 @@ export function Settings({ options, mode, onChange, diagrams, onClose, children 
         <label>{t.mainLine} <select value={options.main} onChange={(e) => onChange({ main: e.target.value as Options['main'] })}>{MAINS.map((m) => <option key={m} value={m}>{t.mains[m]}</option>)}</select></label>
         <label>{t.variations} <select value={options.lines} onChange={(e) => onChange({ lines: e.target.value as Options['lines'] })}>{LINES.map((m) => <option key={m} value={m}>{t.lineStyles[m]}</option>)}</select></label>
         {check('marks', t.marks)}
+        {check('halve', t.halve)}
         <OldToggle options={options} onChange={onChange} />
-        {check('terms', t.terms)}
+        <label>{t.terms} <select value={options.terms} onChange={(e) => onChange({ terms: e.target.value as Options['terms'] })}>{LEVELS.map((l) => <option key={l} value={l}>{t.termLevels[l]}</option>)}</select></label>
       </section>
       <section>
         <h3>{t.board}</h3>

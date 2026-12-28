@@ -2,7 +2,7 @@
 export interface Term { id: string; names: string[]; short: string }
 
 /** What every chess book says on every page is not explained. */
-export const PLAIN = new Set(['board', 'file', 'rank', 'diagonal', 'centre', 'king', 'queen', 'rook', 'bishop', 'knight', 'pawn', 'exchange-values', 'castling', 'check', 'checkmate', 'draw', 'resign', 'variation', 'fide', 'sacrifice', 'development', 'theory', 'clock', 'problem', 'study', 'space', 'chain', 'signs', 'pgn', 'fen', 'exchange', 'simplify', 'titles', 'overload', 'removing', 'interference', 'clearance', 'legal', 'reti', 'engine', 'transposition', 'threefold'])
+export const PLAIN = new Set(['board', 'file', 'rank', 'diagonal', 'centre', 'king', 'queen', 'rook', 'bishop', 'knight', 'pawn', 'exchange-values', 'castling', 'check', 'checkmate', 'draw', 'resign', 'variation', 'fide', 'sacrifice', 'development', 'theory', 'clock', 'problem', 'study', 'space', 'chain', 'signs', 'pgn', 'fen', 'exchange', 'simplify', 'titles', 'overload', 'removing', 'interference', 'clearance', 'legal', 'reti', 'engine', 'transposition', 'threefold', 'opening-phase', 'middlegame', 'endgame-phase', 'minor-major', 'material', 'threat', 'strategy-tactics', 'counterattack', 'illegal-move', 'arbiter', 'scoresheet', 'coordination', 'forced-move', 'norm', 'second', 'friendly', 'light-dark', 'plan', 'tension', 'trap', 'analysis', 'intuition', 'visualisation', 'variant', 'main-line', 'move-order', 'evaluation', 'draw-offer', 'critical-position'])
 
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC')
 const COMMON: Record<string, RegExp> = { es: /^(que|los|las|del|una|por|con|para|como|pero)$/, en: /^(the|and|of|that|this|with|was|from|have|which)$/, de: /^(der|die|und|das|ist|nicht|mit|den|ein|auf)$/ }
@@ -36,4 +36,12 @@ export function findTerms(text: string, terms: Term[]): Found[] {
     out.push({ id, start: m.index, end: m.index + m[0].length })
   }
   return out
+}
+
+/** Which words of a text are called: none, all, only those that a beginner may not know, or only people. */
+export const LEVELS = ['off', 'all', 'advanced', 'players'] as const
+export type Level = (typeof LEVELS)[number]
+export function inLevel(level: Level, { id, part }: { id: string; part: string }): boolean {
+  const person = part === 'champion' || part === 'player'
+  return level === 'all' || (level === 'players' && person) || (level === 'advanced' && !person && !PLAIN.has(id))
 }

@@ -18,7 +18,9 @@ export interface DiagramLook {
   dark: string
   /** Lines of a pencil on the dark squares. */
   hatch: string | null
-  frame: 'line' | 'pencil' | 'sunken' | 'round'
+  /** Those lines are straight, as in print. */
+  ruled?: boolean
+  frame: 'line' | 'pencil' | 'sunken' | 'round' | 'print'
   /** Names of the rows and columns, inside the squares. */
   names: boolean
   /** Letter of the words under it; '' for that of the text. */
@@ -52,3 +54,5 @@ export function lookOf(skin: Skin, mode: Mode, own: { light: string; dark: strin
   const [light, dark, hatch] = skin === 'custom' ? [custom.squares.light, custom.squares.dark] : SQUARES[skin][mode]
   return { light: own?.light ?? light, dark: own?.dark ?? dark, hatch: own ? null : (hatch ?? null), frame: FRAMES[skin], names, font: FONTS[skin === 'custom' ? custom.font : skin], paper: null, ink: null }
 }
+/** The diagrams of old printed books, the same in every look and by day and by night. */
+export const printLook = (names: boolean): DiagramLook => ({ light: '#ffffff', dark: '#ffffff', hatch: '#1a1a1a', ruled: true, frame: 'print', names, font: `Georgia,'Times New Roman',serif`, paper: null, ink: null })

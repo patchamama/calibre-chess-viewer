@@ -37,6 +37,8 @@ npm run dev
 
 `npm run dictionary` makes `public/dictionary/` from the sources in `dictionary/`. It plays every line, and stops at a move that is not legal.
 
+`node scripts/gutenberg-catalog.mjs` puts the whole catalogue of Project Gutenberg (about 78,000 books, 4 MB) in `public/free/gutenberg.bin`, so that it is searched in the browser by subject, language and words. A book of it is taken from the copy of the Internet Archive, or by hand when there is none. With `--relay`, for a server with PHP, a small script beside the page brings it from Project Gutenberg itself.
+
 `node scripts/free-books.mjs` takes the free books of Project Gutenberg to `public/free/`, since that site does not let other pages read its files. Without them the section only has the search.
 
 ## How it works

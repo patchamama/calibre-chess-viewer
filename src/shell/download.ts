@@ -1,7 +1,7 @@
-import { addressOf, type FreeBook } from './library'
+import { addressOf, ByHand, type FreeBook } from './library'
 
 /** The book that is being taken. It is kept as it comes, so a page that was closed goes on with it when it opens again. */
-export interface Taking { book: FreeBook; come: number; whole: number; /** It waits to try again, or it gave up. */ stopped: 'waiting' | 'failed' | null; why: string }
+export interface Taking { book: FreeBook; come: number; whole: number; /** It waits to try again, or it gave up. */ stopped: 'waiting' | 'failed' | null; why: string; /** Where the reader can take it by hand. */ link?: string }
 export interface Keep {
   read: () => Promise<{ book: FreeBook; parts: Uint8Array[] } | null>
   begin: (book: FreeBook) => Promise<void>
@@ -85,6 +85,7 @@ export function downloads(keep: Keep, wait = (s: number, signal: AbortSignal) =>
         if (signal.aborted) return
         if (moved) turn = 0
         const why = (e as Error).message
+        if (e instanceof ByHand) { await keep.empty(true).catch(() => {}); say({ ...now!, stopped: 'failed', why, link: e.link }); return }
         if (turn >= WAITS.length) { say({ ...now!, stopped: 'failed', why }); return }
         say({ ...now!, stopped: 'waiting', why })
         await wait(WAITS[turn], signal)

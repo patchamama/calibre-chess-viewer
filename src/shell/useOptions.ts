@@ -2,6 +2,7 @@ import { customFrom, FIRST_CUSTOM, fontOf, SKINS, type Custom, type Mode, type S
 import { LETTERS, LINES, MAINS, OLD_STYLES, type Letters, type LineStyle, type MainStyle, type OldStyle } from '../chess/notation'
 import { FIRST_MINI, miniFrom, type Mini } from '../chess/mini'
 import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { LEVELS, type Level } from '../chess/terms'
 
 export const MODES = ['auto', 'light', 'dark'] as const
 
@@ -35,15 +36,17 @@ export interface Options {
   main: MainStyle
   /** The moves of the text are underlined with colours. */
   marks: boolean
+  /** The pictures that fill the page are shown at half their size. */
+  halve: boolean
   letters: Letters
   /** The moves of a book in the old notation. */
   old: OldStyle
   /** The small boards over the moves. */
   mini: Mini
   /** The words of the dictionary are numbered in the text. */
-  terms: boolean
+  terms: Level
 }
-export const FIRST: Options = { terms: false, skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
+export const FIRST: Options = { terms: 'off', skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, halve: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -53,8 +56,11 @@ export function optionsFrom(kept: string | null): Options {
   let said: Partial<Options> = {}
   try { said = JSON.parse(kept ?? '{}') ?? {} } catch { /* as at first */ }
   const out = { ...FIRST }
-  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'across', 'floating', 'marks', 'terms'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
+  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'across', 'floating', 'marks', 'halve'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
   for (const key of ['light', 'dark'] as const) if (/^#[0-9a-f]{6}$/i.test(String(said[key]))) out[key] = said[key]!
+  // It was yes or no.
+  if (LEVELS.includes(said.terms as Level)) out.terms = said.terms!
+  else if ((said.terms as unknown) === true) out.terms = 'all'
   if (SKINS.includes(said.skin as Skin)) out.skin = said.skin!
   if (MODES.includes(said.mode as Options['mode'])) out.mode = said.mode!
   if (LINES.includes(said.lines as LineStyle)) out.lines = said.lines!

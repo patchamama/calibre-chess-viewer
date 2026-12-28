@@ -21,6 +21,8 @@ export const DRAWINGS: Record<string, string> = { b: bB, k: bK, n: bN, p: bP, q:
 
 /** A board of a picture whose position is known. */
 export interface Known { box: Box; fen: string; turned: boolean; /** Who is to move is written, or comes from the game. */ sureTurn: boolean; numbered: boolean; /** The book writes the position with the picture, so there is nothing else to keep of it. */ told: boolean; legal: boolean }
+/** The boards found in a picture, and those of them whose position is known for sure. It is kept with the book, so it is worked out once. */
+export interface Reading { boxes: Box[]; boards: Known[] }
 export interface Words { white: string; black: string; maybe: string; also: string; letters?: Letters }
 interface Rect { x: number; y: number; width: number; height: number }
 
@@ -120,6 +122,9 @@ function frame(c: Pen, { x, y, width: w, height: h }: Rect, look: DiagramLook, i
     c.beginPath(); c.moveTo(x - 1, y + h + 1); c.lineTo(x - 1, y - 1); c.lineTo(x + w + 1, y - 1); c.stroke()
     c.strokeStyle = '#ffffff'
     c.beginPath(); c.moveTo(x + w + 1, y - 1); c.lineTo(x + w + 1, y + h + 1); c.lineTo(x - 1, y + h + 1); c.stroke()
+  } else if (look.frame === 'print') {
+    c.lineWidth = 1.6
+    c.strokeRect(x - 0.8, y - 0.8, w + 1.6, h + 1.6)
   } else if (look.frame === 'line') { c.globalAlpha = 0.55; c.strokeRect(x - 0.5, y - 0.5, w + 1, h + 1) }
   c.restore()
 }
@@ -168,15 +173,31 @@ export async function redraw(old: CanvasImageSource, width: number, height: numb
         c.strokeStyle = look.hatch
         c.lineWidth = 0.9
         const step = Math.max(4, w / 72)
-        for (let s = step / 2; s < x1 - x0 + y1 - y0; s += step) pencil(c, x0 + s, y0, x0 + s - (y1 - y0), y1, i + s)
+        if (look.ruled) {
+          // The same number in each square, so that they do not run together at its sides.
+          c.lineWidth = Math.max(0.7, w / 400)
+          const n = 8
+          c.beginPath()
+          for (let s = 0.5; s < 2 * n; s++) { const at = (s / n) * (x1 - x0); c.moveTo(x0 + at, y0); c.lineTo(x0 + at - (x1 - x0), y1) }
+          c.stroke()
+        } else for (let s = step / 2; s < x1 - x0 + y1 - y0; s += step) pencil(c, x0 + s, y0, x0 + s - (y1 - y0), y1, i + s)
         c.restore()
       }
       const size = Math.max(7, w / 34)
       c.font = `700 ${size}px ${look.font || 'system-ui, sans-serif'}`
       c.fillStyle = look.hatch ? '#2b2b2b' : dark ? look.light : look.dark
-      if (look.names && col === 0) { c.textBaseline = 'top'; c.textAlign = 'left'; c.fillText(String(board.turned ? row + 1 : 8 - row), x0 + 1.5, y0 + 1.5) }
-      if (look.names && row === 7) { c.textBaseline = 'alphabetic'; c.textAlign = 'right'; c.fillText('abcdefgh'[board.turned ? 7 - col : col], x1 - 1.5, y1 - 2) }
+      // Letters and pieces stand out of the lines on a white edge.
+      const write = (s: string, x: number, y: number) => { if (look.ruled) { c.save(); c.strokeStyle = look.light; c.lineWidth = size / 3; c.lineJoin = 'round'; c.strokeText(s, x, y); c.restore() } c.fillText(s, x, y) }
+      if (look.names && col === 0) { c.textBaseline = 'top'; c.textAlign = 'left'; write(String(board.turned ? row + 1 : 8 - row), x0 + 1.5, y0 + 1.5) }
+      if (look.names && row === 7) { c.textBaseline = 'alphabetic'; c.textAlign = 'right'; write('abcdefgh'[board.turned ? 7 - col : col], x1 - 1.5, y1 - 2) }
       const piece = squares[board.turned ? 63 - i : i]
+      if (piece && look.ruled && dark) {
+        c.save()
+        c.shadowColor = look.light
+        c.shadowBlur = Math.max(1.5, (w / 300) * scale)
+        for (let n = 0; n < 4; n++) c.drawImage(drawings[piece], x0, y0, x1 - x0, y1 - y0)
+        c.restore()
+      }
       if (piece) c.drawImage(drawings[piece], x0, y0, x1 - x0, y1 - y0)
     }
     c.restore()

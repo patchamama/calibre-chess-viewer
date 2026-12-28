@@ -285,6 +285,18 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .dictionary .entry h3 { font: 600 1.45rem/1.2 var(--ui); margin: 0 0 0.2rem; }
 .dictionary .entry p { font-size: 1rem; margin: 0.55rem 0; max-width: 68ch; }
 .dictionary .also { opacity: 0.75; }
+.dictionary .entry h4 { font: 600 1.05rem/1.3 var(--ui); margin: 1.2rem 0 0; }
+.dictionary .person { display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; align-items: flex-start; margin: 0.8rem 0; }
+.dictionary figure { margin: 0; width: 170px; }
+.dictionary figure img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: cover; object-position: top; border-radius: 6px; }
+.dictionary figcaption { font-size: 0.75rem; line-height: 1.3; margin-top: 0.3rem; opacity: 0.8; overflow-wrap: anywhere; }
+.dictionary figcaption a, .dictionary .also a { color: inherit; }
+.dictionary dl { margin: 0; flex: 1 1 220px; }
+.dictionary dt { font-size: 0.85rem; opacity: 0.75; }
+.dictionary dd { margin: 0 0 0.5rem; }
+.dictionary .tongues { margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid var(--edge); }
+.dictionary .tongues > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); align-items: baseline; }
+.dictionary .tongues .means { opacity: 0.75; }
 .dictionary .to-list { display: none; margin-bottom: 0.8rem; }
 .dictionary .study { max-width: 380px; margin-top: 1rem; }
 .dictionary .study .controls { margin: 0.6rem 0; align-items: center; }
@@ -306,3 +318,10 @@ progress { accent-color: var(--dark); max-width: 100%; }
   .dictionary .to-list { display: inline-block; }
 }
 .dictionary h2:focus { outline: 0; }
+
+.picture { width: min(1100px, 94vw); height: 90dvh; overflow: hidden; }
+.picture[open] { display: flex; flex-direction: column; }
+.picture.whole { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; margin: 0; }
+.picture > header h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picture .area { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+.picture .area img { display: block; width: 100%; height: 100%; object-fit: contain; }

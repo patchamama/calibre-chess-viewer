@@ -20,6 +20,10 @@ export type FromText =
   /** The ChessReader entry of calibre's settings was pressed. */
   | { chessViewer: 'options' }
   | { chessViewer: 'closed' }
+  /** A picture of the page is to be seen large. */
+  | { chessViewer: 'picture'; file: Blob; name: string }
+  /** The reader does something in the text; said at most once a second. */
+  | { chessViewer: 'busy' }
   /** An arrow key in the text: the board goes on from this move, or asks which line to follow. */
   | { chessViewer: 'step'; game: number; node: string | null; by: 1 | -1 }
   /** A key pressed in the text while the board asks. */
@@ -28,7 +32,7 @@ export type FromText =
   | { chessViewer: 'pgn'; games: { name: string; pgn: string }[] }
 
 /** How the diagrams of the book are drawn. */
-export interface DiagramStyle { redraw: boolean; /** The squares have the colours below, and not those of the look. */ own: boolean; light: string; dark: string; caption: boolean; bar: boolean }
+export interface DiagramStyle { redraw: boolean; /** The squares have the colours below, and not those of the look. */ own: boolean; light: string; dark: string; caption: boolean; bar: boolean; /** As in old books: black ink on white, the dark squares with slanting lines. */ print: boolean; /** While nobody touches the book, its other diagrams are read and evaluated. */ ahead: boolean }
 /** What the engine says of a position, for White: the score and White's part of the bar, and its best moves (UCI) with their scores. */
 export interface Opinion { fen: string; score: string; share: number; lines: { score: string; pv: string[] }[] }
 
@@ -37,7 +41,7 @@ export type ToText =
   | { chessViewer: 'terms'; terms: Term[]; words: { more: string; close: string } }
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; /** The moves are underlined with colours. */ marks: boolean; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; /** The pictures that fill the page are shown at half their size. */ halve: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; /** The moves are underlined with colours. */ marks: boolean; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string; large: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }

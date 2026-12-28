@@ -7,7 +7,7 @@ import type { DiagramLook } from '../chess/looks'
 import type { DiagramStyle } from '../chess/protocol'
 import { t } from '../i18n'
 import type { Epub } from '../server/epub'
-import { getAudio, keepAudio, openBook } from '../server/store'
+import { getAudio, getBoards, keepAudio, keepBoards, openBook } from '../server/store'
 import { askNames, ready, recordAll, type VoiceSettings } from '../voice/api'
 import { makeMp4 } from '../voice/mp4'
 import { bytesOf, joinMp3, readMp3, secondsOf } from '../voice/mp3'
@@ -24,7 +24,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60))
 /** The book to take away: EPUB and Markdown with its diagrams drawn again, and an audiobook, chapter by chapter or whole. */
 export function Downloads({ id, style, look, letters, old, voice, onVoice }: { id: number; letters: Letters; /** How the moves in the old notation are shown. */ old: OldStyle; style: DiagramStyle; look: DiagramLook; voice: VoiceSettings; onVoice: VoiceChange }) {
   const [book, setBook] = useState<{ epub: Epub; told: Told; title: string; author: string; cover: Blob | null } | null>(null)
-  const [redrawn, setRedrawn] = useState(style.redraw)
+  const [redrawn, setRedrawn] = useState(true)
   const [modern, setModern] = useState(old === 'modern')
   const [making, setMaking] = useState<{ what: string; part: number } | null>(null)
   const [said, setSaid] = useState('')
@@ -62,8 +62,10 @@ export function Downloads({ id, style, look, letters, old, voice, onVoice }: { i
     const { epub, title } = book!
     setMaking({ what: kind, part: 0 })
     const s = studio()
+    const kept = await getBoards(id)
     try {
-      const drawn = await drawBook(epub, { ...style, redraw: redrawn }, look, { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also, letters }, s.study, (part) => setMaking({ what: kind, part }), signal, modern)
+      const drawn = await drawBook(epub, { ...style, redraw: redrawn }, look, { white: t.whiteMoves, black: t.blackMoves, maybe: t.maybe, also: t.also, letters }, s.study, (part) => setMaking({ what: kind, part }), signal, modern, kept)
+      if (redrawn) await keepBoards(id, kept)
       if (kind === 'epub') save(`${title}.epub`, new Blob([writeEpub(epub, drawn) as BlobPart], { type: 'application/epub+zip' }))
       else save(`${title}.zip`, new Blob([writeMarkdown(epub, drawn, title) as BlobPart], { type: 'application/zip' }))
       return redrawn ? t.drawnBook(drawn.done, drawn.left) : t.ready

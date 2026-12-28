@@ -3,6 +3,7 @@ import { recognizeGames } from '../src/chess/shared'
 import { captionOf, layout } from '../src/content/redraw'
 import { stepFrom } from '../src/chess/tree'
 import { stepTo } from '../src/content/steps'
+import { quiet, QUIET } from '../src/shell/ahead'
 import { optionsFrom } from '../src/shell/useOptions'
 import { diagramLook, opinionOf, styleFrom } from '../src/shell/useDiagrams'
 
@@ -58,9 +59,31 @@ describe('the words under a diagram', () => {
   it('wait for the engine', () => expect(captionOf({ fen: START, sureTurn: true, numbered: false }, undefined, words)).toEqual({ turn: 'White to move', score: '', lines: [] }))
 })
 
+describe('the look of print', () => {
+  it('is black ink on white in every skin and at night, with straight lines', () => {
+    const o = optionsFrom(null)
+    const looks = (['light', 'dark'] as const).flatMap((mode) => (['lichess', 'sketch'] as const).map((skin) => diagramLook(styleFrom('{"print":true,"own":true,"dark":"#112233"}'), { ...o, skin }, mode)))
+    for (const look of looks) expect(look).toMatchObject({ light: '#ffffff', dark: '#ffffff', hatch: '#1a1a1a', ruled: true, frame: 'print' })
+  })
+})
+
+describe('the work while nobody touches the book', () => {
+  it('waits for some seconds without a touch, and stops when the book is closed', async () => {
+    let now = 0
+    let last = 0
+    const waits: number[] = []
+    const wait = async (ms: number) => { waits.push(ms); now += ms; if (waits.length === 1) last = now }
+    await quiet(() => last, new AbortController().signal, () => now, wait)
+    expect(waits).toEqual([QUIET, QUIET])
+    const c = new AbortController()
+    await expect(quiet(() => now, c.signal, () => now, async () => { c.abort() })).rejects.toThrow()
+  })
+})
+
 describe('the style that was kept', () => {
-  it('is off at first and forgets what is broken', () => {
-    expect(styleFrom(null).redraw).toBe(false)
+  it('is on at first and forgets what is broken', () => {
+    expect(styleFrom(null)).toMatchObject({ redraw: true, print: false, ahead: true })
+    expect(styleFrom('{"redraw":false,"ahead":false}')).toMatchObject({ redraw: false, ahead: false })
     expect(styleFrom('{{').caption).toBe(true)
     expect(styleFrom('{"redraw":true,"light":"red","dark":"#112233","bar":false}')).toEqual({ ...styleFrom(null), redraw: true, dark: '#112233', bar: false })
   })

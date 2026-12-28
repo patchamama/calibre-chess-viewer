@@ -1,6 +1,6 @@
 import interfaceData from './interface-data.json'
 import { renderBook, type Rendered } from './render'
-import { getBook, openBook } from './store'
+import { getBoards, getBook, openBook } from './store'
 
 /** What the content server of calibre answers to its viewer, worked out here from the books kept in the browser. */
 export type Answer = { body: string | Uint8Array | Blob; type: string } | null
@@ -11,9 +11,11 @@ async function render(id: number): Promise<Rendered> {
   const book = await openBook(id)
   if (!book) throw new Error('This book is no longer in the browser')
   const { card, epub } = book
+  const boards = await getBoards(id)
+  const read = Object.values(boards).reduce((n, p) => n + p.filter(Boolean).length, 0)
   return renderBook(epub, {
-    uid: crypto.randomUUID?.() ?? String(Math.random()).slice(2), hash: { size: card.size, mtime: String(card.added), hash: card.hash },
-    metadata: { title: card.title, authors: card.author ? card.author.split(' & ') : [], languages: card.lang ? [card.lang] : [], formats: ['epub'], id },
+    uid: crypto.randomUUID?.() ?? String(Math.random()).slice(2), hash: { size: card.size, mtime: String(card.added), hash: `${card.hash}${read ? `-${read}` : ''}` },
+    metadata: { title: card.title, authors: card.author ? card.author.split(' & ') : [], languages: card.lang ? [card.lang] : [], formats: ['epub'], id }, boards,
   })
 }
 

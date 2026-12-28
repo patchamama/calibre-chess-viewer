@@ -4,7 +4,8 @@ import type { DiagramLook } from '../chess/looks'
 import { recognizeGames } from '../chess/shared'
 import { boardsIn } from '../content/findBoards'
 import { knownOf, look as readBoard } from '../content/look'
-import { layout, redraw, type Words } from '../content/redraw'
+import { layout, redraw, type Reading, type Words } from '../content/redraw'
+import type { Boards } from '../server/store'
 import { settleOld } from './markOld'
 import { named, type Epub } from '../server/epub'
 
@@ -44,8 +45,39 @@ export function placeOf(map: ReturnType<typeof extractProseText>['map'], e: Elem
   return low
 }
 
+/** The pictures of a page with boards in them. What is `kept` of them is not worked out again, and what is new is put there. */
+export async function* boardsOf(book: Epub, { name, doc }: Pick<Page, 'name' | 'doc'>, kept: (Reading | null)[], signal: AbortSignal, rest = () => new Promise<void>((r) => setTimeout(r))): AsyncGenerator<{ img: Element; reading: Reading; fresh: boolean }> {
+  const images = named(doc, 'img')
+  let prose: ReturnType<typeof extractProseText> | null = null
+  let games: ReturnType<typeof recognizeGames> | null = null
+  for (const [k, img] of images.entries()) {
+    signal.throwIfAborted()
+    const had = kept[k]
+    if (had) { if (had.boxes.length) yield { img, reading: had, fresh: false }; continue }
+    // Lets the page of the reader breathe.
+    await rest()
+    const file = book.nameOf(img.getAttribute('src') ?? '', name)
+    const picture = file && book.files[file].length ? await pictureOf(book, file) : null
+    const boxes = picture?.naturalWidth ? boardsIn(picture) : []
+    const reading: Reading = { boxes, boards: [] }
+    if (picture && boxes.length) {
+      prose ??= extractProseText(named(doc, 'body')[0] ?? doc.documentElement)
+      const { text } = prose
+      const found = (games ??= recognizeGames(text, { algorithm: 2 }))
+      picture.alt = img.getAttribute('alt') ?? ''
+      picture.title = img.getAttribute('title') ?? ''
+      const fen = img.getAttribute('data-fen')
+      if (fen) picture.dataset.fen = fen
+      const at = placeOf(prose.map, img)
+      reading.boards = boxes.flatMap((box) => knownOf(box, readBoard(picture, at, box, text, found), found) ?? [])
+    }
+    kept[k] = reading
+    if (boxes.length) yield { img, reading, fresh: true }
+  }
+}
+
 /** Every page of the book, with its diagrams drawn again as the reader chose. Those not read for sure stay as printed. */
-export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLook, words: Words, study: (fen: string) => Promise<Opinion | null>, progress: (part: number) => void, signal: AbortSignal, modern = false): Promise<Drawn> {
+export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLook, words: Words, study: (fen: string) => Promise<Opinion | null>, progress: (part: number) => void, signal: AbortSignal, modern = false, kept: Boards = {}): Promise<Drawn> {
   const out: Drawn = { pages: [], pictures: new Map(), done: 0, left: 0 }
   const folder = book.opfName.includes('/') ? book.opfName.slice(0, book.opfName.lastIndexOf('/') + 1) : ''
   for (const [n, { name }] of book.spine.entries()) {
@@ -53,29 +85,13 @@ export async function drawBook(book: Epub, style: DiagramStyle, look: DiagramLoo
     progress(n / book.spine.length)
     const page: Page = { name, doc: book.page(name), changed: false }
     out.pages.push(page)
-    const images = style.redraw ? named(page.doc, 'img') : []
-    if (!images.length) continue
-    // Lets the page of the reader breathe.
-    await new Promise((r) => setTimeout(r))
-    const { text, map } = extractProseText(named(page.doc, 'body')[0] ?? page.doc.documentElement)
-    let games: ReturnType<typeof recognizeGames> | null = null
-    for (const img of images) {
-      signal.throwIfAborted()
-      const file = book.nameOf(img.getAttribute('src') ?? '', name)
-      const picture = file && book.files[file].length ? await pictureOf(book, file) : null
-      if (!picture?.naturalWidth) continue
-      const boxes = boardsIn(picture)
-      if (!boxes.length) continue
-      games ??= recognizeGames(text, { algorithm: 2 })
-      picture.alt = img.getAttribute('alt') ?? ''
-      picture.title = img.getAttribute('title') ?? ''
-      const fen = img.getAttribute('data-fen')
-      if (fen) picture.dataset.fen = fen
-      const at = placeOf(map, img)
-      const boards = boxes.flatMap((box) => knownOf(box, readBoard(picture, at, box, text, games!), games!) ?? [])
+    if (!style.redraw) continue
+    for await (const { img, reading: { boxes, boards } } of boardsOf(book, page, (kept[name] ??= []), signal)) {
       out.done += boards.length
       out.left += boxes.length - boards.length
-      if (!boards.length) continue
+      const file = boards.length ? book.nameOf(img.getAttribute('src') ?? '', name) : null
+      const picture = file && await pictureOf(book, file)
+      if (!picture) continue
       const opinions = new Map<string, Opinion>()
       if (style.bar || style.caption) for (const b of boards) if (b.legal) { const o = await study(b.fen); if (o) opinions.set(b.fen, o) }
       const width = SIDE / Math.max(...boxes.map((b) => b.width))

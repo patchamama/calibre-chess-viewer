@@ -4,11 +4,12 @@ import type { FromText, Opinion, ToText } from '../chess/protocol'
 import { watchMoves } from '../chess/mini'
 import { pgnOf } from '../chess/pgnOut'
 import { DIAGRAM_MARK, parseGameHeader, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
-import { fenAt, stepFrom } from '../chess/tree'
+import { stepFrom } from '../chess/tree'
 import { boardsIn, type Box } from './findBoards'
 import { knownOf, look, type Seen } from './look'
+import { halve, isHalved, PICTURES_STYLE, signs, unhalve } from './pictures'
 import { nameOf, playersIn } from './position'
-import { DRAWINGS, layout, redraw } from './redraw'
+import { DRAWINGS, layout, redraw, type Known, type Reading } from './redraw'
 import { textSkin } from './skins'
 import { languageOf, type Term } from '../chess/terms'
 import { markTerms, TERMS_STYLE, unmark, watchTerms } from './terms'
@@ -49,7 +50,7 @@ let settings: Extract<ToText, { chessViewer: 'settings' }> | null = null
 const opinions = new Map<string, Opinion>()
 let terms: { list: Term[]; words: { more: string; close: string } } = { list: [], words: { more: '', close: '' } }
 
-interface Pictured { image: HTMLImageElement; at: number; boards: Box[]; /** Where the boards are now, which changes when it is drawn again. */ places: Box[]; seen: (Seen | null)[]; original: { src: string; style: string | null; width: number; height: number; copy: HTMLCanvasElement } | null; turn: number; url: string | null; left: number; done: number }
+interface Pictured { image: HTMLImageElement; at: number; boards: Box[]; /** Where the boards are now, which changes when it is drawn again. */ places: Box[]; seen: (Seen | null)[]; /** Its boards read for sure, once they have been. */ known: Known[] | null; original: { src: string; style: string | null; width: number; height: number; copy: HTMLCanvasElement } | null; turn: number; url: string | null; left: number; done: number }
 let pictured: Pictured[] = []
 
 function link(className: string, open: (e: MouseEvent) => void): HTMLAnchorElement {
@@ -59,6 +60,19 @@ function link(className: string, open: (e: MouseEvent) => void): HTMLAnchorEleme
   a.dataset.calibreRangeWrapper = 'chess'
   a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); open(e) })
   return a
+}
+
+const zooms = signs(link, say, () => settings?.words.large ?? '')
+/** The pictures of the page at the size that the reader asked for. */
+function size(image: HTMLImageElement | SVGSVGElement) {
+  if (!settings || (image instanceof HTMLImageElement && !image.naturalWidth)) return
+  if (settings.halve === isHalved(image)) return
+  const p = pictured.find((x) => x.image === image)
+  // It is measured as the book has it.
+  if (p?.original) { p.turn++; p.image.src = p.original.src; if (p.original.style === null) image.removeAttribute('style'); else image.setAttribute('style', p.original.style); p.original = null }
+  if (settings.halve) halve(image)
+  else unhalve(image)
+  if (p && settings.diagrams.redraw) void dress(p)
 }
 
 function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['map']) {
@@ -92,6 +106,14 @@ function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['
 }
 
 const seenOf = (p: Pictured, k: number) => (p.seen[k] ??= look(p.image, p.at, p.boards[k], text, games))
+
+/** What was worked out of a picture another day comes with the page. */
+function keptOf(image: HTMLImageElement): Reading | null {
+  const said = image.dataset.boards
+  if (!said) return null
+  image.removeAttribute('data-boards')
+  try { return JSON.parse(said) as Reading } catch { return null }
+}
 
 function openDiagram(p: Pictured, k: number) {
   const { fen, source, turned, picture, game, node } = seenOf(p, k)
@@ -134,7 +156,7 @@ async function draw(p: Pictured) {
     p.done = p.left = 0
     return
   }
-  const known = p.boards.flatMap((_, k) => knownOf(p.boards[k], seenOf(p, k), games) ?? [])
+  const known = (p.known ??= p.boards.flatMap((_, k) => knownOf(p.boards[k], seenOf(p, k), games) ?? []))
   p.done = known.length
   p.left = p.boards.length - known.length
   report()
@@ -235,9 +257,11 @@ function read() {
       if (!isIntersecting) continue
       watch.unobserve(image)
       if (!image.naturalWidth) { image.addEventListener('load', () => watch.observe(image), { once: true }); continue }
-      const boards = boardsIn(image)
+      size(image)
+      const kept = keptOf(image)
+      const boards = kept?.boxes ?? boardsIn(image)
       if (!boards.length) { free(image); continue }
-      const p: Pictured = { image, at: at[pictures.indexOf(image)], boards, places: boards, seen: boards.map(() => null), original: null, turn: 0, url: null, left: 0, done: 0 }
+      const p: Pictured = { image, at: at[pictures.indexOf(image)], boards, places: boards, seen: boards.map(() => null), known: kept?.boards ?? null, original: null, turn: 0, url: null, left: 0, done: 0 }
       const a = link('cv-diagram', (e) => {
         const box = image.getBoundingClientRect()
         const x = (e.clientX - box.left) / box.width
@@ -251,13 +275,18 @@ function read() {
       else if (settings) free(image)
     }
   }, { rootMargin: '100%' })
+  zooms.watch([...pictures, ...drawn()])
+  drawn().forEach(size)
   pictures.forEach((image) => { image.addEventListener('error', () => free(image), { once: true }); watch.observe(image) })
   const style = document.createElement('style')
-  style.textContent = STYLE + TERMS_STYLE
+  style.textContent = STYLE + TERMS_STYLE + PICTURES_STYLE
   document.head.appendChild(style)
   wear()
   say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))), old: olds.length, language: languageOf(text) })
 }
+
+/** Pictures inside a drawing, as many books have their cover. */
+const drawn = () => [...document.querySelectorAll<SVGSVGElement>('body svg')].filter((s) => s.querySelector('image'))
 
 function mark(key: string) {
   now = key
@@ -312,12 +341,16 @@ window.addEventListener('message', (event) => {
   if (message.chessViewer === 'show') { mark(`${message.game}:${message.node}`); reveal() }
   if (message.chessViewer === 'asking') { asking = message.lines.length > 0; offered = message; offerLines(message.lines, message.pick) }
   if (message.chessViewer === 'settings') {
+    const halved = settings?.halve
     const before = JSON.stringify([settings?.diagrams, settings?.letters, settings?.look, settings?.skin, settings?.mode])
     settings = message
     wear()
     write()
     if (!message.diagrams.redraw) document.querySelectorAll('.cv-hold').forEach(free)
     if (before !== JSON.stringify([message.diagrams, message.letters, message.look, message.skin, message.mode])) { pictured.forEach((p) => void dress(p)); report() }
+    if (halved !== message.halve) document.querySelectorAll('img').forEach((i) => { if (!i.closest('a:not(.cv-diagram)')) size(i) })
+    if (halved !== message.halve) drawn().forEach(size)
+    zooms.refresh()
   }
   if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
   if (message.chessViewer === 'terms') {
@@ -328,7 +361,7 @@ window.addEventListener('message', (event) => {
   if (message.chessViewer === 'key') press(message.key)
   if (message.chessViewer === 'opinion') {
     opinions.set(message.opinion.fen, message.opinion)
-    for (const p of pictured) if (p.done && p.seen.some((s) => s && (s.source === 'game' ? fenAt(games[s.game].tree, s.node) : s.fen)?.startsWith(message.opinion.fen.split(' ')[0]))) void dress(p)
+    for (const p of pictured) if (p.done && p.known?.some((b) => b.fen === message.opinion.fen)) void dress(p)
   }
 }, true)
 
@@ -377,6 +410,10 @@ const pgns = (book: string) => games.map((g, i) => {
   const pair = playersIn(before)
   return { name, pgn: pgnOf(g.tree, text, { name, book, white: pair?.white ?? ours?.white, black: pair?.black ?? ours?.black, event: ours?.event, site: pair?.place ?? ours?.place, date: pair?.year ? `${pair.year}.??.??` : ours?.date?.replaceAll('-', '.') ?? (ours?.year ? `${ours.year}.??.??` : undefined) }, games[i + 1]?.charStart) }
 })
+
+// Whoever reads is not disturbed by the work on the rest of the book.
+let told = 0
+for (const name of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll']) document.addEventListener(name, () => { if (Date.now() - told > 1000) { told = Date.now(); say({ chessViewer: 'busy' }) } }, { passive: true, capture: true })
 
 let waiting = 0
 document.addEventListener('DOMContentLoaded', () => { window.clearTimeout(waiting); hold(); waiting = window.setTimeout(read, 60) })

@@ -17,8 +17,8 @@ export function Pairs({ light, dark, off = false, onChange }: PairsProps) {
   )
 }
 
-export function DiagramOptions({ style, count, onChange }: Diagrams) {
-  const check = (key: 'redraw' | 'caption' | 'bar', label: string) => (
+export function DiagramOptions({ style, count, ahead, onChange }: Diagrams) {
+  const check = (key: 'redraw' | 'caption' | 'bar' | 'ahead', label: string) => (
     <label><input type="checkbox" checked={style[key]} onChange={(e) => onChange({ [key]: e.target.checked } as Partial<DiagramStyle>)} /> {label}</label>
   )
   return (
@@ -26,12 +26,18 @@ export function DiagramOptions({ style, count, onChange }: Diagrams) {
       {check('redraw', t.redraw)}
       <fieldset disabled={!style.redraw}>
         <div className="colours">
-          <label><input type="checkbox" checked={!style.own} onChange={(e) => onChange({ own: !e.target.checked })} /> {t.skinColours}</label>
-          <Pairs light={style.light} dark={style.dark} off={!style.own} onChange={(c) => onChange({ ...c, own: true })} />
+          <label>{t.diagramKind} <select value={style.print ? 'print' : style.own ? 'own' : 'skin'} onChange={(e) => onChange({ print: e.target.value === 'print', own: e.target.value === 'own' })}>
+            <option value="skin">{t.skinColours}</option>
+            <option value="own">{t.ownColours}</option>
+            <option value="print">{t.inkLook}</option>
+          </select></label>
+          <Pairs light={style.light} dark={style.dark} off={!style.own || style.print} onChange={(c) => onChange({ ...c, own: true, print: false })} />
         </div>
         {check('caption', t.caption)}
         {check('bar', t.evalBar)}
       </fieldset>
+      {check('ahead', t.ahead)}
+      {ahead && <p role="status">{ahead.part < 1 ? t.aheadReading(Math.floor(ahead.part * 100), ahead.boards) : ahead.ended ? t.aheadDone(ahead.boards) : t.aheadJudging(ahead.judged, ahead.boards)}</p>}
       {style.redraw && count && <p role="status">{t.redrawn(count.done)}{count.left > 0 && ` ${t.leftAsPrinted(count.left)}`}</p>}
     </div>
   )

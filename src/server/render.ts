@@ -1,6 +1,7 @@
 import { transformCss } from './css'
 import { Epub, named, resolvePath, type TocNode } from './epub'
 import { serializeHtml } from './serialize'
+import type { Boards } from './store'
 
 /**
  * Prepares a book for calibre's viewer, as srv/render_book.py does on the server: each page as a
@@ -63,7 +64,7 @@ export function lengthOf(root: Element): number {
   return Math.max(PAGE, lines * LINE)
 }
 
-export function renderBook(book: Epub, options: { uid: string; hash: Hash; metadata: Record<string, unknown> }): Rendered {
+export function renderBook(book: Epub, options: { uid: string; hash: Hash; metadata: Record<string, unknown>; /** What is known of the diagrams of each page. */ boards?: Boards }): Rendered {
   const { uid } = options
   const files = new Map<string, string | Uint8Array>()
   const info: Record<string, Record<string, unknown>> = {}
@@ -88,6 +89,7 @@ export function renderBook(book: Epub, options: { uid: string; hash: Hash; metad
     const doc = name === coverPage?.page ? new DOMParser().parseFromString(COVER_PAGE, 'application/xhtml+xml') : book.page(name)
     const root = doc.documentElement
     if (name === coverPage?.page) named(doc, 'img')[0].setAttribute('src', `/${coverPage.picture}`)
+    named(doc, 'img').forEach((e, i) => { const r = options.boards?.[name]?.[i]; if (r) e.setAttribute('data-boards', JSON.stringify(r)) })
     // Said again by the server, and never right: the pages are always sent as UTF-8.
     for (const m of named(doc, 'meta')) {
       if (m.getAttribute('http-equiv')?.toLowerCase() !== 'content-type' && !m.hasAttribute('charset')) continue

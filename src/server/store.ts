@@ -1,4 +1,6 @@
 import type { Old } from '../book/oldNotation'
+import type { Opinion } from '../chess/protocol'
+import type { Reading } from '../content/redraw'
 import { Epub } from './epub'
 
 /** The books the reader has opened, kept in the browser (IndexedDB). Nothing is sent anywhere. */
@@ -8,7 +10,7 @@ interface Stored extends BookCard { cover: Blob | null }
 const NAME = 'calibre-chess-viewer'
 let opening: Promise<IDBDatabase> | null = null
 const db = () => (opening ??= new Promise((resolve, reject) => {
-  const r = indexedDB.open(NAME, 3)
+  const r = indexedDB.open(NAME, 4)
   r.onupgradeneeded = () => { 
     const had = r.result.objectStoreNames
     if (!had.contains('books')) r.result.createObjectStore('books', { keyPath: 'id', autoIncrement: true })
@@ -17,6 +19,9 @@ const db = () => (opening ??= new Promise((resolve, reject) => {
     // What the moves of a book in the old notation are in the modern one.
     if (!had.contains('old')) r.result.createObjectStore('old')
     if (!had.contains('audio')) r.result.createObjectStore('audio')
+    // The positions of the diagrams of a book, and what the engine says of a position of any book.
+    if (!had.contains('boards')) r.result.createObjectStore('boards')
+    if (!had.contains('opinions')) r.result.createObjectStore('opinions')
   }
   r.onsuccess = () => resolve(r.result)
   r.onerror = () => { opening = null; reject(r.error) }
@@ -60,14 +65,30 @@ export async function addBook(bytes: Uint8Array, file: string): Promise<BookCard
 }
 
 export async function removeBook(id: number): Promise<void> {
-  await run(['books', 'files', 'audio', 'old'], 'readwrite', (t) => { t.objectStore('old').delete(id); t.objectStore('books').delete(id); t.objectStore('audio').delete(IDBKeyRange.bound([id], [id, []])); return t.objectStore('files').delete(id) })
+  await run(['books', 'files', 'audio', 'old', 'boards'], 'readwrite', (t) => { t.objectStore('old').delete(id); t.objectStore('boards').delete(id); t.objectStore('books').delete(id); t.objectStore('audio').delete(IDBKeyRange.bound([id], [id, []])); return t.objectStore('files').delete(id) })
 }
 
 export const keepAudio = (book: number, chapter: number, voice: string, mp3: Uint8Array) => run(['audio'], 'readwrite', (t) => t.objectStore('audio').put(mp3, [book, chapter, voice]))
 export const getAudio = (book: number, chapter: number, voice: string) => run<Uint8Array | undefined>(['audio'], 'readonly', (t) => t.objectStore('audio').get([book, chapter, voice]))
 
-export const keepOld = (book: number, old: Old) => run(['old'], 'readwrite', (t) => t.objectStore('old').put(old, book))
+export const keepOld = (book: number, old: Old) => run(['old', 'boards'], 'readwrite', (t) => { t.objectStore('boards').delete(book); return t.objectStore('old').put(old, book) })
 export const getOld = (book: number) => run<Old | undefined>(['old'], 'readonly', (t) => t.objectStore('old').get(book))
+/** Another number when the diagrams are read better, so that the old readings are forgotten. */
+const READER = 1
+/** The readings of the pictures of each page, in their order. */
+export type Boards = Record<string, (Reading | null)[]>
+export const keepBoards = (book: number, pages: Boards) => run(['boards'], 'readwrite', (t) => t.objectStore('boards').put({ reader: READER, pages }, book))
+export async function getBoards(book: number): Promise<Boards> {
+  const kept = await run<{ reader: number; pages: Boards } | undefined>(['boards'], 'readonly', (t) => t.objectStore('boards').get(book)).catch(() => undefined)
+  return kept?.reader === READER ? kept.pages : {}
+}
+/** How deep the engine looks at a diagram. */
+export const DEPTH = 14
+export const keepOpinion = (opinion: Opinion) => run(['opinions'], 'readwrite', (t) => t.objectStore('opinions').put({ depth: DEPTH, opinion }, opinion.fen))
+export async function getOpinion(fen: string): Promise<Opinion | undefined> {
+  const kept = await run<{ depth: number; opinion: Opinion } | undefined>(['opinions'], 'readonly', (t) => t.objectStore('opinions').get(fen))
+  return kept && kept.depth >= DEPTH ? kept.opinion : undefined
+}
 /** A book ready to be read, with what is known of its old notation. */
 export async function openBook(id: number): Promise<{ card: Stored; epub: Epub } | null> {
   const [card, bytes, old] = await Promise.all([getBook(id), getFile(id), getOld(id)])
