@@ -1,14 +1,11 @@
-import { Chess } from 'chess.js'
 import { extractProseText, piecesByTextNode, planMoveTargets, type MoveTarget } from '../chess/proseText'
 import type { FromText, Opinion, ToText } from '../chess/protocol'
-import { engineSafeFen } from '../chess/safeFen'
 import { DIAGRAM_MARK, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
-import { squaresOf } from '../chess/fen'
 import { fenAt } from '../chess/tree'
 import { boardsIn, type Box } from './findBoards'
-import { fenOfDiagram, findNode, turnIn, nameOf } from './position'
-import { placementOf, readPicture, seenFromBlack } from './readPieces'
-import { layout, redraw, type Known } from './redraw'
+import { knownOf, look, type Seen } from './look'
+import { nameOf } from './position'
+import { layout, redraw } from './redraw'
 import { TEXT_SKINS } from './skins'
 import { stepTo } from './steps'
 
@@ -18,7 +15,6 @@ import { stepTo } from './steps'
  * its own (data-calibre-range-wrapper), so bookmarks and highlights do not count them.
  */
 const say = (message: FromText) => window.parent.postMessage(message, '*')
-const FEN = /(?:[pnbrqkPNBRQK1-8]{1,8}\/){7}[pnbrqkPNBRQK1-8]{1,8}(?: [wb](?: (?:K?Q?k?q?|-)(?: (?:[a-h][36]|-)(?: \d+ \d+)?)?)?)?/
 
 const STYLE = `a.cv-move{color:inherit;text-decoration:none;cursor:pointer;border-radius:3px;box-shadow:inset 0 -.12em color-mix(in srgb,#2e8b6f 55%,transparent)}
 a.cv-move:hover{background:color-mix(in srgb,#2e8b6f 22%,transparent)}a.cv-move.cv-line{box-shadow:inset 0 -.12em color-mix(in srgb,#b0812b 55%,transparent)}
@@ -32,8 +28,6 @@ let now: string | null = null
 let settings: Extract<ToText, { chessViewer: 'settings' }> | null = null
 const opinions = new Map<string, Opinion>()
 
-/** A diagram of a picture: what it says, once it has been looked at, and the picture that it is in the book. */
-type Seen = Omit<Extract<FromText, { chessViewer: 'diagram' }>, 'chessViewer'> & { sure: boolean; sureTurn: boolean }
 interface Pictured { image: HTMLImageElement; at: number; boards: Box[]; /** Where the boards are now, which changes when it is drawn again. */ places: Box[]; seen: (Seen | null)[]; original: { src: string; style: string | null; width: number; height: number; copy: HTMLCanvasElement } | null; turn: number; url: string | null; left: number; done: number }
 let pictured: Pictured[] = []
 
@@ -71,34 +65,13 @@ function paint(targets: MoveTarget[], map: ReturnType<typeof extractProseText>['
   }
 }
 
-function look(image: HTMLImageElement, at: number, box: Box): Seen {
-  const said = [image.dataset.fen, image.alt, image.title].map((t) => FEN.exec(t ?? '')?.[0]).find(Boolean) ?? null
-  const reading = readPicture(image, box)
-  const turned = !!reading && seenFromBlack(reading.squares)
-  const squares = reading && squaresOf(placementOf(reading.squares))
-  const canvas = document.createElement('canvas')
-  const { naturalWidth: w, naturalHeight: h } = image
-  canvas.width = Math.round(w * box.width)
-  canvas.height = Math.round(h * box.height)
-  canvas.getContext('2d')!.drawImage(image, -w * box.x, -h * box.y, w, h)
-  const picture = canvas.toDataURL('image/png')
-  if (said) return { fen: said, source: 'text', turned, picture, game: -1, node: null, sure: true, sureTurn: / [wb]/.test(said) }
-  // A square or two can be badly printed or badly read: the game says what they are.
-  const place = squares && (findNode(games, squares, at) ?? findNode(games, squares, at, reading.sure > 0.9 ? 1 : 2))
-  if (place) return { fen: null, source: 'game', turned, picture, ...place, sure: true, sureTurn: true }
-  const turn = turnIn(text.slice(0, at), text.slice(at))
-  const kings = squares && squares.filter((s) => s === 'K').length === 1 && squares.filter((s) => s === 'k').length === 1
-  return { fen: squares && fenOfDiagram(squares, turn), source: 'picture', turned, picture, game: -1, node: null, sure: !!kings && reading.sure > 0.9, sureTurn: turn !== null }
-}
-const seenOf = (p: Pictured, k: number) => (p.seen[k] ??= look(p.image, p.at, p.boards[k]))
+const seenOf = (p: Pictured, k: number) => (p.seen[k] ??= look(p.image, p.at, p.boards[k], text, games))
 
 function openDiagram(p: Pictured, k: number) {
   const { fen, source, turned, picture, game, node } = seenOf(p, k)
   if (source === 'game') mark(`${game}:${node}`)
   say({ chessViewer: 'diagram', fen, source, turned, picture, game, node })
 }
-
-const playable = (fen: string) => engineSafeFen(fen) && new Chess(fen).moves().length > 0
 
 /** Draws a picture of the page as the reader asked, or puts back the one of the book. */
 async function dress(p: Pictured) {
@@ -116,13 +89,7 @@ async function dress(p: Pictured) {
     p.done = p.left = 0
     return
   }
-  const known: (Known & { k: number })[] = []
-  p.boards.forEach((box, k) => {
-    const s = seenOf(p, k)
-    const fen = s.source === 'game' ? fenAt(games[s.game].tree, s.node) : s.fen
-    // What was not read for sure stays as it is printed: a wrong board is worse than an old one.
-    if (s.sure && fen) known.push({ k, box, fen: / /.test(fen) ? fen : `${fen} w - - 0 1`, turned: s.turned, sureTurn: s.sureTurn, numbered: s.source === 'game', legal: playable(/ /.test(fen) ? fen : `${fen} w - - 0 1`) })
-  })
+  const known = p.boards.flatMap((_, k) => knownOf(p.boards[k], seenOf(p, k), games) ?? [])
   p.done = known.length
   p.left = p.boards.length - known.length
   report()
@@ -242,6 +209,7 @@ window.addEventListener('message', (event) => {
     wear()
     if (before !== JSON.stringify(message.diagrams)) { pictured.forEach((p) => void dress(p)); report() }
   }
+  if (message.chessViewer === 'key') document.dispatchEvent(new KeyboardEvent('keydown', { key: message.key, code: message.key, bubbles: true, cancelable: true }))
   if (message.chessViewer === 'opinion') {
     opinions.set(message.opinion.fen, message.opinion)
     for (const p of pictured) if (p.done && p.seen.some((s) => s && (s.source === 'game' ? fenAt(games[s.game].tree, s.node) : s.fen)?.startsWith(message.opinion.fen.split(' ')[0]))) void dress(p)

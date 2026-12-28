@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { capturedOf, castlingOf } from '../src/chess/state'
+import { langFrom } from '../src/i18n'
+import { scriptOf } from '../src/shell/fresh'
 import { FIRST, inScreen, optionsFrom } from '../src/shell/useOptions'
 
 describe('the options of the board', () => {
@@ -17,6 +19,16 @@ describe('the options of the board', () => {
   })
 })
 
+describe('the language', () => {
+  it('is the chosen one, or else that of the browser', () => {
+    expect(langFrom('es', 'en-US')).toBe('es')
+    expect(langFrom('en', 'es-ES')).toBe('en')
+    expect(langFrom(null, 'es-AR')).toBe('es')
+    expect(langFrom('xx', 'de')).toBe('en')
+    expect(langFrom('toString', 'en')).toBe('en')
+  })
+})
+
 describe('captured pieces and castling', () => {
   it('counts what each side has lost', () => {
     expect(capturedOf('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')).toEqual({ white: [], black: [], ahead: 0 })
@@ -29,5 +41,13 @@ describe('captured pieces and castling', () => {
     const c = castlingOf('r3k2r/8/8/8/8/8/8/R4RK1 b k - 0 1', [{ white: true, san: 'e4' }, { white: false, san: 'e5' }, { white: true, san: 'O-O+' }])
     expect(c).toEqual({ white: { done: 'O-O', short: false, long: false }, black: { done: null, short: true, long: false } })
     expect(castlingOf('8/8/8/8/8/8/8/8 w - - 0 1', [{ white: false, san: 'O-O-O' }]).black.done).toBe('O-O-O')
+  })
+})
+
+describe('a new version', () => {
+  it('is known by the name of the script', () => {
+    expect(scriptOf('<script type="module" src="./assets/index-CW4fz-6d.js"></script>')).toBe('assets/index-CW4fz-6d.js')
+    expect(scriptOf('http://a/b/assets/index-A_1.js')).toBe('assets/index-A_1.js')
+    expect(scriptOf('http://a/src/shell/fresh.ts')).toBeNull()
   })
 })

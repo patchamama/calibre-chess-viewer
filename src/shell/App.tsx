@@ -6,6 +6,7 @@ import { Panel, type Chosen } from './Panel'
 import { Shelf } from './Shelf'
 import { Divider } from './Divider'
 import { Settings } from './Settings'
+import { VERSION } from '../version'
 import { useDiagrams } from './useDiagrams'
 import { useOptions, type Change, type Options } from './useOptions'
 
@@ -73,7 +74,7 @@ export function App() {
   return <>
     <Rough />
     {setting && <Settings options={options} onChange={setOptions} onClose={() => setSetting(false)} />}
-    <Shelf onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard) => { location.hash = `book=${b.id}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+    <Shelf options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard) => { location.hash = `book=${b.id}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
 }
 
@@ -104,16 +105,33 @@ function Reader({ id, options, onOptions }: { id: number; options: Options; onOp
     window.addEventListener('message', hear)
     return () => window.removeEventListener('message', hear)
   }, [hearDiagram])
+  /** The keys go back to the text. */
+  const toText = useCallback(() => {
+    const page = frame.current?.contentDocument
+    const text = [...(page?.querySelectorAll('iframe') ?? [])].find((f) => f.offsetWidth)
+    ;(text?.contentWindow ?? frame.current?.contentWindow)?.focus()
+  }, [])
+  useEffect(() => {
+    // With the keys on the board, those that turn the page still do.
+    const press = (e: KeyboardEvent) => {
+      if (!/^(PageUp|PageDown)$/.test(e.key) || (e.target as HTMLElement).closest('dialog, select, input, textarea')) return
+      e.preventDefault()
+      toText()
+      send({ chessViewer: 'key', key: e.key })
+    }
+    window.addEventListener('keydown', press)
+    return () => window.removeEventListener('keydown', press)
+  }, [send, toText])
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
     <div className={shown && !options.floating ? 'reader beside' : 'reader alone'} style={{ '--split': options.split } as CSSProperties}>
       <Rough />
-      <iframe ref={frame} title={t.title} src={`read/index.html#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
+      <iframe ref={frame} title={t.title} src={`read/index.html?v=${VERSION}#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
       {shown && !options.floating && <Divider split={options.split} onChange={(split) => onOptions({ split })} />}
       {shown && <Panel page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
-      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => setSetting(false)} />}
+      {setting && <Settings options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }} />}
     </div>
   )
 }

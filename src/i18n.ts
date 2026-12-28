@@ -11,8 +11,9 @@ const en = {
   diagrams: 'Diagrams of the book', redraw: 'Draw them again', colours: 'Colours', light: 'Light squares', dark: 'Dark squares', caption: 'Evaluation and best moves under each one', evalBar: 'Evaluation bar beside each one', maybe: 'supposed', also: 'Also',
   redrawn: (n: number) => (n === 1 ? '1 drawn again on this page.' : `${n} drawn again on this page.`), leftAsPrinted: (n: number) => (n === 1 ? '1 stays as printed: it could not be read for sure.' : `${n} stay as printed: they could not be read for sure.`),
   keys: 'The ← and → keys go through the moves of the page. Page Up and Page Down turn it.',
-  settings: 'ChessReader settings', settingsHint: 'Study board, diagrams, looks, voices and downloads', close: 'Close', look: 'Look', skins: { classic: 'Classic', sketch: 'Sketch', win95: 'Windows 95 style', lichess: 'Lichess style', chesscom: 'Chess.com style' }, skinText: 'Also in the text of the book',
+  settings: 'ChessReader settings', settingsHint: 'Study board, diagrams, look and language', close: 'Close', look: 'Look', skins: { classic: 'Classic', sketch: 'Sketch', win95: 'Windows 95 style', lichess: 'Lichess style', chesscom: 'Chess.com style' }, skinText: 'Also in the text of the book',
   board: 'Study board', skinColours: 'Colours of the look', names: 'Names of files and ranks (a–h, 1–8)', captured: 'Captured pieces of each side', castling: 'Whether each side has castled', boardBar: 'Evaluation bar', bestMoves: 'Best moves of Stockfish, with arrows', depthOf: 'Depth of the analysis', floating: 'Board in a window that can be moved', toWindow: 'Open in a window', toSide: 'Back to the side of the text', moveWindow: 'Move the window (drag it, or use the arrow keys)', divider: 'Move the line between the text and the board',
+  language: 'Language',
   white: 'White', black: 'Black', castled: (side: string) => `castled ${side === 'O-O' ? 'kingside' : 'queenside'}`, mayCastle: (short: boolean, long: boolean) => `can castle ${short && long ? 'on both sides' : short ? 'kingside' : 'queenside'}`, cannotCastle: 'can no longer castle', taken: 'Pieces lost by',
 }
 type Words = typeof en
@@ -29,8 +30,16 @@ const es: Words = {
   diagrams: 'Diagramas del libro', redraw: 'Dibujarlos de nuevo', colours: 'Colores', light: 'Casillas claras', dark: 'Casillas oscuras', caption: 'Evaluación y mejores jugadas al pie', evalBar: 'Barra de evaluación al lado', maybe: 'supuesto', also: 'También',
   redrawn: (n: number) => (n === 1 ? '1 dibujado de nuevo en esta página.' : `${n} dibujados de nuevo en esta página.`), leftAsPrinted: (n: number) => (n === 1 ? '1 queda como en el libro: no se pudo leer con seguridad.' : `${n} quedan como en el libro: no se pudieron leer con seguridad.`),
   keys: 'Las teclas ← y → recorren las jugadas de la página. Re Pág y Av Pág la pasan.',
-  settings: 'Ajustes de ChessReader', settingsHint: 'Tablero de estudio, diagramas, aspecto, voces y descargas', close: 'Cerrar', look: 'Aspecto', skins: { classic: 'Clásico', sketch: 'Boceto', win95: 'Estilo Windows 95', lichess: 'Estilo Lichess', chesscom: 'Estilo Chess.com' }, skinText: 'También en el texto del libro',
+  settings: 'Ajustes de ChessReader', settingsHint: 'Tablero de estudio, diagramas, aspecto e idioma', close: 'Cerrar', look: 'Aspecto', skins: { classic: 'Clásico', sketch: 'Boceto', win95: 'Estilo Windows 95', lichess: 'Estilo Lichess', chesscom: 'Estilo Chess.com' }, skinText: 'También en el texto del libro',
   board: 'Tablero de estudio', skinColours: 'Colores del aspecto elegido', names: 'Nombres de filas y columnas (a–h, 1–8)', captured: 'Piezas capturadas de cada bando', castling: 'Si cada bando se ha enrocado', boardBar: 'Barra de evaluación', bestMoves: 'Mejores jugadas de Stockfish, con flechas', depthOf: 'Profundidad del análisis', floating: 'Tablero en una ventana que se puede mover', toWindow: 'Abrir en una ventana', toSide: 'Volver al lado del texto', moveWindow: 'Mover la ventana (arrástrala o usa las flechas)', divider: 'Mover la línea entre el texto y el tablero',
+  language: 'Idioma',
   white: 'Blancas', black: 'Negras', castled: (side: string) => `enroque ${side === 'O-O' ? 'corto' : 'largo'} hecho`, mayCastle: (short: boolean, long: boolean) => `puede enrocar ${short && long ? 'a los dos lados' : short ? 'en corto' : 'en largo'}`, cannotCastle: 'ya no puede enrocar', taken: 'Piezas perdidas por',
 }
-export const t: Words = typeof navigator !== 'undefined' && navigator.language.startsWith('es') ? es : en
+export const LANGS = { en: 'English', es: 'Español' } as const
+export type Lang = keyof typeof LANGS
+/** The language chosen in this browser, or else that of the browser. */
+export const langFrom = (kept: string | null, browser: string): Lang => (kept && Object.hasOwn(LANGS, kept) ? (kept as Lang) : browser.toLowerCase().startsWith('es') ? 'es' : 'en')
+const kept = () => { try { return localStorage.getItem('lang') } catch { return null } }
+export const keepLang = (chosen: string) => localStorage.setItem('lang', chosen)
+export const lang: Lang = typeof navigator === 'undefined' ? 'en' : langFrom(kept(), navigator.language)
+export const t: Words = { en, es }[lang]

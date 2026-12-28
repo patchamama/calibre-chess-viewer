@@ -10,6 +10,13 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .shelf { min-height: 100dvh; display: flex; flex-direction: column; }
 .shelf > header { background: var(--felt); color: #f3f8f4; padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3rem); }
+.choose { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; padding: 0.6rem clamp(1.25rem, 6vw, 5rem); background: var(--soft); color: var(--ink); border-bottom: 1px solid var(--edge); }
+.choose .skins { display: flex; flex-wrap: wrap; flex: 1 1 0; min-width: min(100%, 34rem); }
+.choose .skins button { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.3rem 0.7rem; font-size: 0.9rem; }
+.choose .sample { grid-template-columns: 12px 12px; }
+.choose .sample i { height: 12px; }
+.language { display: inline-flex; align-items: center; gap: 0.5rem; }
+.language select { min-height: 44px; }
 .shelf h1 { font: 600 clamp(2rem, 5vw, 3.6rem)/1.08 var(--book); max-width: 17ch; margin: 0 0 1rem; text-wrap: balance; }
 .shelf header p { max-width: 60ch; margin: 0 0 1.5rem; }
 .shelf .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }

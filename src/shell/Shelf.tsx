@@ -2,15 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
+import { Language, Skins } from './Choose'
+import type { Change, Options } from './useOptions'
 
-interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void }
+interface Props { busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
 
-export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove, onSettings }: Props) {
+export function Shelf({ busy, error, change, onFile, onSample, onOpen, onRemove, onSettings, options, onOptions }: Props) {
   const input = useRef<HTMLInputElement>(null)
   const [books, setBooks] = useState<BookCard[] | null>(null)
   useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
   return (
     <main className="shelf">
+      <div className="choose">
+        <span aria-hidden="true">{t.look}</span>
+        <Skins options={options} onChange={onOptions} />
+        <Language />
+      </div>
       <header>
         <h1>{t.lead}</h1>
         <p>{t.how} {t.private}</p>

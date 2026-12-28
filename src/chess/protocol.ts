@@ -25,3 +25,5 @@ export type ToText =
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
   | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; /** The look of the text, or null for that of calibre. */ skin: string | null; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
+  /** A key pressed on the board that is for the text. */
+  | { chessViewer: 'key'; key: string }

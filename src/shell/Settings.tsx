@@ -1,8 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { t } from '../i18n'
+import { Language, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
-import { DEPTHS, SKINS, type Change, type Options } from './useOptions'
+import { DEPTHS, type Change, type Options } from './useOptions'
 
 interface Props { options: Options; onChange: Change; diagrams?: Diagrams; onClose: () => void; children?: ReactNode }
 
@@ -18,14 +19,9 @@ export function Settings({ options, onChange, diagrams, onClose, children }: Pro
       <header><h2 id="settings-title">{t.settings}</h2><button type="button" onClick={() => box.current!.close()} aria-label={t.close} title={t.close}>×</button></header>
       <section>
         <h3>{t.look}</h3>
-        <div className="skins" role="radiogroup" aria-label={t.look}>
-          {SKINS.map((s) => (
-            <button key={s} type="button" role="radio" aria-checked={options.skin === s} data-look={s} onClick={() => onChange({ skin: s })}>
-              <span className="sample" aria-hidden="true"><i /><i /><i /><i /></span>{t.skins[s]}
-            </button>
-          ))}
-        </div>
+        <Skins options={options} onChange={onChange} />
         {check('skinText', t.skinText)}
+        <Language />
       </section>
       <section>
         <h3>{t.board}</h3>

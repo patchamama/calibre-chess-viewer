@@ -1,6 +1,8 @@
 import { TEXT_SKINS } from '../content/skins'
 import { t } from '../i18n'
 import { answer } from './answers'
+import { installSpeech } from './speak'
+import { getBook } from './store'
 
 /**
  * Runs in the page of calibre's viewer before the viewer does. Its requests go to an
@@ -38,6 +40,12 @@ class LocalRequest extends Real {
   }
 }
 window.XMLHttpRequest = LocalRequest
+
+// Read aloud with the voice service of the settings, when there is one.
+let bookLang = ''
+const opened = Number(/book_id=(\d+)/.exec(location.hash)?.[1])
+if (opened) getBook(opened).then((b) => { bookLang = b?.lang ?? '' }, () => {})
+installSpeech(() => bookLang)
 
 // The entry of ChessReader in calibre's settings (scripts/build-reader.mjs puts it there).
 Object.assign(window, { chessReader: { title: 'ChessReader', hint: t.settingsHint, open: () => window.parent.postMessage({ chessViewer: 'options' }, location.origin) } })
