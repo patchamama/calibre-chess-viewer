@@ -55,3 +55,14 @@ it('asks the Archive only for books without rights', () => {
   expect(q).toContain('(title:(lasker) OR creator:(lasker) OR subject:(lasker)) AND (title:(manual)')
   expect(q).toContain('language:(ger')
 })
+
+it('follows a game that prints the number again before the move of Black', () => {
+  const after = (turn: string) => `8/8/8/8/8/8/8/8 ${turn} - - 0 1`
+  const row = (n: number, w: string, b: string) => `<tr><td>${n}. <span data-san="${w}" data-after="${after('b')}">P</span>.</td><td>${n}. <span data-san="${b}" data-after="${after('w')}">P</span>.</td></tr>`
+  const body = new DOMParser().parseFromString(`<table>${row(1, 'e4', 'e5')}${row(2, '♘f3', '♘c6')}${row(3, '♗c4', '♗c5')}</table>`, 'text/html').body
+  const { text } = extractProseText(body)
+  expect(text).toBe('1. e4. 1… e5.\n2. ♘f3. 2… ♘c6.\n3. ♗c4. 3… ♗c5.')
+  const [game, ...others] = recognizeGames(text)
+  expect(others).toEqual([])
+  expect(game.tree.mainline.map((id) => game.tree.nodes.get(id)!.san).filter(Boolean)).toEqual(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'])
+})

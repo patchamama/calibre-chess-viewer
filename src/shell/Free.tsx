@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
 import { booksHere, findBooks, LANGS, PAGE, takeBook, type FreeBook } from './library'
+import { sayTitle } from './title'
 import { LETTER_NAMES } from '../chess/notation'
 
 const PLACES = [['Project Gutenberg', 'https://www.gutenberg.org/ebooks/search/?query=chess'], ['Internet Archive', 'https://archive.org/search?query=chess&and[]=mediatype%3A%22texts%22'], ['Open Library', 'https://openlibrary.org/search?q=chess&has_fulltext=true'], ['Wikisource', 'https://en.wikisource.org/wiki/Portal:Chess'], ['HathiTrust', 'https://catalog.hathitrust.org/Search/Home?lookfor=chess&ft=ft']]
@@ -28,9 +29,9 @@ export function Free({ onBook }: { onBook: (read: () => Promise<Uint8Array>, nam
     setTaking({ id: b.id, come: 0, whole: 0 })
     setError('')
     try {
-      const { bytes, name } = await takeBook(b, (come, whole) => setTaking({ id: b.id, come, whole }), c.signal)
+      const { bytes, name } = await takeBook(b, (come, whole) => { setTaking({ id: b.id, come, whole }); sayTitle(b.title, whole ? come / whole : 0) }, c.signal)
       await onBook(async () => bytes, name)
-    } catch (e) { if (!c.signal.aborted) setError(`${t.freeError} (${(e as Error).message})`) }
+    } catch (e) { sayTitle(''); if (!c.signal.aborted) setError(`${t.freeError} (${(e as Error).message})`) }
     setTaking(null)
   }
   const list = (books: FreeBook[]) => (
@@ -41,6 +42,7 @@ export function Free({ onBook }: { onBook: (read: () => Promise<Uint8Array>, nam
           <strong>{b.title}</strong>
           <span>{[b.author, b.year].filter(Boolean).join(', ')}</span>
           {b.old && <span className="tag">{t.oldTag}</span>}
+          {b.scan && <span className="tag">{t.scanTag}</span>}
           {taking?.id === b.id ? <span className="taking"><progress value={taking.whole ? taking.come / taking.whole : undefined} max={1} aria-label={b.title} /> <small>{t.megas(taking.come, taking.whole)}</small> <button type="button" onClick={() => stop.current?.abort()}>{t.stop}</button></span>
             : <button type="button" disabled={!!taking} onClick={() => take(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
         </div>

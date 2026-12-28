@@ -16,6 +16,8 @@ import { useVoice, type VoiceChange } from './useVoice'
 import type { VoiceSettings } from '../voice/api'
 import { Settings } from './Settings'
 import { VERSION } from '../version'
+import { sayTitle, useTitle } from './title'
+import { whole } from './library'
 import { diagramLook, styleFrom, useDiagrams } from './useDiagrams'
 import { useOptions, type Change, type Options } from './useOptions'
 
@@ -43,6 +45,7 @@ export function App() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [change, setChange] = useState(0)
+  useTitle(busy ? t.opening : open ? null : '')
   useEffect(() => {
     const go = () => setOpen(inHash())
     window.addEventListener('hashchange', go)
@@ -60,7 +63,7 @@ export function App() {
   const addFrom = useCallback((url: string, name: string) => add(async () => {
     const answer = await fetch(url)
     if (!answer.ok) throw new Error(`${name}: ${answer.status}`)
-    return new Uint8Array(await answer.arrayBuffer())
+    return whole(answer, (come, all) => sayTitle(name, all ? come / all : undefined))
   }, name), [add])
   const addSample = () => addFrom('sample.epub', 'sample.epub')
   useEffect(() => {
@@ -112,6 +115,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
   const [written, setWritten] = useState<{ games: Written[] | null; first: number } | null>(null)
   const [title, setTitle] = useState('')
   useEffect(() => { getBook(id).then((b) => setTitle(b?.title ?? ''), () => {}) }, [id])
+  useTitle(title || null)
 
   const send = useCallback((message: ToText) => frame.current?.contentWindow?.postMessage(message, location.origin), [])
   const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown, options, mode)

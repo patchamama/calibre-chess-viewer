@@ -13,7 +13,7 @@ export interface Modernised {
   /** The games the book prints in the old notation, and the move each stops at when it cannot go on. */
   games: { start: number; /** Where its last move ends. */ end: number; fen: string; sans: string[]; failed?: { at: number; printed: string } }[];
 }
-export interface ModerniseOptions { /** The diagrams of the text, with their place in it. */ positions?: { at: number; fen: string; /** false: read from the picture and not checked; only a line that can be played from it tells. */ sure?: boolean }[]; /** Take a game of any length: the text is known to be one. In a book, a move or two only show how to write them. */ short?: boolean }
+export interface ModerniseOptions { /** The diagrams of the text, with their place in it. */ positions?: { at: number; fen: string; /** false: read from the picture and not checked; only a line that can be played from it tells. */ sure?: boolean }[]; /** Take a game of any length: the text is known to be one. In a book, a move or two only show how to write them. */ short?: boolean; /** The lines are lost, as in a scanned page that is one paragraph: every numbered move outside brackets can belong to a game. */ unbroken?: boolean }
 
 const START = new Chess().fen();
 const FIGURES: Record<string, string> = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘' };
@@ -36,7 +36,7 @@ const numberOf = (said: string) => {
   const [a, b] = said.toLowerCase().split(/[\s-]+/);
   return Number(said) || (TENS.includes(a) ? (TENS.indexOf(a) + 2) * 10 + (b ? WORDS.indexOf(b) + 1 : 0) : WORDS.indexOf(a) + 1);
 };
-const NUMBER = new RegExp(`(\\d{1,3}|\\b(?:(?:${TENS.join('|')})(?:[ -](?:${WORDS.slice(0, 9).join('|')}))?|${WORDS.join('|')})\\b)\\s*((?:\\.\\s?){3}|\\.?\\s*…\\s*\\.?|\\.+)?[\\s,;]*(?:((?:\\.\\s?){3,}|…)[\\s,;]*)?$`, 'i');
+const NUMBER = new RegExp(`(\\d{1,3}|\\b(?:(?:${TENS.join('|')})(?:[ -](?:${WORDS.slice(0, 9).join('|')}))?|${WORDS.join('|')})\\b)\\s*((?:\\.\\s?){3}|\\.?\\s*…\\s*\\.?|\\.+)?[\\s,;]*(?:((?:\\.\\s?){3,}|…)[\\s,;]*)?(?:[—–]\\s*)?$`, 'i');
 
 function itemsOf(text: string, lang: OldLang): Item[] {
   const old = [...text.matchAll(oldMoves(lang))].map((m) => {
@@ -62,12 +62,18 @@ function itemsOf(text: string, lang: OldLang): Item[] {
 
 function runsOf(text: string, items: Item[]): Run[] {
   const runs: Run[] = [];
+  // "26. K to R sq. 26. P to K Kt 3": where the number is printed again before Black's move, so it is after a remark.
+  const again = items.map((item, i) => i > 0 && item.ply !== undefined && item.ply % 2 === 0 && items[i - 1].ply === item.ply);
+  const beside = items.filter((item, i) => again[i] && /^[\s.,;]*\d+\s*\.?\s*(?:[—–]\s*)?$/.test(text.slice(items[i - 1].end, item.start)) && !text.slice(items[i - 1].end, item.start).includes('\n'));
+  if (beside.length > 3) items.forEach((item, i) => { if (again[i] && items[i - 1].ply! % 2 === 0 && (beside.includes(item) || /^[\s\d.—–]*$/.test(text.slice(text.lastIndexOf('\n', item.start - 1) + 1, item.start)))) item.ply! += 1; });
   let end = 0;
   let ply: number | undefined;
   for (const item of items) {
     const between = text.slice(end, item.start);
-    const bare = item.ply === undefined ? between : between.replace(NUMBER, '');
     const last = runs[runs.length - 1];
+    // "26. K to R sq. 26. P to K Kt 3": the number again before Black's move.
+    if (ply !== undefined && ply % 2 === 0 && item.ply === ply && !/,\d+[.…]\s*$/.test(text.slice(Math.max(0, last.items[last.items.length - 1].start - 6), last.items[last.items.length - 1].start)) && /^[\s.,;]*\d+\s*\.?\s*$/.test(between)) item.ply = ply + 1;
+    const bare = item.ply === undefined ? between : between.replace(NUMBER, '');
     const next = ply === undefined ? undefined : ply + 1;
     // A paragraph with nothing but moves goes on in the next one; the remarks do not.
     // A table of two columns leaves each move alone on its line: "1. P - K 4", and under it "P - K 4".
@@ -103,7 +109,9 @@ function tell(items: Item[], fen: string, lang: OldLang, sides: Sides, memory?: 
     const key = `${here}|${items[at].text}|${[...own].join(';')}`;
     let sans = memory?.get(key);
     if (!sans) { sans = items[at].old || /^O-O/.test(items[at].text) ? fromDescriptive(items[at].text, here, lang, own) : [items[at].text]; memory?.set(key, sans); }
-    for (const san of sans) {
+    // Of two pawns that can be taken, the one that has just moved is meant.
+    const now = /([a-h][1-8])[^a-h]*$/.exec(path[path.length - 1]?.san ?? '')?.[1];
+    for (const san of now && sans.length > 1 ? [...sans].sort((a, b) => Number(b.includes(`x${now}`)) - Number(a.includes(`x${now}`))) : sans) {
       const chess = new Chess(here);
       let move;
       try { move = chess.move(san); } catch { continue; }
@@ -141,18 +149,30 @@ const squareOf = (rank: string, file: string, side: 'w' | 'b') => `${FILE[file]}
  * remarks from the move of the game they start at. What cannot be played stays as printed.
  */
 export function modernise(text: string, lang: OldLang, options: ModerniseOptions = {}): Modernised {
-  const items = itemsOf(text, lang);
+  // Some books never put a dot after the number.
+  const dotted = (text.match(/\b\d{1,2}\. ?[KQRBNP]/g) ?? []).length > (text.match(/\b\d{1,2} [KQRBNP]/g) ?? []).length * 2;
+  // Written with the same length, so that every move keeps its place.
+  const clear = text.replace(/\((?:best|the best(?: move)?|good|better)[.!]*\)|\[(?:[A-Z]{1,2}|\d{1,3}|\*)\]/gi, (all) => ' '.repeat(all.length)).replace(/(?<=(?:[1-8lPBNRQ]|Kt|ch\.?|[!?+]|[O0]) ?)\((?:[a-z]\)|\d\)(?=[^\S\n]*(?:\n|$)))/g, '   ')
+    .replace(/(?<=[-–—] ?(?:[KQ]?(?:R|Kt|N|B)|[KQ]))l(?![\p{L}\d])/gu, lang === 'en' ? '1' : 'l');
+  const seen = options.unbroken ? clear.replace(/\((\d{1,2})\)(\s*,)?/g, (all, n: string, black?: string) => `,${n}${black ? '…' : '.'}`.padEnd(all.length))
+    // "16. RxP" is White's; "16  BxP", whose dots were lost, is Black's.
+    .replace(dotted ? /(?<=^|[^\d(—–-] |\n)(\d{1,2}) ( ?)(?=(?:[KQ]?(?:R|Kt|N|B)|[KQ]{1,2}|[KQ]?[RNB]?P)[-—–~x×X])/g : /(?!)/g, '$1…$2')
+    // "R— B 2. K— B2": the number of the next move, not a rank.
+    .replace(/([-–—~] ?(?:[KQ]?(?:R|Kt|N|B)|[KQ])) (?=\d{1,2}[.…] ?[KQRBNPC])/g, '$1;') : clear;
+  const items = itemsOf(seen, lang);
   const changes: Converted[] = [];
   const left: Modernised['left'] = [];
   const games: Modernised['games'] = [];
   if (!items.some((i) => i.old)) return { text, changes, left, games };
-  const runs = runsOf(text, items);
+  const runs = runsOf(seen, items);
   const done = new Map<Item, Told>();
   const positions = [...(options.positions ?? [])].sort((a, b) => a.at - b.at);
 
   // 1. The games: moves alone on their lines, each where the one before left it.
   interface Played { at: number; ply: number; before: string }
   const main: { start: number; moves: Played[]; end: string }[] = [];
+  // In a remark of such a page, "(12) Q-R5" is White's move and "(12)  , Q-R5" is Black's.
+  if (options.unbroken) for (const r of runs) r.alone = r.items[0].ply !== undefined && !/\(\s*\d+\s*\)?[\s.,…]*$/.test(text.slice(Math.max(0, r.items[0].start - 12), r.items[0].start));
   const lonely = runs.filter((r) => r.alone && r.items.some((i) => i.old || i.text.startsWith('O-O')));
   const used = new Set<Run>();
   const memory = new Map<string, string[]>();

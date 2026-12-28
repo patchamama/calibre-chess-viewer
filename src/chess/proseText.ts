@@ -112,11 +112,14 @@ export function extractProseText(root: Node): ProseText {
     const printed = san ? el.ownerDocument.createTreeWalker(el, 4).nextNode() as Text | null : null
     if (san && printed?.data) {
       flush()
+      // "1. P to K 4 1. P to K 4": the number printed again, before a move of Black's.
+      const dot = out.at(-1) === ' ' ? out.length - 2 : out.length - 1
+      if (out[dot] === '.' && /\d/.test(out[dot - 1] ?? '') && / w /.test(el.getAttribute('data-after') ?? '')) out[dot] = '…'
       for (let i = 0; i < san.length; i++) { out.push(san[i]); map.push({ node: printed, offset: i === san.length - 1 ? printed.data.length - 1 : Math.min(i, printed.data.length - 1) }) }
       return
     }
     // The moves of White and Black in the cells of a row are one line: "1. e4 | e5".
-    const beside = (tag === 'TD' || tag === 'TH') && (el.textContent ?? '').trim().length < 24
+    const beside = (tag === 'TD' || tag === 'TH') && (el.textContent ?? '').trim().length < 48
     const block = BLOCK_TAGS.has(tag) && !beside
     if (beside) want('space')
     if (block) want('newline')

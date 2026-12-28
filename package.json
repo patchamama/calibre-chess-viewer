@@ -1,6 +1,6 @@
 {
   "name": "calibre-chess-viewer",
-  "version": "0.8.0",
+  "version": "0.9.1",
   "description": "The e-book viewer of calibre as a page that needs no server, with a chess board that follows the text",
   "license": "GPL-3.0-only",
   "private": true,

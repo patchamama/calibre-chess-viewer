@@ -37,11 +37,24 @@ function spot(text: string | undefined): Spot | undefined {
   return { ...(rank ? { rank: Number(rank) } : {}), ...(file ? { file } : {}) };
 }
 
+/** "P to K4", "K. Kt. to B's 3rd", "R. takes B. (ch.)": as the books of the nineteenth century write them. */
+const long = (space: string) => {
+  const s = `${space}*`;
+  const file = `(?:(?:[KQ]\\.?(?:['’]s)?${s})?(?:R|N|K[tT]|B)\\.?(?:['’]s)?|[KQ]\\.?(?:['’]s)?)`;
+  const piece = `(?:(?:${file}${s})?P\\.?|(?:[KQ]\\.?(?:['’]s)?${s})?(?:R|N|K[tT]|B)\\.?|[KQ]\\.?)`;
+  return `${piece}${s}(?:to${s}(?:${file}|h(?:is|er)(?:${s}own)?(?:${s}(?:R|N|K[tT]|B)\\.?(?:['’]s)?)?)${s}(?:[1-8](?:st|nd|rd|th|d)?|sq(?:uare|\\.)?)(?![a-z\\d])|takes${s}${piece}(?![a-z\\d])(?:${s}(?:in${s}passing|en${s}pas(?:s(?:ant|\\.)?|\\b)))?|checks\\b)(?:\\.?${s}\\(?(?:(?:dis|dbl|double)\\.?${s})?(?:ch(?:eck)?|mate)\\b\\.?\\)?|${s}\\+)?`;
+};
+const LONG = new RegExp(`^${long('\\s')}\\.?$`, 'u');
+
 const RANKS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** The same dashes, crosses, spaces and "N" for the knight. */
 function plain(text: string, lang: OldLang): string {
-  const t = text.trim().replace(/[–—−]/g, '-').replace(/\s*[x×X]\s*/g, 'x');
-  return lang === 'es' ? t : t.replace(/\b(one|two|three|four|five|six|seven|eight)\b/gi, (w) => String(RANKS.indexOf(w.toLowerCase()) + 1)).replace(/K[tT](?![a-wyz])/g, 'N').replace(/\s*\(\s*/g, '(').replace(/\s*-\s*/g, '-').replace(/([KQRNB])\s+([1-8])/g, '$1$2').replace(/([KQ])\s+(?=[RNB](?:[-x(1-8P]|\s*P|$))/g, '$1').replace(/([KQRNB])\s+P/g, '$1P');
+  const t = text.trim().replace(/[–—−~]|--/g, '-').replace(/\s*[x×X]\s*/g, 'x');
+  if (lang === 'es') return t.replace(/\s*casilla\s*/, ' 1').replace(/([PTCADR])\s*-\s*(?=[1-8])/g, '$1').replace(/([PTCADR])\s+(?=[1-8])/g, '$1').replace(/([1-8])\s+(?=[TCADR])/g, '$1').replace(/(x[PTCAD])\s+(?=[TCADR](?:[DR])?\b)/, '$1');
+  if (LONG.test(t) && !/checks/.test(t)) return plain(t.replace(/\s*(?:in\s*passing|en\s*pas\S*)/, '').replace(/^([KQ])(\.?\s*to\s*)h(?:is|er)(?:\s*own)?\s*(?=R|N|K[tT]|B)/, '$1$2$1').replace(/h(?:is|er)(?:\s*own)?/, /(K[tT]|[KQRNB])\.?\s*to/.exec(t)?.[1] ?? '').replace(/\s*to\s*/, '-').replace(/\s*takes\s*/, 'x').replace(/['’]s\b/g, '').replace(/([1-8])(?:st|nd|rd|th|d)\b/, '$1').replace(/\bsq(?:uare)?\b/, '1').replace(/\(([^()]*(?:ch|mate)[^()]*)\)/, ' $1').replace(/([KQRNBPt1-8])\.(?!\s?p)/g, '$1').replace(/\s+/g, ' ').replace(/([KQ]) (?=(?:R|N|K[tT]|B|P)\b)/g, '$1').replace(/((?:R|N|K[tT]|B)) (?=P)/g, '$1').trim(), lang);
+  return t.replace(/\b(one|two|three|four|five|six|seven|eight)\b/gi, (w) => String(RANKS.indexOf(w.toLowerCase()) + 1)).replace(/K[tT](?![a-wyz])/g, 'N').replace(/\s*\(\s*/g, '(').replace(/\s*-\s*/g, '-').replace(/([KQRNB])\s+([1-8])/g, '$1$2').replace(/([KQ])\s+(?=[RNB](?:[-x(1-8P]|\s*P|$))/g, '$1').replace(/([KQRNB])\s+P/g, '$1P')
+    // Lasker writes "K-B", and others "K-B sq.", for the first rank.
+    .replace(/^((?:[KQ]?[RNB]|[KQ])(?:\([^)]*\))?-(?:[KQ]?[RNB]|[KQ]))(?:\s*sq\.?)?(?![1-8RNBKQP])/, '$1' + '1');
 }
 
 function read(text: string, lang: OldLang): Written | null {
@@ -104,6 +117,19 @@ function matching(w: Written, chess: Chess, lang: OldLang, sides?: Sides, legal 
 }
 
 const candidates = (text: string, chess: Chess, lang: OldLang, sides?: Sides): Move[] => {
+  const said = /^(?:castles?|enroca)\b(.*)/i.exec(text.trim());
+  if (said) {
+    const all = chess.moves({ verbose: true }).filter((m) => m.isKingsideCastle() || m.isQueensideCastle());
+    const side = /Q/.test(said[1]) ? 'q' : /K/.test(said[1]) ? 'k' : null;
+    // Without a side, the usual one if both can be done.
+    return side ? all.filter((m) => m.isQueensideCastle() === (side === 'q')) : all.filter((m) => m.isKingsideCastle()).concat(all).slice(0, 1);
+  }
+  // "Q. checks": the one move of that piece that does.
+  const checks = lang === 'en' && /^((?:[KQ]\.?\s*)?(?:R|N|K[tT]|B|Q|P))\.?\s*checks/.exec(text.trim());
+  if (checks) {
+    const name = checks[1].replace(/[.\s]/g, '').replace(/K[tT]/, 'N');
+    return matching({ piece: PIECES.en[name.slice(-1)], which: name.slice(0, -1) || undefined, check: true }, chess, lang, sides).filter((m) => /[+#]$/.test(m.san));
+  }
   const castling = CASTLING.exec(plain(text, lang));
   if (castling) return chess.moves({ verbose: true }).filter((m) => (castling[2] ? m.isQueensideCastle() : m.isKingsideCastle()));
   const w = read(text, lang);
@@ -207,12 +233,16 @@ export function toDescriptive(san: string, fen: string, lang: OldLang): string {
 }
 
 const SPACE = '[^\\S\\n]';
+/** "4. Castles KtxP", "(6) castles", "14. Castles Q side", "Castles (QR)". */
+const CASTLES = `(?:(?<![\\p{L}\\d])Castles|(?<=\\d(?:\\)|\\.|\\.{3}|…)${SPACE}?)castles)(?:${SPACE}?(?:on(?:${SPACE}the)?${SPACE})?\\(?[KQ]\\.?${SPACE}?(?:R\\.?)?\\)?(?:['’]?s)?(?![\\p{L}\\d])(?:${SPACE}?-?side)?)?(?![\\p{L}\\d])(?:${SPACE}?(?:ch\\b\\.?|\\+))?`;
 /** Finds the moves written in the old notation in a text: "3. C3AR", "P-K4", "T x C+", "PxP a. p.", and "Kt - B 3P - K 4", two cells of a table that lost what parted them. */
 export const oldMoves = (lang: OldLang) => {
   const loose = PATTERN[lang].replace(/\(\?<\w+>/g, '(?:').replace(/\\s([*?])/g, `${SPACE}$1`).replace('[x×X]', `${SPACE}?[x×X]${SPACE}?`);
-  if (lang === 'es') return new RegExp(`(?<![\\p{L}\\d(-])${loose}(?![\\p{L}\\d])`, 'gu');
-  const spaced = loose.replace('(?:-', `(?:${SPACE}?[-–—]${SPACE}?`).replaceAll(FILE.en, `(?:(?:[KQ]${SPACE}?)?(?:R|N|K[tT]|B)|[KQ])`).replaceAll('[KQ]?[RNB]', `(?:[KQ]${SPACE}?)?(?:R|N|K[tT]|B)`).replaceAll('?P|', `?${SPACE}?P|`).replaceAll('[1-8]', `${SPACE}?(?:[1-8]|(?:${RANKS.join('|')})\\b|(?:${RANKS.join('|')})(?=[KQRBNPO]))`)
+  if (lang === 'es') return new RegExp(`(?<![\\p{L}\\d(-])${loose.replaceAll(`[1-8]${FILE.es}`, `(?:${SPACE}?[-–—]${SPACE}?|${SPACE})?(?:[1-8]|${SPACE}?casilla)${SPACE}?${FILE.es}`)}(?![\\p{L}\\d])|(?<![\\p{L}\\d])Enroca(?![\\p{L}\\d])`, 'gu');
+  const spaced = loose.replace('(?:-', `(?:${SPACE}?(?:[-–—~]|--)${SPACE}?`).replaceAll(FILE.en, `(?:(?:[KQ]${SPACE}?)?(?:R|N|K[tT]|B)|[KQ])`).replaceAll('[KQ]?[RNB]', `(?:[KQ]${SPACE}?)?(?:R|N|K[tT]|B)`).replaceAll('?P|', `?${SPACE}?P|`).replaceAll('[1-8]', `${SPACE}?(?:[1-8]|(?:${RANKS.join('|')})\\b|(?:${RANKS.join('|')})(?=[KQRBNPO]))`)
     // "B × PKt - Q 4": what is taken ends where the next move begins.
     .replace(/\|Q\)(?=\(\?:)/, `|Q)(?!${SPACE}?[-–—x×X])`).replaceAll('(?:\\(', `(?:${SPACE}?\\(`);
-  return new RegExp(`(?<![\\p{L}\\d(-]|[\\p{L}\\d]-)${spaced}(?![a-z\\d])|(?<=(?:[1-8]|ch|[-–—] ?O|${RANKS.join('|')}|[x×X]${SPACE}?(?:(?:[KQ]${SPACE}?)?(?:(?:R|N|K[tT]|B)${SPACE}?)?P|R|N|K[tT]|B|Q)|\\((?:[KQ] ?)?[RNBKQt]* ?(?:[1-8]|${RANKS.join('|')})\\)))${spaced}(?![a-z\\d])`, 'gu');
+  const name = `(?:(?:[KQ]${SPACE}?)?(?:R|N|K[tT]|B)|[KQ])`;
+  const first = `(?<![\\p{L}\\d(-]|[\\p{L}\\d]-)${name}${SPACE}?(?:[-–—~]|--)${SPACE}?${name}(?!${SPACE}?(?:[1-8](?!\\d)|(?:${RANKS.join('|')})\\b|[-–—x×X])|\\p{L})(?:${SPACE}?sq\\b\\.?)?(?:${SPACE}?(?:ch\\b\\.?|\\+))?`;
+  return new RegExp(`(?<![\\p{L}\\d])${long(SPACE)}|(?<![\\p{L}\\d(-]|[\\p{L}\\d]-)${spaced}(?![a-z\\d])|(?<=(?:[1-8]|ch|[-–—] ?O|${RANKS.join('|')}|[x×X]${SPACE}?(?:(?:[KQ]${SPACE}?)?(?:(?:R|N|K[tT]|B)${SPACE}?)?P|R|N|K[tT]|B|Q)|\\((?:[KQ] ?)?[RNBKQt]* ?(?:[1-8]|${RANKS.join('|')})\\)))${spaced}(?![a-z\\d])|${first}|${CASTLES}`, 'gu');
 };

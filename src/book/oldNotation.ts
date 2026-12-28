@@ -14,7 +14,7 @@ import { pictureOf, placeOf } from './diagrams'
 
 /** The moves of a book in the old notation ("P-K4", "P4R"), by page, with the modern ones. No pages: the book does not use it. */
 export interface Old { version: number; pages: Record<string, OldMove[]>; told: number; left: number }
-export const VERSION = 2
+export const VERSION = 7
 
 const PIECES: Record<string, string> = { '♔': 'K', '♕': 'Q', '♖': 'R', '♗': 'B', '♘': 'N' }
 function after(fen: string | undefined, figurine: string): string | undefined {
@@ -88,7 +88,10 @@ export async function readOld(book: Epub, progress: (part: number) => void, sign
       // Read from an old print, it can have a piece wrong: only a line that can be played from it counts.
       return [{ at: p.from + at, fen: position, sure: !!said || read!.sure > 0.9 }]
     }))
-    const { changes, left } = await help.convert(whole, lang, { positions: found.flat() })
+    const positions = found.flat()
+    let { changes, left } = await help.convert(whole, lang, { positions })
+    // A scanned book has each page in one paragraph: its games are looked for inside the text.
+    if (changes.length * 3 < left.length) { const again = await help.convert(whole, lang, { positions, unbroken: true }); if (again.changes.length > changes.length) ({ changes, left } = again) }
     progress(1)
     const out: Old = { version: VERSION, pages: {}, told: changes.length, left: left.length }
     for (const c of changes) {

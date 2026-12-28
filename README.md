@@ -63,6 +63,8 @@ BOOKS=/tmp/books npx vitest run tests/books.test.ts
 
 ## Limits
 
+- In a scanned book the old notation is followed only in part: a move that the scanner misread stays as printed. In scans of 1846 to 1910, between a quarter and four in ten of the moves were told; in clean editions, more than eight in ten. The Blue Book of Chess prints 85 games also in the modern notation: the 4,208 moves of the 78 games that could be compared whole are the same.
+
 - EPUB only. Convert other formats with calibre first.
 - No page lists or audio books (SMIL).
 - A diagram drawn with unusual pieces can be misread: "Set up position" corrects it.

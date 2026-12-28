@@ -1,6 +1,8 @@
+import { useContext } from 'react'
 import { keepLang, lang, LANGS, t } from '../i18n'
 import { OLD_STYLES } from '../chess/notation'
 import { FIRST_CUSTOM, fontOf, SKINS, type Mode, type Palette, type Skin } from '../chess/looks'
+import { OldBook } from './oldBook'
 import { MODES, type Change, type Options } from './useOptions'
 
 /** The looks, each with a sample of its board. */
@@ -35,6 +37,15 @@ export function OwnLook({ options, mode, onChange }: { options: Options; mode: M
 /** A book in the old notation, as printed or in the modern one. */
 export function OldToggle({ options, onChange }: { options: Options; onChange: Change }) {
   return <label className="old">{t.oldNotation} <select value={options.old} onChange={(e) => onChange({ old: e.target.value as Options['old'] })}>{OLD_STYLES.map((o) => <option key={o} value={o}>{t.oldStyles[o]}</option>)}</select></label>
+}
+
+/** Inside an open book: all of it goes to the modern notation, or back to what is printed. */
+export function ConvertOld({ options, onChange }: { options: Options; onChange: Change }) {
+  const book = useContext(OldBook)
+  if (!book?.skipped && !book?.told) return null
+  if (book.skipped) return <p className="old"><button type="button" onClick={() => { onChange({ old: 'modern' }); book.convert() }}>{t.oldConvert}</button></p>
+  const modern = options.old === 'modern'
+  return <p className="old"><button type="button" aria-pressed={modern} onClick={() => onChange({ old: modern ? 'printed' : 'modern' })}>{modern ? t.oldBack : t.oldConvert}</button> <small>{t.oldCount(book.told, book.left)}</small></p>
 }
 
 /** By day, by night, or as the device is. */
