@@ -1,7 +1,9 @@
 :root { --felt: #22443b; --ink: #16231e; --page: #fafcfa; --soft: #e3ebe5; --edge: #b9c8bf; --dark: #6f9583; --light: #e6ede4; --brass: #9a6b16; --now: #f6c945; --ui: 'Avenir Next', 'Segoe UI', 'Noto Sans', sans-serif; --book: Charter, 'Bitstream Charter', 'Iowan Old Style', Cambria, serif; color-scheme: light; }
 :root[data-mode='dark'] { --ink: #e2ebe5; --page: #14201b; --soft: #21332b; --edge: #3f5b4f; --brass: #dcae55; color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--ui); }
+/* Nine tenths of the usual size, as the text of the books. */
+html { font-size: 90%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 var(--ui); }
 button, select { font: inherit; color: inherit; background: var(--soft); border: 1px solid var(--edge); border-radius: 6px; padding: 0.4em 0.75em; min-height: 40px; cursor: pointer; }
 button:hover:not(:disabled) { border-color: currentColor; }
 button:disabled { opacity: 0.45; cursor: default; }
