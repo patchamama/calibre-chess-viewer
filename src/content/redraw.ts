@@ -15,7 +15,7 @@ import wQ from '../chess/pieces/wQ.svg'
 import wR from '../chess/pieces/wR.svg'
 import type { Box } from './findBoards'
 
-const DRAWINGS: Record<string, string> = { b: bB, k: bK, n: bN, p: bP, q: bQ, r: bR, B: wB, K: wK, N: wN, P: wP, Q: wQ, R: wR }
+export const DRAWINGS: Record<string, string> = { b: bB, k: bK, n: bN, p: bP, q: bQ, r: bR, B: wB, K: wK, N: wN, P: wP, Q: wQ, R: wR }
 
 /** A board of a picture whose position is known. */
 export interface Known { box: Box; fen: string; turned: boolean; /** Who is to move is written, or comes from the game. */ sureTurn: boolean; numbered: boolean; legal: boolean }

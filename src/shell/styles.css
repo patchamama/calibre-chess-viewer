@@ -86,6 +86,15 @@ button:disabled { opacity: 0.45; cursor: default; }
 .engine label { font-weight: 600; margin-right: 0.75rem; }
 .engine ol { list-style: none; margin: 0.35rem 0 0; padding: 0; }
 .engine li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.step { all: unset; cursor: pointer; border-radius: 3px; padding: 0 0.1em; }
+.step:hover { background: var(--soft); }
+.step:focus-visible { outline: 3px solid var(--now); }
+.top { display: flex; gap: 0.5rem; }
+.top select { flex: 1; min-width: 0; }
+.picks { max-height: 32vh; overflow: auto; }
+.settings input[type='password'], .settings input[type='text'], .settings input[type='url'], .settings textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 0.45rem 0.6rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
+.settings a { color: inherit; }
+.minis { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
 .engine li b { display: inline-block; min-width: 3.4em; }
 .moves { border-top: 1px solid var(--edge); padding-top: 0.5rem; font: 1rem/1.75 var(--book); flex: 1 1 120px; min-height: 120px; overflow: auto; }
 .moves button { all: unset; cursor: pointer; padding: 0 0.15em; border-radius: 3px; font-weight: 600; }
@@ -158,3 +167,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   .divider::after { width: 44px; height: 4px; }
   .panel { border-top: 0; }
 }
+.minis fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.minis .with { display: flex; align-items: center; gap: 0.6rem; }
+.minis .seen { background: #77736c; border-radius: 6px; line-height: 0; overflow: hidden; }
+@media (max-width: 460px) { .minis { grid-template-columns: 1fr; } .minis .seen { justify-self: center; } }

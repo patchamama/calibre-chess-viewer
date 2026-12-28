@@ -1,3 +1,4 @@
+import type { Mini } from './mini'
 import type { RecognizedGame } from './shared'
 
 /** What the frame of the text and the board tell each other (window messages; the page of calibre between them passes them on). */
@@ -14,6 +15,8 @@ export type FromText =
   /** The ChessReader entry of calibre's settings was pressed. */
   | { chessViewer: 'options' }
   | { chessViewer: 'closed' }
+  /** The games of the page as PGN with the comments of the text. */
+  | { chessViewer: 'pgn'; games: { name: string; pgn: string }[] }
 
 /** How the diagrams of the book are drawn. */
 export interface DiagramStyle { redraw: boolean; light: string; dark: string; caption: boolean; bar: boolean }
@@ -23,7 +26,8 @@ export interface Opinion { fen: string; score: string; share: number; lines: { s
 export type ToText =
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
-  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; /** The look of the text, or null for that of calibre. */ skin: string | null; words: { white: string; black: string; maybe: string; also: string } }
+  | { chessViewer: 'settings'; board: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: string | null; words: { white: string; black: string; maybe: string; also: string } }
   | { chessViewer: 'opinion'; opinion: Opinion }
   /** A key pressed on the board that is for the text. */
   | { chessViewer: 'key'; key: string }
+  | { chessViewer: 'pgn'; book: string }

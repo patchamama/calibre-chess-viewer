@@ -12,6 +12,9 @@ The book stays in the browser. Nothing is uploaded.
 - **Reads the diagrams**, even when they are only a picture: it goes to that move of the game, or sets up the position with the side to move that the text says.
 - **Draws the diagrams of the book again**, if you ask for it ("Diagrams of the book"): your colours, the evaluation of Stockfish and the best moves under each one, and an evaluation bar beside it. A diagram that could not be read for sure stays as printed, and the board says how many. The book itself does not change.
 - **Goes through the moves with ← and →** when the screen has moves and the board is open; at the end of the screen the page turns. Page Up and Page Down always turn it, and so do the arrows with the board hidden.
+- **Shows a small board over each move**, of the text and of the engine lines: the last move, a light for the side to move and the captured pieces. The pointer on a move or a long press opens it; colours, size and contents are in the settings.
+- **Writes the games as PGN**, with their variations and the words of the book as comments: to copy, to save, or to a new private study of your Lichess account.
+- **Changes its look**: classic, sketch, and the styles of Windows 95, Lichess and Chess.com, for the page, the board and the text. The language and the look are chosen on the first page.
 - **Studies the position** with Stockfish 18 in the browser: evaluation bar, best lines and arrows.
 
 ## Run it

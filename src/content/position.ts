@@ -42,8 +42,24 @@ export function fenOfDiagram(squares: string[], turn: 'w' | 'b' | null): string 
 }
 
 const PLAYERS = /^[^.!?]*?\p{Lu}[\p{L}.'’]+[^.!?]*?\s(?:[-–—]|vs?\.?|contra|gegen|against)\s*[^.!?\d]*?\p{Lu}\p{L}+/u
+/** "Blancas: Anderssen / Negras: Dufresne / Berlín, 1852", each in its line, near the game. */
+export function playersIn(before: string): { white: string; black: string; place?: string; year?: string } | null {
+  const lines = before.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(-14)
+  const side = (l: string | undefined, name: string) => new RegExp(`^(?:${name})\\s*:\\s*(\\p{Lu}[^:]{1,50}?)\\.?$`, 'iu').exec(l ?? '')?.[1]
+  for (let i = lines.length - 2; i >= 0; i--) {
+    const white = side(lines[i], 'Blancas|White|Weiß|Weiss')
+    const black = side(lines[i + 1], 'Negras|Black|Schwarz')
+    if (!white || !black) continue
+    const [, place, year] = /^(\p{Lu}[^,\d]{1,50}),?\s+(1[5-9]\d\d|20\d\d)\.?$/u.exec(lines[i + 2] ?? '') ?? []
+    return { white, black, place, year }
+  }
+  return null
+}
+
 /** What a game is called: the line with its players just before it, else a short line that may be its title. */
 export function nameOf(before: string): string {
+  const pair = playersIn(before)
+  if (pair) return `${pair.white} – ${pair.black}${pair.year ? `, ${pair.year}` : ''}`
   const lines = before.split('\n').map((l) => l.replace(/[♔♕♖♗♘♙♚♛♜♝♞♟]/gu, '').replace(/\s+/g, ' ').trim()).filter((l) => /\p{L}/u.test(l)).slice(-4)
   const short = (l: string) => l.length <= 90
   const players = lines.findLast((l) => short(l) && PLAYERS.test(l) && !/[a-h][1-8]/.test(l))

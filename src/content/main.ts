@@ -1,11 +1,13 @@
 import { extractProseText, piecesByTextNode, planMoveTargets, type MoveTarget } from '../chess/proseText'
 import type { FromText, Opinion, ToText } from '../chess/protocol'
-import { DIAGRAM_MARK, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
+import { watchMoves } from '../chess/mini'
+import { pgnOf } from '../chess/pgnOut'
+import { DIAGRAM_MARK, parseGameHeader, recognizeGames, unanchoredMoves, type RecognizedGame } from '../chess/shared'
 import { fenAt } from '../chess/tree'
 import { boardsIn, type Box } from './findBoards'
 import { knownOf, look, type Seen } from './look'
-import { nameOf } from './position'
-import { layout, redraw } from './redraw'
+import { nameOf, playersIn } from './position'
+import { DRAWINGS, layout, redraw } from './redraw'
 import { TEXT_SKINS } from './skins'
 import { stepTo } from './steps'
 
@@ -19,7 +21,7 @@ const say = (message: FromText) => window.parent.postMessage(message, '*')
 const STYLE = `a.cv-move{color:inherit;text-decoration:none;cursor:pointer;border-radius:3px;box-shadow:inset 0 -.12em color-mix(in srgb,#2e8b6f 55%,transparent)}
 a.cv-move:hover{background:color-mix(in srgb,#2e8b6f 22%,transparent)}a.cv-move.cv-line{box-shadow:inset 0 -.12em color-mix(in srgb,#b0812b 55%,transparent)}
 a.cv-move.cv-loose{box-shadow:none;border-bottom:1px dotted currentColor}a.cv-move.cv-now{background:#f6c945!important;color:#1a1a1a!important}
-a.cv-diagram{cursor:pointer}a.cv-diagram img:hover,a.cv-diagram image:hover{outline:3px solid #2e8b6f;outline-offset:2px}`
+a.cv-move{-webkit-touch-callout:none}a.cv-diagram{cursor:pointer}a.cv-diagram img:hover,a.cv-diagram image:hover{outline:3px solid #2e8b6f;outline-offset:2px}`
 
 let marks: HTMLElement[] = []
 let games: RecognizedGame[] = []
@@ -185,12 +187,11 @@ function read() {
     }
   }, { rootMargin: '100%' })
   pictures.forEach((image) => watch.observe(image))
-  const named = (g: RecognizedGame) => nameOf(text.slice(0, g.charStart).replaceAll(DIAGRAM_MARK, ''))
   const style = document.createElement('style')
   style.textContent = STYLE
   document.head.appendChild(style)
   wear()
-  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => named(g)) })
+  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))) })
 }
 
 function mark(key: string) {
@@ -209,6 +210,7 @@ window.addEventListener('message', (event) => {
     wear()
     if (before !== JSON.stringify(message.diagrams)) { pictured.forEach((p) => void dress(p)); report() }
   }
+  if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
   if (message.chessViewer === 'key') document.dispatchEvent(new KeyboardEvent('keydown', { key: message.key, code: message.key, bubbles: true, cancelable: true }))
   if (message.chessViewer === 'opinion') {
     opinions.set(message.opinion.fen, message.opinion)
@@ -236,5 +238,26 @@ window.addEventListener('keydown', (e) => {
 }, true)
 
 // calibre builds each page in this same document and says so with this event.
+watchMoves(document, 'a.cv-move[data-cv]', (a) => {
+  const at = a.dataset.cv!.indexOf(':')
+  const n = games[Number(a.dataset.cv!.slice(0, at))]?.tree.nodes.get(a.dataset.cv!.slice(at + 1))
+  return n?.fen ? n : null
+}, (letter) => DRAWINGS[letter], () => settings)
+
+/** The text before the first move of a game: a game may begin at its heading. */
+function beforeOf(g: RecognizedGame): string {
+  const first = Math.min(...[...g.tree.nodes.values()].flatMap((n) => (n.san && n.charStart !== undefined ? [n.charStart] : [])))
+  return text.slice(0, Number.isFinite(first) ? first : g.charStart).replace(/\d+\s*[.…]*\s*$/, '').replaceAll(DIAGRAM_MARK, '')
+}
+/** Every game of the page as PGN. */
+const pgns = (book: string) => games.map((g, i) => {
+  const before = beforeOf(g)
+  const name = nameOf(before)
+  const h = parseGameHeader(before.split('\n').slice(-7))
+  const ours = h && (h.white || h.event) ? h : null
+  const pair = playersIn(before)
+  return { name, pgn: pgnOf(g.tree, text, { name, book, white: pair?.white ?? ours?.white, black: pair?.black ?? ours?.black, event: ours?.event, site: pair?.place ?? ours?.place, date: pair?.year ? `${pair.year}.??.??` : ours?.date?.replaceAll('-', '.') ?? (ours?.year ? `${ours.year}.??.??` : undefined) }, games[i + 1]?.charStart) }
+})
+
 let waiting = 0
 document.addEventListener('DOMContentLoaded', () => { window.clearTimeout(waiting); waiting = window.setTimeout(read, 60) })

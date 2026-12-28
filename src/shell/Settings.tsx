@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { t } from '../i18n'
+import { MiniOptions } from './MiniOptions'
 import { Language, Skins } from './Choose'
 import { DiagramOptions, Pairs } from './DiagramOptions'
 import type { Diagrams } from './useDiagrams'
@@ -37,6 +38,7 @@ export function Settings({ options, onChange, diagrams, onClose, children }: Pro
         <label>{t.depthOf} <select value={options.depth} onChange={(e) => onChange({ depth: Number(e.target.value) })}>{DEPTHS.map((d) => <option key={d}>{d}</option>)}</select></label>
         {check('floating', t.floating)}
       </section>
+      <MiniOptions mini={options.mini} onChange={(mini) => onChange({ mini })} />
       {diagrams && <section><h3>{t.diagrams}</h3><DiagramOptions {...diagrams} /></section>}
       {children}
     </dialog>

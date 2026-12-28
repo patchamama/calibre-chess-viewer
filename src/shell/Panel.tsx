@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Chess } from 'chess.js'
 import { Board, pieceUrl, type Arrow, type Move } from '../chess/Board'
 import type { FromText } from '../chess/protocol'
-import { sanLine } from '../chess/san'
+import { watchMoves } from '../chess/mini'
+import { stepsOf } from '../chess/san'
 import { capturedOf, castlingOf, type Castling } from '../chess/state'
 import type { RecognizedGame } from '../chess/shared'
 import { childrenOf, fenAt, listOf, nextOf, previousOf, START, type Item } from '../chess/tree'
@@ -31,6 +32,7 @@ interface Props {
   options: Options
   onOptions: Change
   onSettings: () => void
+  onGames: (first: number) => void
   onShow: (game: number, node: string | null) => void
   onHide: () => void
 }
@@ -41,7 +43,7 @@ function squaresOfMove(before: string, san: string | undefined): { from: string;
   try { const m = new Chess(before).move(san); return { from: m.from, to: m.to } } catch { return null }
 }
 
-export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, onShow, onHide }: Props) {
+export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, onGames, onShow, onHide }: Props) {
   const [place, setPlace] = useState<Place>(NOWHERE)
   const [flipped, setFlipped] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -128,6 +130,11 @@ export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, 
     return () => window.removeEventListener('keydown', press)
   }, [])
 
+  // The small boards over the moves of the engine and of the list.
+  const small = useRef({ mini: options.mini, turned: flipped })
+  useEffect(() => { small.current = { mini: options.mini, turned: flipped } })
+  useEffect(() => watchMoves(document, '[data-fen]', (e) => ({ fen: e.dataset.fen!, from: e.dataset.from, to: e.dataset.to }), pieceUrl, () => small.current), [])
+
   const { evaluation, error } = useEngine(fen, engine && !setting && (options.bar || options.best), 3, options.depth)
   const best = evaluation?.lines[0]
   const score = best ? whiteScore(best, fen) : null
@@ -162,6 +169,7 @@ export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, 
           <option value="" disabled>{page && !page.games.length ? t.noGames : t.pressMove}</option>
           {page?.games.map((g, i) => <option key={i} value={i}>{page.labels[i] || `${t.game} ${i + 1}`}</option>)}
         </select>
+        {!!page?.games.length && <button type="button" onClick={() => onGames(onPage ? place.index : 0)} title={t.pgnTitle}>PGN</button>}
       </div>
       {side(flipped)}
       <div className={options.bar ? 'play' : 'play bare'}>
@@ -189,7 +197,7 @@ export function Panel({ page, chosen, diagrams, options, onOptions, onSettings, 
       <section className="engine">
         <label><input type="checkbox" checked={engine} onChange={(e) => { setEngine(e.target.checked); localStorage.setItem('engine', e.target.checked ? 'on' : 'off') }} /> {t.engine}</label>
         {engine && best && <span>Stockfish 18, {t.depth} {best.depth}</span>}
-        {engine && (error ? <p role="alert">{error}</p> : !options.best ? null : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> {sanLine(fen, l.pv)}</li>)}</ol> : <p>{t.thinking}</p>)}
+        {engine && (error ? <p role="alert">{error}</p> : !options.best ? null : evaluation ? <ol>{evaluation.lines.map((l) => <li key={l.idx}><b>{whiteScore(l, fen).text}</b> <Line fen={fen} pv={l.pv} onPlay={(moves) => { setPlaying(false); setPlace({ ...place, mine: [...mine, ...moves] }) }} /></li>)}</ol> : <p>{t.thinking}</p>)}
       </section>
       <details className="redraw"><summary>{t.diagrams}</summary><DiagramOptions {...diagrams} /><p>{t.keys}</p></details>
       {list.length > 0 && <div className="moves"><Moves items={list} now={mine.length ? null : node} onGo={go} /></div>}
@@ -248,10 +256,16 @@ function Side({ white, options, lost, ahead, castling }: { white: boolean; optio
 
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
 
+/** An engine line; each move of it can be pressed to go there. */
+function Line({ fen, pv, onPlay }: { fen: string; pv: string[]; onPlay: (moves: Move[]) => void }) {
+  const steps = stepsOf(fen, pv)
+  return steps.map((s, i) => <span key={i}><button type="button" className="step" data-fen={s.fen} data-from={s.from} data-to={s.to} onClick={() => onPlay(steps.slice(0, i + 1))}>{s.text}</button> </span>)
+}
+
 function Moves({ items, now, onGo }: { items: Item[]; now: string | null; onGo: (id: string) => void }) {
   return items.map((item, i) => item.kind === 'line'
     ? <span key={i} className="line">(<Moves items={item.items} now={now} onGo={onGo} />) </span>
-    : <span key={item.node.id}><button type="button" aria-current={item.node.id === now || undefined} ref={item.node.id === now ? intoView : undefined} onClick={() => onGo(item.node.id)}>{item.number}{item.node.san}</button> </span>)
+    : <span key={item.node.id}><button type="button" data-fen={item.node.fen} data-from={item.node.from} data-to={item.node.to} aria-current={item.node.id === now || undefined} ref={item.node.id === now ? intoView : undefined} onClick={() => onGo(item.node.id)}>{item.number}{item.node.san}</button> </span>)
 }
 /** Scrolls only the list of moves, never the page around it. */
 function intoView(e: HTMLElement | null) {

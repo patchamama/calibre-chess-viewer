@@ -60,3 +60,13 @@ describe('the name of a game', () => {
     expect(nameOf('We saw 12. Nf3 – Bg4 here and it was good.\n')).toBe('')
   })
 })
+
+describe('the players of a game', () => {
+  it('are read from lines of their own, with the place and the year', async () => {
+    const { nameOf, playersIn } = await import('../src/content/position')
+    const before = 'Some text.\nBlancas: Anderssen\nNegras: Dufresne\nBerlín, 1852\n«La Siempreviva»\nThe position comes from an opening that was popular, after:'
+    expect(playersIn(before)).toEqual({ white: 'Anderssen', black: 'Dufresne', place: 'Berlín', year: '1852' })
+    expect(nameOf(before)).toBe('Anderssen – Dufresne, 1852')
+    expect(playersIn('White: a move\nBlack wins.')).toBeNull()
+  })
+})

@@ -1,3 +1,4 @@
+import { FIRST_MINI, miniFrom, type Mini } from '../chess/mini'
 import { useCallback, useEffect, useState } from 'react'
 
 export const SKINS = ['classic', 'sketch', 'win95', 'lichess', 'chesscom'] as const
@@ -22,8 +23,10 @@ export interface Options {
   split: number
   floating: boolean
   place: { x: number; y: number; width: number; height: number }
+  /** The small boards over the moves. */
+  mini: Mini
 }
-export const FIRST: Options = { skin: 'classic', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 } }
+export const FIRST: Options = { skin: 'classic', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -37,6 +40,7 @@ export function optionsFrom(kept: string | null): Options {
   for (const key of ['light', 'dark'] as const) if (/^#[0-9a-f]{6}$/i.test(String(said[key]))) out[key] = said[key]!
   if (SKINS.includes(said.skin as Skin)) out.skin = said.skin!
   if (DEPTHS.includes(said.depth as number)) out.depth = said.depth!
+  out.mini = miniFrom(said.mini)
   out.split = within(said.split, 0.2, 0.75, FIRST.split)
   const p = said.place
   out.place = { x: within(p?.x, 0, 10000, FIRST.place.x), y: within(p?.y, 0, 10000, FIRST.place.y), width: within(p?.width, 260, 1200, FIRST.place.width), height: within(p?.height, 240, 1600, FIRST.place.height) }
