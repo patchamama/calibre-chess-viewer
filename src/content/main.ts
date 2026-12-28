@@ -10,6 +10,8 @@ import { knownOf, look, type Seen } from './look'
 import { nameOf, playersIn } from './position'
 import { DRAWINGS, layout, redraw } from './redraw'
 import { textSkin } from './skins'
+import { languageOf, type Term } from '../chess/terms'
+import { markTerms, TERMS_STYLE, unmark, watchTerms } from './terms'
 import { stepTo } from './steps'
 
 /**
@@ -45,6 +47,7 @@ let text = ''
 let now: string | null = null
 let settings: Extract<ToText, { chessViewer: 'settings' }> | null = null
 const opinions = new Map<string, Opinion>()
+let terms: { list: Term[]; words: { more: string; close: string } } = { list: [], words: { more: '', close: '' } }
 
 interface Pictured { image: HTMLImageElement; at: number; boards: Box[]; /** Where the boards are now, which changes when it is drawn again. */ places: Box[]; seen: (Seen | null)[]; original: { src: string; style: string | null; width: number; height: number; copy: HTMLCanvasElement } | null; turn: number; url: string | null; left: number; done: number }
 let pictured: Pictured[] = []
@@ -175,6 +178,8 @@ const skinStyle = document.createElement('style')
 function wear() {
   skinStyle.textContent = settings?.skin ? textSkin(settings.skin, settings.mode, settings.custom).css : ''
   if (settings) skinStyle.textContent += notationCss(settings.lines, settings.main, settings.marks)
+  if (settings?.mode === 'dark' && settings.skin) document.documentElement.dataset.cvNight = ''
+  else delete document.documentElement.dataset.cvNight
   if (!skinStyle.isConnected) document.head.appendChild(skinStyle)
 }
 
@@ -221,6 +226,7 @@ function read() {
   olds = spans.map((s) => { const a = s.querySelector<HTMLElement>('a.cv-move') ?? s; return { a, words: a.textContent ?? '', san: s.dataset.san! } })
   printed = printed.filter(({ a }) => !a.closest('[data-san]'))
   write()
+  if (terms.list.length) markTerms(root, terms.list)
   performance.mark('cv-paint')
   // Pictures are looked at when the reader comes near them: a page can have hundreds.
   const watch = new IntersectionObserver((entries) => {
@@ -247,10 +253,10 @@ function read() {
   }, { rootMargin: '100%' })
   pictures.forEach((image) => { image.addEventListener('error', () => free(image), { once: true }); watch.observe(image) })
   const style = document.createElement('style')
-  style.textContent = STYLE
+  style.textContent = STYLE + TERMS_STYLE
   document.head.appendChild(style)
   wear()
-  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))), old: olds.length })
+  say({ chessViewer: 'games', page: String(Date.now()), games: games.map((g) => ({ ...g, source: '' })), labels: games.map((g) => nameOf(beforeOf(g))), old: olds.length, language: languageOf(text) })
 }
 
 function mark(key: string) {
@@ -314,6 +320,11 @@ window.addEventListener('message', (event) => {
     if (before !== JSON.stringify([message.diagrams, message.letters, message.look, message.skin, message.mode])) { pictured.forEach((p) => void dress(p)); report() }
   }
   if (message.chessViewer === 'pgn') say({ chessViewer: 'pgn', games: pgns(message.book) })
+  if (message.chessViewer === 'terms') {
+    const same = JSON.stringify(terms.list) === JSON.stringify(message.terms)
+    terms = { list: message.terms, words: message.words }
+    if (!same && document.body) { if (terms.list.length) markTerms(document.body, terms.list); else unmark(document.body) }
+  }
   if (message.chessViewer === 'key') press(message.key)
   if (message.chessViewer === 'opinion') {
     opinions.set(message.opinion.fen, message.opinion)
@@ -349,6 +360,8 @@ watchMoves(document, 'a.cv-move[data-cv]', (a) => {
   const n = games[Number(a.dataset.cv!.slice(0, at))]?.tree.nodes.get(a.dataset.cv!.slice(at + 1))
   return n?.fen ? n : null
 }, (letter) => DRAWINGS[letter], () => settings)
+
+watchTerms((id) => terms.list.find((x) => x.id === id), () => terms.words, (id) => say({ chessViewer: 'term', id }))
 
 /** The text before the first move of a game: a game may begin at its heading. */
 function beforeOf(g: RecognizedGame): string {

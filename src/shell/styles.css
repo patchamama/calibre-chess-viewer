@@ -266,3 +266,43 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .acts .link-of a { display: grid; place-items: center; text-align: center; border: 1px solid var(--edge); background: var(--soft); color: inherit; text-decoration: none; }
 @media (max-width: 460px) { .shelf .cards { grid-template-columns: 1fr 1fr; gap: 1.4rem 0.9rem; } }
 @media (prefers-reduced-motion: reduce) { .jacket { transition: none; } .cards > li:hover .jacket { transform: none; } }
+
+/* The dictionary */
+.dictionary { width: min(980px, 96vw); height: min(760px, 92dvh); max-height: none; overflow: hidden; }
+.dictionary[open] { display: flex; flex-direction: column; }
+.dictionary > header { gap: 0.5rem; }
+.dictionary select, .dictionary input[type='search'] { font: inherit; font-size: 0.92rem; padding: 0.4rem 0.55rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); box-sizing: border-box; }
+.dictionary .pages { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); }
+.dictionary nav { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.8rem 0 0 0.9rem; border-right: 1px solid var(--edge); min-height: 0; }
+.dictionary nav input, .dictionary nav select { margin-right: 0.8rem; width: auto; }
+.dictionary nav ul { list-style: none; margin: 0; padding: 0 0.5rem 1rem 0; overflow: auto; flex: 1; min-height: 0; }
+.dictionary nav h3 { font: 600 0.88rem var(--ui); margin: 0.9rem 0 0.25rem; opacity: 0.75; }
+.dictionary nav li button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 0.3rem 0.55rem; border-radius: 6px; cursor: pointer; line-height: 1.3; }
+.dictionary nav li button:hover { background: var(--soft); }
+.dictionary nav li button[aria-current] { background: var(--soft); font-weight: 600; box-shadow: inset 3px 0 var(--felt); }
+.dictionary nav li button:focus-visible { outline: 3px solid var(--now); outline-offset: -3px; }
+.dictionary .entry { overflow: auto; padding: 1.1rem 1.4rem 1.6rem; }
+.dictionary .entry h3 { font: 600 1.45rem/1.2 var(--ui); margin: 0 0 0.2rem; }
+.dictionary .entry p { font-size: 1rem; margin: 0.55rem 0; max-width: 68ch; }
+.dictionary .also { opacity: 0.75; }
+.dictionary .to-list { display: none; margin-bottom: 0.8rem; }
+.dictionary .study { max-width: 380px; margin-top: 1rem; }
+.dictionary .study .controls { margin: 0.6rem 0; align-items: center; }
+.dictionary .controls a { padding: 0.4rem 0.6rem; }
+.dictionary .line button { all: unset; cursor: pointer; font-weight: 600; padding: 0 0.12em; border-radius: 3px; }
+.dictionary .line button:hover { background: var(--soft); }
+.dictionary .line button[aria-current] { background: var(--now); color: #1a1a1a; }
+.dictionary .line button:focus-visible { outline: 3px solid var(--now); }
+.dictionary .line.tried { font-style: italic; }
+.dictionary .line .plain { text-decoration: underline; font-style: normal; font-weight: 400; }
+.dictionary .wide { overflow-x: auto; }
+.dictionary table { border-collapse: collapse; font-size: 0.93rem; margin: 0.6rem 0; }
+.dictionary th, .dictionary td { text-align: left; padding: 0.3rem 0.7rem 0.3rem 0; border-bottom: 1px solid var(--edge); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .dictionary { width: 100vw; max-width: 100vw; height: 100dvh; border-radius: 0; border: 0; margin: 0; }
+  .dictionary .pages { grid-template-columns: 1fr; }
+  .dictionary nav { border: 0; }
+  .dictionary .pages.one nav, .dictionary .pages:not(.one) .entry { display: none; }
+  .dictionary .to-list { display: inline-block; }
+}
+.dictionary h2:focus { outline: 0; }

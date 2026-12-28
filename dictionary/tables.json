@@ -1,0 +1,1435 @@
+{
+ "titles": [
+  [
+   "1886",
+   "New York, St. Louis, New Orleans",
+   "Wilhelm Steinitz",
+   "12½–7½",
+   "Johannes Zukertort",
+   "",
+   ""
+  ],
+  [
+   "1889",
+   "Havana",
+   "Wilhelm Steinitz",
+   "10½–6½",
+   "Mikhail Chigorin",
+   "",
+   ""
+  ],
+  [
+   "1890–1891",
+   "New York",
+   "Wilhelm Steinitz",
+   "10½–8½",
+   "Isidor Gunsberg",
+   "",
+   ""
+  ],
+  [
+   "1892",
+   "Havana",
+   "Wilhelm Steinitz",
+   "10–10 (2½–½)",
+   "Mikhail Chigorin",
+   "",
+   ""
+  ],
+  [
+   "1894",
+   "New York, Philadelphia, Montreal",
+   "Emanuel Lasker",
+   "12–7",
+   "Wilhelm Steinitz",
+   "",
+   ""
+  ],
+  [
+   "1896–1897",
+   "Moscow",
+   "Emanuel Lasker",
+   "12½–4½",
+   "Wilhelm Steinitz",
+   "",
+   ""
+  ],
+  [
+   "1907",
+   "8 cities of the United States",
+   "Emanuel Lasker",
+   "11½–3½",
+   "Frank Marshall",
+   "",
+   ""
+  ],
+  [
+   "1908",
+   "Düsseldorf, Munich",
+   "Emanuel Lasker",
+   "10½–5½",
+   "Siegbert Tarrasch",
+   "",
+   ""
+  ],
+  [
+   "1910",
+   "Vienna, Berlin",
+   "Emanuel Lasker",
+   "5–5",
+   "Carl Schlechter",
+   "",
+   ""
+  ],
+  [
+   "1910 (2)",
+   "Berlin",
+   "Emanuel Lasker",
+   "9½–1½",
+   "Dawid Janowski",
+   "",
+   ""
+  ],
+  [
+   "1921",
+   "Havana",
+   "José Raúl Capablanca",
+   "9–5",
+   "Emanuel Lasker",
+   "",
+   ""
+  ],
+  [
+   "1927",
+   "Buenos Aires",
+   "Alexander Alekhine",
+   "18½–15½",
+   "José Raúl Capablanca",
+   "",
+   ""
+  ],
+  [
+   "1929",
+   "Germany and the Netherlands",
+   "Alexander Alekhine",
+   "15½–9½",
+   "Efim Bogoljubow",
+   "",
+   ""
+  ],
+  [
+   "1934",
+   "12 cities of Germany",
+   "Alexander Alekhine",
+   "15½–10½",
+   "Efim Bogoljubow",
+   "",
+   ""
+  ],
+  [
+   "1935",
+   "12 cities of the Netherlands",
+   "Max Euwe",
+   "15½–14½",
+   "Alexander Alekhine",
+   "",
+   ""
+  ],
+  [
+   "1937",
+   "9 cities of the Netherlands",
+   "Alexander Alekhine",
+   "15½–9½",
+   "Max Euwe",
+   "",
+   ""
+  ],
+  [
+   "1948",
+   "The Hague, Moscow",
+   "Mikhail Botvinnik",
+   "14–6",
+   "Vasily Smyslov",
+   "tournament",
+   ""
+  ],
+  [
+   "1951",
+   "Moscow",
+   "Mikhail Botvinnik",
+   "12–12",
+   "David Bronstein",
+   "",
+   ""
+  ],
+  [
+   "1954",
+   "Moscow",
+   "Mikhail Botvinnik",
+   "12–12",
+   "Vasily Smyslov",
+   "",
+   ""
+  ],
+  [
+   "1957",
+   "Moscow",
+   "Vasily Smyslov",
+   "12½–9½",
+   "Mikhail Botvinnik",
+   "",
+   ""
+  ],
+  [
+   "1958",
+   "Moscow",
+   "Mikhail Botvinnik",
+   "12½–10½",
+   "Vasily Smyslov",
+   "",
+   ""
+  ],
+  [
+   "1960",
+   "Moscow",
+   "Mikhail Tal",
+   "12½–8½",
+   "Mikhail Botvinnik",
+   "",
+   ""
+  ],
+  [
+   "1961",
+   "Moscow",
+   "Mikhail Botvinnik",
+   "13–8",
+   "Mikhail Tal",
+   "",
+   ""
+  ],
+  [
+   "1963",
+   "Moscow",
+   "Tigran Petrosian",
+   "12½–9½",
+   "Mikhail Botvinnik",
+   "",
+   ""
+  ],
+  [
+   "1966",
+   "Moscow",
+   "Tigran Petrosian",
+   "12½–11½",
+   "Boris Spassky",
+   "",
+   ""
+  ],
+  [
+   "1969",
+   "Moscow",
+   "Boris Spassky",
+   "12½–10½",
+   "Tigran Petrosian",
+   "",
+   ""
+  ],
+  [
+   "1972",
+   "Reykjavík",
+   "Bobby Fischer",
+   "12½–8½",
+   "Boris Spassky",
+   "",
+   ""
+  ],
+  [
+   "1975",
+   "",
+   "Anatoly Karpov",
+   "—",
+   "Bobby Fischer",
+   "forfeit",
+   ""
+  ],
+  [
+   "1978",
+   "Baguio",
+   "Anatoly Karpov",
+   "16½–15½",
+   "Viktor Korchnoi",
+   "",
+   ""
+  ],
+  [
+   "1981",
+   "Merano",
+   "Anatoly Karpov",
+   "11–7",
+   "Viktor Korchnoi",
+   "",
+   ""
+  ],
+  [
+   "1985",
+   "Moscow",
+   "Garry Kasparov",
+   "13–11",
+   "Anatoly Karpov",
+   "",
+   ""
+  ],
+  [
+   "1986",
+   "London, Leningrad",
+   "Garry Kasparov",
+   "12½–11½",
+   "Anatoly Karpov",
+   "",
+   ""
+  ],
+  [
+   "1987",
+   "Seville",
+   "Garry Kasparov",
+   "12–12",
+   "Anatoly Karpov",
+   "",
+   ""
+  ],
+  [
+   "1990",
+   "New York, Lyon",
+   "Garry Kasparov",
+   "12½–11½",
+   "Anatoly Karpov",
+   "",
+   ""
+  ],
+  [
+   "1993",
+   "London",
+   "Garry Kasparov",
+   "12½–7½",
+   "Nigel Short",
+   "",
+   "split"
+  ],
+  [
+   "1995",
+   "New York",
+   "Garry Kasparov",
+   "10½–7½",
+   "Viswanathan Anand",
+   "",
+   "split"
+  ],
+  [
+   "2000",
+   "London",
+   "Vladimir Kramnik",
+   "8½–6½",
+   "Garry Kasparov",
+   "",
+   "split"
+  ],
+  [
+   "2004",
+   "Brissago",
+   "Vladimir Kramnik",
+   "7–7",
+   "Peter Leko",
+   "",
+   "split"
+  ],
+  [
+   "1993",
+   "Zwolle, Arnhem, Amsterdam, Jakarta",
+   "Anatoly Karpov",
+   "12½–8½",
+   "Jan Timman",
+   "",
+   "FIDE"
+  ],
+  [
+   "1996",
+   "Elista",
+   "Anatoly Karpov",
+   "10½–7½",
+   "Gata Kamsky",
+   "",
+   "FIDE"
+  ],
+  [
+   "1998",
+   "Lausanne",
+   "Anatoly Karpov",
+   "3–3 (2–0)",
+   "Viswanathan Anand",
+   "knockout",
+   "FIDE"
+  ],
+  [
+   "1999",
+   "Las Vegas",
+   "Alexander Khalifman",
+   "18½–11½",
+   "Vladimir Akopian",
+   "knockout",
+   "FIDE"
+  ],
+  [
+   "2000",
+   "New Delhi, Tehran",
+   "Viswanathan Anand",
+   "14–6",
+   "Alexei Shirov",
+   "knockout",
+   "FIDE"
+  ],
+  [
+   "2002",
+   "Moscow",
+   "Ruslan Ponomariov",
+   "19–9",
+   "Vasyl Ivanchuk",
+   "knockout",
+   "FIDE"
+  ],
+  [
+   "2004",
+   "Tripoli",
+   "Rustam Kasimdzhanov",
+   "20–10",
+   "Michael Adams",
+   "knockout",
+   "FIDE"
+  ],
+  [
+   "2005",
+   "Potrero de los Funes",
+   "Veselin Topalov",
+   "10–4",
+   "Viswanathan Anand",
+   "tournament",
+   "FIDE"
+  ],
+  [
+   "2006",
+   "Elista",
+   "Vladimir Kramnik",
+   "6–6 (2½–1½)",
+   "Veselin Topalov",
+   "",
+   ""
+  ],
+  [
+   "2007",
+   "Mexico",
+   "Viswanathan Anand",
+   "9–5",
+   "Vladimir Kramnik",
+   "tournament",
+   ""
+  ],
+  [
+   "2008",
+   "Bonn",
+   "Viswanathan Anand",
+   "6½–4½",
+   "Vladimir Kramnik",
+   "",
+   ""
+  ],
+  [
+   "2010",
+   "Sofia",
+   "Viswanathan Anand",
+   "6½–5½",
+   "Veselin Topalov",
+   "",
+   ""
+  ],
+  [
+   "2012",
+   "Moscow",
+   "Viswanathan Anand",
+   "6–6 (2½–1½)",
+   "Boris Gelfand",
+   "",
+   ""
+  ],
+  [
+   "2013",
+   "Chennai",
+   "Magnus Carlsen",
+   "6½–3½",
+   "Viswanathan Anand",
+   "",
+   ""
+  ],
+  [
+   "2014",
+   "Sochi",
+   "Magnus Carlsen",
+   "6½–4½",
+   "Viswanathan Anand",
+   "",
+   ""
+  ],
+  [
+   "2016",
+   "New York",
+   "Magnus Carlsen",
+   "6–6 (3–1)",
+   "Sergey Karjakin",
+   "",
+   ""
+  ],
+  [
+   "2018",
+   "London",
+   "Magnus Carlsen",
+   "6–6 (3–0)",
+   "Fabiano Caruana",
+   "",
+   ""
+  ],
+  [
+   "2021",
+   "Dubai",
+   "Magnus Carlsen",
+   "7½–3½",
+   "Ian Nepomniachtchi",
+   "",
+   ""
+  ],
+  [
+   "2023",
+   "Astana",
+   "Ding Liren",
+   "7–7 (2½–1½)",
+   "Ian Nepomniachtchi",
+   "",
+   ""
+  ],
+  [
+   "2024",
+   "Singapore",
+   "Gukesh Dommaraju",
+   "7½–6½",
+   "Ding Liren",
+   "",
+   ""
+  ],
+  [
+   "2026",
+   "Geneva",
+   "Javokhir Sindarov",
+   "7½–5½",
+   "Gukesh Dommaraju",
+   "",
+   ""
+  ]
+ ],
+ "women": [
+  [
+   "1927",
+   "London",
+   "Vera Menchik",
+   "Katarina Beskow"
+  ],
+  [
+   "1930",
+   "Hamburg",
+   "Vera Menchik",
+   "Paula Wolf-Kalmar"
+  ],
+  [
+   "1931",
+   "Prague",
+   "Vera Menchik",
+   "Paula Wolf-Kalmar"
+  ],
+  [
+   "1933",
+   "Folkestone",
+   "Vera Menchik",
+   "Edith Charlotte Price"
+  ],
+  [
+   "1935",
+   "Warsaw",
+   "Vera Menchik",
+   "Regina Gerlecka"
+  ],
+  [
+   "1937",
+   "Semmering",
+   "Vera Menchik",
+   "Sonja Graf"
+  ],
+  [
+   "1937",
+   "Stockholm",
+   "Vera Menchik",
+   "Clarice Benini"
+  ],
+  [
+   "1939",
+   "Buenos Aires",
+   "Vera Menchik",
+   "Sonja Graf"
+  ],
+  [
+   "1950",
+   "Moscow",
+   "Lyudmila Rudenko",
+   "Olga Rubtsova"
+  ],
+  [
+   "1953",
+   "Moscow",
+   "Elisaveta Bykova",
+   "Lyudmila Rudenko"
+  ],
+  [
+   "1956",
+   "Moscow",
+   "Olga Rubtsova",
+   "Elisaveta Bykova"
+  ],
+  [
+   "1958",
+   "Moscow",
+   "Elisaveta Bykova",
+   "Olga Rubtsova"
+  ],
+  [
+   "1959",
+   "Moscow",
+   "Elisaveta Bykova",
+   "Kira Zvorykina"
+  ],
+  [
+   "1962",
+   "Moscow",
+   "Nona Gaprindashvili",
+   "Elisaveta Bykova"
+  ],
+  [
+   "1965",
+   "Riga",
+   "Nona Gaprindashvili",
+   "Alla Kushnir"
+  ],
+  [
+   "1969",
+   "Tbilisi, Moscow",
+   "Nona Gaprindashvili",
+   "Alla Kushnir"
+  ],
+  [
+   "1972",
+   "Riga",
+   "Nona Gaprindashvili",
+   "Alla Kushnir"
+  ],
+  [
+   "1975",
+   "Pitsunda, Tbilisi",
+   "Nona Gaprindashvili",
+   "Nana Alexandria"
+  ],
+  [
+   "1978",
+   "Tbilisi",
+   "Maia Chiburdanidze",
+   "Nona Gaprindashvili"
+  ],
+  [
+   "1981",
+   "Borjomi, Tbilisi",
+   "Maia Chiburdanidze",
+   "Nana Alexandria"
+  ],
+  [
+   "1984",
+   "Volgograd",
+   "Maia Chiburdanidze",
+   "Irina Levitina"
+  ],
+  [
+   "1986",
+   "Sofia",
+   "Maia Chiburdanidze",
+   "Elena Akhmilovskaya"
+  ],
+  [
+   "1988",
+   "Telavi",
+   "Maia Chiburdanidze",
+   "Nana Ioseliani"
+  ],
+  [
+   "1991",
+   "Manila",
+   "Xie Jun",
+   "Maia Chiburdanidze"
+  ],
+  [
+   "1993",
+   "Monaco",
+   "Xie Jun",
+   "Nana Ioseliani"
+  ],
+  [
+   "1996",
+   "Jaén",
+   "Susan Polgar",
+   "Xie Jun"
+  ],
+  [
+   "1999",
+   "Kazan, Shenyang",
+   "Xie Jun",
+   "Alisa Galliamova"
+  ],
+  [
+   "2000",
+   "New Delhi",
+   "Xie Jun",
+   "Qin Kanying"
+  ],
+  [
+   "2001",
+   "Moscow",
+   "Zhu Chen",
+   "Alexandra Kosteniuk"
+  ],
+  [
+   "2004",
+   "Elista",
+   "Antoaneta Stefanova",
+   "Ekaterina Kovalevskaya"
+  ],
+  [
+   "2006",
+   "Yekaterinburg",
+   "Xu Yuhua",
+   "Alisa Galliamova"
+  ],
+  [
+   "2008",
+   "Nalchik",
+   "Alexandra Kosteniuk",
+   "Hou Yifan"
+  ],
+  [
+   "2010",
+   "Hatay",
+   "Hou Yifan",
+   "Ruan Lufei"
+  ],
+  [
+   "2011",
+   "Tirana",
+   "Hou Yifan",
+   "Koneru Humpy"
+  ],
+  [
+   "2012",
+   "Khanty-Mansiysk",
+   "Anna Ushenina",
+   "Antoaneta Stefanova"
+  ],
+  [
+   "2013",
+   "Taizhou",
+   "Hou Yifan",
+   "Anna Ushenina"
+  ],
+  [
+   "2015",
+   "Sochi",
+   "Mariya Muzychuk",
+   "Natalia Pogonina"
+  ],
+  [
+   "2016",
+   "Lviv",
+   "Hou Yifan",
+   "Mariya Muzychuk"
+  ],
+  [
+   "2017",
+   "Tehran",
+   "Tan Zhongyi",
+   "Anna Muzychuk"
+  ],
+  [
+   "2018",
+   "Shanghai, Chongqing",
+   "Ju Wenjun",
+   "Tan Zhongyi"
+  ],
+  [
+   "2018",
+   "Khanty-Mansiysk",
+   "Ju Wenjun",
+   "Kateryna Lagno"
+  ],
+  [
+   "2020",
+   "Shanghai, Vladivostok",
+   "Ju Wenjun",
+   "Aleksandra Goryachkina"
+  ],
+  [
+   "2023",
+   "Shanghai, Chongqing",
+   "Ju Wenjun",
+   "Lei Tingjie"
+  ],
+  [
+   "2025",
+   "Shanghai, Chongqing",
+   "Ju Wenjun",
+   "Tan Zhongyi"
+  ]
+ ],
+ "candidates": [
+  [
+   "1950",
+   "Budapest",
+   "David Bronstein",
+   [
+    [
+     "Bronstein",
+     "12"
+    ],
+    [
+     "Boleslavsky",
+     "12"
+    ],
+    [
+     "Smyslov",
+     "10"
+    ],
+    [
+     "Keres",
+     "9½"
+    ],
+    [
+     "Najdorf",
+     "9"
+    ],
+    [
+     "Kotov",
+     "8½"
+    ],
+    [
+     "Ståhlberg",
+     "8"
+    ],
+    [
+     "Lilienthal",
+     "7"
+    ],
+    [
+     "Szabó",
+     "7"
+    ],
+    [
+     "Flohr",
+     "7"
+    ]
+   ],
+   "playoff"
+  ],
+  [
+   "1953",
+   "Zurich",
+   "Vasily Smyslov",
+   [
+    [
+     "Smyslov",
+     "18"
+    ],
+    [
+     "Bronstein",
+     "16"
+    ],
+    [
+     "Keres",
+     "16"
+    ],
+    [
+     "Reshevsky",
+     "16"
+    ],
+    [
+     "Petrosian",
+     "15"
+    ],
+    [
+     "Geller",
+     "14½"
+    ],
+    [
+     "Najdorf",
+     "14½"
+    ],
+    [
+     "Kotov",
+     "14"
+    ],
+    [
+     "Taimanov",
+     "14"
+    ],
+    [
+     "Averbakh",
+     "13½"
+    ],
+    [
+     "Boleslavsky",
+     "13½"
+    ],
+    [
+     "Szabó",
+     "13"
+    ],
+    [
+     "Gligorić",
+     "12½"
+    ],
+    [
+     "Euwe",
+     "11½"
+    ],
+    [
+     "Ståhlberg",
+     "8"
+    ]
+   ],
+   ""
+  ],
+  [
+   "1956",
+   "Amsterdam",
+   "Vasily Smyslov",
+   [
+    [
+     "Smyslov",
+     "11½"
+    ],
+    [
+     "Keres",
+     "10"
+    ],
+    [
+     "Szabó",
+     "9½"
+    ],
+    [
+     "Spassky",
+     "9½"
+    ],
+    [
+     "Petrosian",
+     "9½"
+    ],
+    [
+     "Bronstein",
+     "9½"
+    ],
+    [
+     "Geller",
+     "9½"
+    ],
+    [
+     "Filip",
+     "8"
+    ],
+    [
+     "Panno",
+     "8"
+    ],
+    [
+     "Pilnik",
+     "5"
+    ]
+   ],
+   ""
+  ],
+  [
+   "1959",
+   "Bled, Zagreb, Belgrade",
+   "Mikhail Tal",
+   [
+    [
+     "Tal",
+     "20"
+    ],
+    [
+     "Keres",
+     "18½"
+    ],
+    [
+     "Petrosian",
+     "15½"
+    ],
+    [
+     "Smyslov",
+     "15"
+    ],
+    [
+     "Gligorić",
+     "12½"
+    ],
+    [
+     "Fischer",
+     "12½"
+    ],
+    [
+     "Ólafsson",
+     "10"
+    ],
+    [
+     "Benko",
+     "8"
+    ]
+   ],
+   ""
+  ],
+  [
+   "1962",
+   "Curaçao",
+   "Tigran Petrosian",
+   [
+    [
+     "Petrosian",
+     "17½"
+    ],
+    [
+     "Keres",
+     "17"
+    ],
+    [
+     "Geller",
+     "17"
+    ],
+    [
+     "Fischer",
+     "14"
+    ],
+    [
+     "Korchnoi",
+     "13½"
+    ],
+    [
+     "Benko",
+     "12"
+    ],
+    [
+     "Tal",
+     "7"
+    ],
+    [
+     "Filip",
+     "7"
+    ]
+   ],
+   "tal"
+  ],
+  [
+   "2013",
+   "London",
+   "Magnus Carlsen",
+   [
+    [
+     "Carlsen",
+     "8½"
+    ],
+    [
+     "Kramnik",
+     "8½"
+    ],
+    [
+     "Svidler",
+     "8"
+    ],
+    [
+     "Aronian",
+     "8"
+    ],
+    [
+     "Gelfand",
+     "6½"
+    ],
+    [
+     "Grischuk",
+     "6½"
+    ],
+    [
+     "Ivanchuk",
+     "6"
+    ],
+    [
+     "Radjabov",
+     "4"
+    ]
+   ],
+   "tiebreak"
+  ],
+  [
+   "2014",
+   "Khanty-Mansiysk",
+   "Viswanathan Anand",
+   [
+    [
+     "Anand",
+     "8½"
+    ],
+    [
+     "Karjakin",
+     "7½"
+    ],
+    [
+     "Kramnik",
+     "7"
+    ],
+    [
+     "Mamedyarov",
+     "7"
+    ],
+    [
+     "Andreikin",
+     "7"
+    ],
+    [
+     "Aronian",
+     "6½"
+    ],
+    [
+     "Svidler",
+     "6½"
+    ],
+    [
+     "Topalov",
+     "6"
+    ]
+   ],
+   ""
+  ],
+  [
+   "2016",
+   "Moscow",
+   "Sergey Karjakin",
+   [
+    [
+     "Karjakin",
+     "8½"
+    ],
+    [
+     "Caruana",
+     "7½"
+    ],
+    [
+     "Anand",
+     "7½"
+    ],
+    [
+     "Svidler",
+     "7"
+    ],
+    [
+     "Aronian",
+     "7"
+    ],
+    [
+     "Giri",
+     "7"
+    ],
+    [
+     "Nakamura",
+     "7"
+    ],
+    [
+     "Topalov",
+     "4½"
+    ]
+   ],
+   ""
+  ],
+  [
+   "2018",
+   "Berlin",
+   "Fabiano Caruana",
+   [
+    [
+     "Caruana",
+     "9"
+    ],
+    [
+     "Mamedyarov",
+     "8"
+    ],
+    [
+     "Karjakin",
+     "8"
+    ],
+    [
+     "Ding",
+     "7½"
+    ],
+    [
+     "Kramnik",
+     "6½"
+    ],
+    [
+     "Grischuk",
+     "6½"
+    ],
+    [
+     "So",
+     "6"
+    ],
+    [
+     "Aronian",
+     "4½"
+    ]
+   ],
+   ""
+  ],
+  [
+   "2020–2021",
+   "Yekaterinburg",
+   "Ian Nepomniachtchi",
+   [
+    [
+     "Nepomniachtchi",
+     "8½"
+    ],
+    [
+     "Vachier-Lagrave",
+     "8"
+    ],
+    [
+     "Giri",
+     "7½"
+    ],
+    [
+     "Caruana",
+     "7½"
+    ],
+    [
+     "Ding",
+     "7"
+    ],
+    [
+     "Grischuk",
+     "7"
+    ],
+    [
+     "Alekseenko",
+     "5½"
+    ],
+    [
+     "Wang Hao",
+     "5"
+    ]
+   ],
+   "pandemic"
+  ],
+  [
+   "2022",
+   "Madrid",
+   "Ian Nepomniachtchi",
+   [
+    [
+     "Nepomniachtchi",
+     "9½"
+    ],
+    [
+     "Ding",
+     "8"
+    ],
+    [
+     "Radjabov",
+     "7½"
+    ],
+    [
+     "Nakamura",
+     "7½"
+    ],
+    [
+     "Caruana",
+     "6½"
+    ],
+    [
+     "Firouzja",
+     "6"
+    ],
+    [
+     "Duda",
+     "5½"
+    ],
+    [
+     "Rapport",
+     "5½"
+    ]
+   ],
+   "carlsen"
+  ],
+  [
+   "2024",
+   "Toronto",
+   "Gukesh Dommaraju",
+   [
+    [
+     "Gukesh",
+     "9"
+    ],
+    [
+     "Nakamura",
+     "8½"
+    ],
+    [
+     "Nepomniachtchi",
+     "8½"
+    ],
+    [
+     "Caruana",
+     "8½"
+    ],
+    [
+     "Praggnanandhaa",
+     "7"
+    ],
+    [
+     "Vidit",
+     "6"
+    ],
+    [
+     "Firouzja",
+     "5"
+    ],
+    [
+     "Abasov",
+     "3½"
+    ]
+   ],
+   ""
+  ],
+  [
+   "2026",
+   "Cyprus",
+   "Javokhir Sindarov",
+   [
+    [
+     "Sindarov",
+     "10"
+    ],
+    [
+     "Giri",
+     "8½"
+    ],
+    [
+     "Caruana",
+     "7½"
+    ],
+    [
+     "Wei Yi",
+     "7"
+    ],
+    [
+     "Nakamura",
+     "6½"
+    ],
+    [
+     "Blübaum",
+     "6"
+    ],
+    [
+     "Praggnanandhaa",
+     "6"
+    ],
+    [
+     "Esipenko",
+     "4½"
+    ]
+   ],
+   ""
+  ]
+ ],
+ "matches": [
+  [
+   "1965",
+   "Boris Spassky",
+   "Mikhail Tal",
+   "7–4"
+  ],
+  [
+   "1968",
+   "Boris Spassky",
+   "Viktor Korchnoi",
+   "6½–3½"
+  ],
+  [
+   "1971",
+   "Bobby Fischer",
+   "Tigran Petrosian",
+   "6½–2½"
+  ],
+  [
+   "1974",
+   "Anatoly Karpov",
+   "Viktor Korchnoi",
+   "12½–11½"
+  ],
+  [
+   "1977–1978",
+   "Viktor Korchnoi",
+   "Boris Spassky",
+   "10½–7½"
+  ],
+  [
+   "1980–1981",
+   "Viktor Korchnoi",
+   "Robert Hübner",
+   "4½–3½"
+  ],
+  [
+   "1984",
+   "Garry Kasparov",
+   "Vasily Smyslov",
+   "8½–4½"
+  ],
+  [
+   "1987",
+   "Anatoly Karpov",
+   "Andrei Sokolov",
+   "7½–3½"
+  ],
+  [
+   "1990",
+   "Anatoly Karpov",
+   "Jan Timman",
+   "6½–2½"
+  ],
+  [
+   "1993",
+   "Nigel Short",
+   "Jan Timman",
+   "7½–5½"
+  ],
+  [
+   "2011",
+   "Boris Gelfand",
+   "Alexander Grischuk",
+   "3½–2½"
+  ]
+ ]
+}

@@ -40,8 +40,10 @@ export interface Options {
   old: OldStyle
   /** The small boards over the moves. */
   mini: Mini
+  /** The words of the dictionary are numbered in the text. */
+  terms: boolean
 }
-export const FIRST: Options = { skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
+export const FIRST: Options = { terms: false, skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -51,7 +53,7 @@ export function optionsFrom(kept: string | null): Options {
   let said: Partial<Options> = {}
   try { said = JSON.parse(kept ?? '{}') ?? {} } catch { /* as at first */ }
   const out = { ...FIRST }
-  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'across', 'floating', 'marks'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
+  for (const key of ['skinText', 'own', 'names', 'bar', 'best', 'captured', 'castling', 'across', 'floating', 'marks', 'terms'] as const) if (typeof said[key] === 'boolean') out[key] = said[key]!
   for (const key of ['light', 'dark'] as const) if (/^#[0-9a-f]{6}$/i.test(String(said[key]))) out[key] = said[key]!
   if (SKINS.includes(said.skin as Skin)) out.skin = said.skin!
   if (MODES.includes(said.mode as Options['mode'])) out.mode = said.mode!

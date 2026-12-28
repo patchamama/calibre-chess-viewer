@@ -1,4 +1,6 @@
 const en = {
+  dictionary: 'Chess dictionary', entries: 'Entries', findTerm: 'Find a word, an opening, a player…', subject: 'Subject', everything: 'Everything', tables: 'Championships', nothing: 'Nothing is called so.', noDictionary: 'The dictionary could not be brought. Try again in a while.',
+  dictionaryLead: (n: number) => `${n} entries with their boards: rules, tactics, endgames, openings, traps, famous games and champions, and the tables of every championship and Candidates tournament. Choose one of the list.`, asBook: 'Open it as a book', returnLine: 'Back to the line', terms: 'Number the words of the dictionary in the text', enlarge: 'See more',
   title: 'Calibre Chess Viewer', lead: 'Your chess books, with a board that follows the text.',
   how: 'Open an EPUB. Press any move or diagram in it and the board goes there.',
   private: 'The book stays in this browser. Nothing is uploaded.',
@@ -29,6 +31,8 @@ const en = {
 }
 type Words = typeof en
 const es: Words = {
+  dictionary: 'Diccionario de ajedrez', entries: 'Entradas', findTerm: 'Busca un término, una apertura, un jugador…', subject: 'Tema', everything: 'Todo', tables: 'Campeonatos', nothing: 'Nada se llama así.', noDictionary: 'No se pudo traer el diccionario. Inténtalo dentro de un rato.',
+  dictionaryLead: (n: number) => `${n} entradas con sus tableros: reglas, táctica, finales, aperturas, celadas, partidas famosas y campeones, y las tablas de todos los campeonatos y torneos de Candidatos. Elige una de la lista.`, asBook: 'Abrirlo como libro', returnLine: 'Volver a la línea', terms: 'Numerar en el texto los términos del diccionario', enlarge: 'Ampliar',
   title: 'Calibre Chess Viewer', lead: 'Tus libros de ajedrez, con un tablero que sigue el texto.',
   how: 'Abre un EPUB. Pulsa cualquier jugada o diagrama y el tablero va a esa posición.',
   private: 'El libro se queda en este navegador. No se sube nada.',

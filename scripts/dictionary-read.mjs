@@ -10,6 +10,7 @@ export function playAll(fen, sans, where) {
   return sans.map((san) => {
     let m
     try { m = chess.move(san) } catch { throw new Error(`${where}: ${san} cannot be played in ${chess.fen()}`) }
+    if (san.endsWith('#') !== m.san.endsWith('#')) throw new Error(`${where}: ${san} is printed, and the move is ${m.san}`)
     return { san: m.san, from: m.from, to: m.to, fen: chess.fen() }
   })
 }
@@ -43,4 +44,11 @@ export function readEntries(file) {
     }
   }
   return out
+}
+/** All the entries, in the order they are printed. */
+export function entriesOf(folder) {
+  const all = ['terms.txt', 'openings.txt', 'champions.txt'].flatMap((f) => readEntries(`${folder}/${f}`)).map((e) => ({ ...e, text: e.text.join('\n') }))
+  const twice = all.find((e, i) => all.findIndex((x) => x.id === e.id) !== i)
+  if (twice) throw new Error(`${twice.id} is twice`)
+  return all
 }

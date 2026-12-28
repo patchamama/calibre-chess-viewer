@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { t } from '../i18n'
+import { lang, t } from '../i18n'
 import type { FromText, ToText } from '../chess/protocol'
 import { addBook, getBook, removeBook, type BookCard } from '../server/store'
 import { Games, type Written } from './Games'
@@ -9,6 +9,8 @@ import { Shelf } from './Shelf'
 import { Divider } from './Divider'
 import type { Mode } from '../chess/looks'
 import { Dialog } from './Dialog'
+import { Dictionary, dictionaryOf, entryInHash, termsOf, type Tongue } from './Dictionary'
+import { PLAIN } from '../chess/terms'
 import { Downloads } from './Downloads'
 import { narrator, Player } from './Player'
 import { Voice } from './Voice'
@@ -39,6 +41,7 @@ const inHash = () => { const m = /^#book=(\d+)(?:&as=(aloud|video))?/.exec(locat
 
 export function App() {
   const [open, setOpen] = useState(inHash)
+  const [looked, setLooked] = useState(() => entryInHash(location.hash))
   const [options, setOptions, mode] = useOptions()
   const [voice, setVoice] = useVoice()
   const [taking, setTaking] = useState<BookCard | null>(null)
@@ -53,7 +56,7 @@ export function App() {
   const reading = useRef(false)
   useEffect(() => { reading.current = !!open }, [open])
   useEffect(() => {
-    const go = () => setOpen(inHash())
+    const go = () => { setOpen(inHash()); setLooked(entryInHash(location.hash)) }
     window.addEventListener('hashchange', go)
     return () => window.removeEventListener('hashchange', go)
   }, [])
@@ -105,7 +108,8 @@ export function App() {
     <Rough />
     {setting && <Settings mode={mode} options={options} onChange={setOptions} onClose={() => setSetting(false)}><Voice voice={voice} onChange={setVoice} /></Settings>}
     {taking && <Dialog title={taking.title} onClose={() => setTaking(null)}><Downloads id={taking.id} style={kept} look={diagramLook(kept, options, mode)} letters={options.letters} old={options.old} voice={voice} onVoice={setVoice} /><Voice voice={voice} onChange={setVoice} /></Dialog>}
-    <Shelf onBook={addFree} onGoOn={goOn} onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
+    {looked && <Dictionary tongue={looked.tongue ?? lang} entry={looked.id} onClose={() => { if (entryInHash(location.hash)) leave() }} onEntry={(id, l) => { history.replaceState(null, '', `#dictionary=${id}&lang=${l}`) }} onOpen={(url, title) => { leave(); addFrom(url, title) }} />}
+    <Shelf onDictionary={() => { location.hash = 'dictionary' }} onBook={addFree} onGoOn={goOn} onTake={setTaking} options={options} onOptions={setOptions} onSettings={() => setSetting(true)} busy={busy} error={error} change={change} onFile={addFile} onSample={addSample} onOpen={(b: BookCard, as?: As) => { if (as) narrator.unlock(); location.hash = `book=${b.id}${as && as !== 'read' ? `&as=${as}` : ''}` }} onRemove={async (b) => { await removeBook(b.id); setChange((n) => n + 1) }} />
   </>
 }
 
@@ -118,6 +122,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
   const [chosen, setChosen] = useState<Chosen | null>(null)
   const [shown, setShown] = useState(true)
   const steer = useRef<Steer | null>(null)
+  const [term, setTerm] = useState<string | null>(null)
   const [setting, setSetting] = useState(false)
   const [written, setWritten] = useState<{ games: Written[] | null; first: number } | null>(null)
   const [title, setTitle] = useState('')
@@ -126,6 +131,16 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
 
   const send = useCallback((message: ToText) => frame.current?.contentWindow?.postMessage(message, location.origin), [])
   const { hear: hearDiagram, ...diagrams } = useDiagrams(send, shown, options, mode)
+
+  // The dictionary of the language of the book; of a book in another language, that of the page.
+  const tongue: Tongue = page?.language ?? lang
+  useEffect(() => {
+    if (!page) return
+    if (!options.terms) { send({ chessViewer: 'terms', terms: [], words: { more: '', close: '' } }); return }
+    let on = true
+    dictionaryOf(tongue).then((b) => { if (on) send({ chessViewer: 'terms', terms: termsOf(b, PLAIN), words: { more: t.enlarge, close: t.close } }) }, () => {})
+    return () => { on = false }
+  }, [options.terms, page, send, tongue])
 
   useEffect(() => {
     const hear = (event: MessageEvent<FromText>) => {
@@ -137,6 +152,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
       else if (m.chessViewer === 'step') steer.current?.step(m.game, m.node, m.by)
       else if (m.chessViewer === 'choose') steer.current?.choose(m.key)
       else if (m.chessViewer === 'options') setSetting(true)
+      else if (m.chessViewer === 'term') setTerm(m.id)
       // A new page keeps what is on the board: its games are chosen when one is pressed.
       else if (m.chessViewer === 'games') { setPage(m); setChosen((c) => (c ? { ...c, onPage: false } : c)) }
       else if (m.chessViewer !== 'redrawn' && m.chessViewer !== 'evaluate') { setChosen({ message: m, onPage: true, at: Date.now() }); setShown(true) }
@@ -179,6 +195,7 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
       {shown && !options.floating && <Divider split={options.split} onChange={(split) => onOptions({ split })} />}
       {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
+      {term && <Dictionary tongue={tongue} entry={term} onClose={() => { setTerm(null); toText() }} />}
       {written && <Games {...written} book={title} onClose={() => { setWritten(null); toText() }} />}
       {setting && <Settings mode={mode} options={options} onChange={onOptions} diagrams={diagrams} onClose={() => { setSetting(false); toText() }}><Voice voice={voice} onChange={onVoice} /><Downloads id={id} style={diagrams.style} look={diagramLook(diagrams.style, options, mode)} letters={options.letters} old={options.old} voice={voice} onVoice={onVoice} /></Settings>}
     </div>

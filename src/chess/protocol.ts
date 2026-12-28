@@ -1,11 +1,14 @@
 import type { Letters, LineStyle, MainStyle, OldStyle } from './notation'
 import type { Custom, DiagramLook, Mode, Skin } from './looks'
 import type { Mini } from './mini'
+import type { Term } from './terms'
 import type { RecognizedGame } from './shared'
 
 /** What the frame of the text and the board tell each other (window messages; the page of calibre between them passes them on). */
 export type FromText =
-  | { chessViewer: 'games'; page: string; games: RecognizedGame[]; labels: string[]; /** Moves of the page in the old notation. */ old: number }
+  | { chessViewer: 'games'; page: string; games: RecognizedGame[]; labels: string[]; /** Moves of the page in the old notation. */ old: number; /** Of the text, when it is one of the dictionary's. */ language: 'en' | 'es' | 'de' | null }
+  /** A word of the dictionary was pressed. */
+  | { chessViewer: 'term'; id: string }
   | { chessViewer: 'open'; game: number; node: string | null }
   | { chessViewer: 'square'; square: string; piece: string; game: number }
   /** `source`: the text of the picture gives the position, or it is that of the game there, or it was read from the picture. */
@@ -30,6 +33,8 @@ export interface DiagramStyle { redraw: boolean; /** The squares have the colour
 export interface Opinion { fen: string; score: string; share: number; lines: { score: string; pv: string[] }[] }
 
 export type ToText =
+  /** The words to call to the dictionary; none takes the calls away. */
+  | { chessViewer: 'terms'; terms: Term[]; words: { more: string; close: string } }
   | { chessViewer: 'show'; game: number; node: string | null }
   /** `board`: the board is next to the text, so the arrow keys go through the moves. */
   | { chessViewer: 'settings'; board: boolean; /** The arrows go from the end of a game to the next one. */ across: boolean; diagrams: DiagramStyle; mini: Mini; /** The look of the text, or null for that of calibre. */ skin: Skin | null; mode: Mode; custom: Custom; /** How the diagrams are drawn. */ look: DiagramLook; /** How moves are written: variations, the main line, and the letters of the pieces. */ lines: LineStyle; main: MainStyle; /** The moves are underlined with colours. */ marks: boolean; letters: Letters; old: OldStyle; words: { white: string; black: string; maybe: string; also: string } }

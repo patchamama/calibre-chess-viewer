@@ -1,0 +1,91 @@
+# The same form as terms.txt. "info:" are the years of the title.
+@world-championship | championship | World Chess Championship | campeonato mundial de ajedrez; campeonato del mundo; Campeonato Mundial | Schachweltmeisterschaft; Weltmeisterschaft
+The match for the title of best player in the world. The first that both players agreed to call so was that of Steinitz and Zukertort in 1886. Until 1946 the champion chose the rival and the terms. When Alekhine died as champion, FIDE took charge: in 1948 it held a tournament of five players, and from then on a cycle of qualifying events decides who may challenge. Between 1993 and 2006 there were two champions at once, because Kasparov and Short left FIDE to play on their own; the match between Kramnik and Topalov in Elista joined the titles again.
+@candidates | championship | Candidates Tournament | torneo de candidatos; Torneo de Candidatos; candidatos | Kandidatenturnier; Kandidatenwettkämpfe
+The last step before the title match: whoever wins it challenges the champion. The first was played in Budapest in 1950. From 1965 to the 1990s it was a series of knockout matches, and since 2013 it has been a tournament of eight players who meet each other twice, fourteen rounds in all. The places are won in the World Cup, in other tournaments of the cycle and by rating. After the tournament of Curaçao in 1962 Fischer accused the Soviet players of agreeing draws among themselves, and FIDE changed over to matches.
+@interzonal | championship | Interzonal Tournament | torneo interzonal; interzonal | Interzonenturnier
+From 1948 to 1993, the event that qualified players for the Candidates. Those who did best in the zones into which FIDE divides the world met there.
+@fide | championship | FIDE; International Chess Federation | FIDE; Federación Internacional de Ajedrez | FIDE; Weltschachbund
+The world federation, founded in Paris on 20 July 1924. It sets the laws of the game, gives the titles, keeps the ratings and organises the world championship. Its motto is "Gens una sumus", we are one people.
+@olympiad | championship | Chess Olympiad | olimpiada de ajedrez; olimpíada de ajedrez | Schacholympiade
+The world championship for national teams, every two years. The first official one was played in London in 1927.
+@womens-championship | championship | Women's World Championship | campeonato mundial femenino | Schachweltmeisterschaft der Frauen; Frauenweltmeisterschaft
+It has been played since 1927, when Vera Menchik won it in London. Menchik kept the title until her death in an air raid in 1944.
+@philidor | champion | François-André Danican Philidor; Philidor | François-André Danican Philidor; Philidor | François-André Danican Philidor; Philidor
+French composer and the best player of the 18th century. "The pawns are the soul of chess", he wrote in his book of 1749, the first to explain how to handle them.
+info: 1726–1795 · before the official title
+@anderssen | champion | Adolf Anderssen; Anderssen | Adolf Anderssen; Anderssen | Adolf Anderssen; Anderssen
+A teacher of mathematics from Breslau who won the first international tournament, London 1851. The Immortal and the Evergreen are Anderssen's.
+info: 1818–1879 · before the official title
+@morphy | champion | Paul Morphy; Morphy | Paul Morphy; Morphy | Paul Morphy; Morphy
+From New Orleans. In 1858 Morphy crossed the ocean, beat the best of Europe, Anderssen among them, and left serious chess at about 22. Nobody before had understood development and open lines so well.
+info: 1837–1884 · before the official title
+@steinitz | champion | Wilhelm Steinitz; Steinitz | Wilhelm Steinitz; Steinitz | Wilhelm Steinitz; Steinitz
+The first official champion and the founder of positional play: an attack is right only when the position justifies it, and small advantages are gathered one by one. Born in Prague, Steinitz played for Austria and later for the United States.
+info: 1836–1900 · champion 1886–1894
+@lasker | champion | Emanuel Lasker; Lasker | Emanuel Lasker; Lasker | Emanuel Lasker; Lasker
+Champion for 27 years, longer than anyone. A mathematician and philosopher, Lasker saw chess as a struggle between two people and was a master of difficult defence. Among his books are Common Sense in Chess and Lasker's Manual of Chess.
+info: 1868–1941 · champion 1894–1921
+@capablanca | champion | José Raúl Capablanca; Capablanca | José Raúl Capablanca; Capablanca | José Raúl Capablanca; Capablanca
+The great Cuban player learned the moves at four. Simple, clear play and a perfect endgame. Capablanca went eight years, from 1916 to 1924, without losing a game, and took the title from Lasker without a defeat.
+info: 1888–1942 · champion 1921–1927
+@alekhine | champion | Alexander Alekhine; Alekhine | Alexander Alekhine; Alekhine; Alejin | Alexander Aljechin; Aljechin
+Deep combinations and an immense capacity for work. Alekhine beat Capablanca in 1927 in a match of 34 games, lost the title to Euwe, won it back, and is the only champion to have died holding it.
+info: 1892–1946 · champion 1927–1935 and 1937–1946
+@euwe | champion | Max Euwe; Euwe | Max Euwe; Euwe | Max Euwe; Euwe
+A Dutch teacher of mathematics who surprised the world by beating Alekhine in 1935. Euwe was a great writer on chess and the president of FIDE from 1970 to 1978.
+info: 1901–1981 · champion 1935–1937
+@botvinnik | champion | Mikhail Botvinnik; Botvinnik | Mijaíl Botvinnik; Botvinnik | Michail Botwinnik; Botwinnik
+An electrical engineer who made preparation a science and founded the Soviet school. Botvinnik lost the title twice and won it back twice in the return match. Karpov, Kasparov and Kramnik studied in his school.
+info: 1911–1995 · champion 1948–1957, 1958–1960 and 1961–1963
+@smyslov | champion | Vasily Smyslov; Smyslov | Vasili Smyslov; Smyslov | Wassili Smyslow; Smyslow
+Harmony above all, and wonderful endgames. Smyslov, who also sang opera, played three matches for the title with Botvinnik, and reached the final of the Candidates again at the age of 62.
+info: 1921–2010 · champion 1957–1958
+@tal | champion | Mikhail Tal; Tal | Mijaíl Tal; Tal | Michail Tal; Tal
+"The Magician of Riga". Tal's sacrifices could not always be proved right, but nobody could refute them at the board. Champion at 23, the youngest until then.
+info: 1936–1992 · champion 1960–1961
+@petrosian | champion | Tigran Petrosian; Petrosian | Tigran Petrosian; Petrosian | Tigran Petrosjan; Petrosjan
+Nobody was harder to beat. Petrosian saw the rival's ideas before the rival did, and made the exchange sacrifice an ordinary weapon.
+info: 1929–1984 · champion 1963–1969
+@spassky | champion | Boris Spassky; Spassky | Borís Spassky; Spassky | Boris Spasski; Spasski
+A complete player, equally good in every kind of position. Spassky lost the title to Fischer in Reykjavík in 1972, in the most famous match in history, and applauded one of the winner's games.
+info: 1937–2025 · champion 1969–1972
+@fischer | champion | Bobby Fischer; Fischer | Bobby Fischer; Fischer | Bobby Fischer; Fischer
+Champion of the United States at fourteen. On the way to the title Fischer beat Taimanov 6–0 and Larsen 6–0, and then Spassky. In 1975 Fischer did not defend the title because FIDE did not accept every condition.
+info: 1943–2008 · champion 1972–1975
+@karpov | champion | Anatoly Karpov; Karpov | Anatoli Karpov; Karpov | Anatoli Karpow; Karpow
+Took the title when Fischer did not play, and then proved it was deserved by winning more tournaments than anyone. A quiet style that leaves the rival without moves. Karpov's five matches with Kasparov are the longest duel in the history of the title.
+info: 1951 · champion 1975–1985; FIDE champion 1993–1999
+@kasparov | champion | Garry Kasparov; Kasparov | Garri Kasparov; Kasparov | Garri Kasparow; Kasparow
+Champion at 22 and number one in the world for almost twenty years. Attack, energy and very deep opening preparation. In 1997 Kasparov lost a match to the computer Deep Blue.
+info: 1963 · champion 1985–2000
+@kramnik | champion | Vladimir Kramnik; Kramnik | Vladímir Kramnik; Kramnik | Wladimir Kramnik; Kramnik
+Beat Kasparov in 2000 with the wall of the Berlin Defence, and in 2006 joined the two titles again by beating Topalov.
+info: 1975 · champion 2000–2007
+@khalifman | champion | Alexander Khalifman; Khalifman | Alexander Khalifman; Khalifman | Alexander Chalifman; Chalifman
+Won the FIDE knockout championship of Las Vegas.
+info: 1966 · FIDE champion 1999–2000
+@ponomariov | champion | Ruslan Ponomariov; Ponomariov | Ruslán Ponomariov; Ponomariov | Ruslan Ponomarjow; Ponomarjow
+Won the FIDE knockout championship at eighteen, beating Ivanchuk in the final.
+info: 1983 · FIDE champion 2002–2004
+@kasimdzhanov | champion | Rustam Kasimdzhanov; Kasimdzhanov | Rustam Kasimdzhanov; Kasimdzhanov | Rustam Kasimjanov; Kasimjanov
+Won the FIDE knockout championship of Tripoli, and later helped Anand to prepare the matches for the title.
+info: 1979 · FIDE champion 2004–2005
+@topalov | champion | Veselin Topalov; Topalov | Veselin Topalov; Topalov | Wesselin Topalow; Topalow
+Won the FIDE championship of San Luis without losing a game. Topalov lost the match of 2006 to Kramnik and that of 2010 to Anand.
+info: 1975 · FIDE champion 2005–2006
+@anand | champion | Viswanathan Anand; Anand | Viswanathan Anand; Anand | Viswanathan Anand; Anand
+The first champion from Asia, and the origin of the great boom of chess in India. Very fast, and the only one to win the title in a knockout, in a tournament and in matches.
+info: 1969 · FIDE champion 2000–2002; champion 2007–2013
+@carlsen | champion | Magnus Carlsen; Carlsen | Magnus Carlsen; Carlsen | Magnus Carlsen; Carlsen
+The Norwegian player with the highest rating ever reached, 2882. Carlsen squeezes positions that others would call drawn. After five matches for the title, chose not to defend it in 2023.
+info: 1990 · champion 2013–2023
+@ding | champion | Ding Liren | Ding Liren | Ding Liren
+The first Chinese player to win the title, on tie-breaks against Nepomniachtchi in Astana.
+info: 1992 · champion 2023–2024
+@gukesh | champion | Gukesh Dommaraju; Gukesh | Gukesh Dommaraju; Gukesh | Gukesh Dommaraju; Gukesh
+The youngest champion of all: Gukesh won the title at eighteen, in the last game of the match against Ding in Singapore.
+info: 2006 · champion 2024–2026
+@sindarov | champion | Javokhir Sindarov; Sindarov | Javokhir Sindarov; Sindarov | Javokhir Sindarov; Sindarov
+From Uzbekistan. Won the World Cup of 2025, then the Candidates of 2026 with ten points out of fourteen, and at the end of that year took the title from Gukesh in Geneva.
+info: 2005 · champion since 2026

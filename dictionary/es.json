@@ -1,0 +1,914 @@
+{
+ "board": {
+  "en": "The playing field: 64 squares in eight ranks and eight files, light and dark in turn. Each player has a light square in the right-hand corner, h1 for White and a8 for Black.",
+  "text": "El campo de juego: 64 casillas en ocho filas y ocho columnas, claras y oscuras alternadamente. Cada jugador tiene una casilla clara en la esquina derecha, h1 para las blancas y a8 para las negras."
+ },
+ "file": {
+  "en": "A row of eight squares from one player to the other, named with a letter from a to h. An open file has no pawns; a half-open file has no pawns of one side. Rooks belong on them.",
+  "text": "Una columna de ocho casillas que va de un jugador al otro, nombrada con una letra de la a la h. Una columna abierta no tiene peones; una columna semiabierta no tiene peones de uno de los bandos. Las torres pertenecen a ellas."
+ },
+ "rank": {
+  "en": "A row of eight squares from left to right, numbered from 1 to 8 counting from White's side.",
+  "text": "Una fila de ocho casillas de izquierda a derecha, numeradas del 1 al 8 contando desde el lado de las blancas."
+ },
+ "diagonal": {
+  "en": "A line of squares of one colour that touch at their corners. The longest, a1–h8 and h1–a8, have eight squares.",
+  "text": "Una línea de casillas de un mismo color que se tocan por sus vértices. Las más largas, a1–h8 y h1–a8, tienen ocho casillas."
+ },
+ "centre": {
+  "en": "The squares e4, d4, e5 and d5. Pieces placed there reach both wings, so most openings are a fight for them, with pawns or with pieces that attack them from afar.",
+  "text": "Las casillas e4, d4, e5 y d5. Las piezas situadas en ellas alcanzan ambas alas, por lo que la mayoría de las aperturas son una lucha por esas casillas, con peones o con piezas que las atacan desde lejos."
+ },
+ "king": {
+  "en": "It moves one square in any direction and may never step onto an attacked square. The game is about it: whoever checkmates the enemy king wins. In the endgame it becomes a fighting piece.",
+  "text": "Se mueve una casilla en cualquier dirección y nunca puede pisar una casilla atacada. El juego gira en torno a él: quien da jaque mate al rey enemigo gana. En el final se convierte en una pieza combativa."
+ },
+ "queen": {
+  "en": "The strongest piece: it moves like a rook and like a bishop, any number of squares. It is worth about nine pawns.",
+  "text": "La pieza más fuerte: se mueve como una torre y como un alfil, cualquier número de casillas. Vale aproximadamente nueve peones."
+ },
+ "rook": {
+  "en": "It moves any number of squares along files and ranks, and is worth about five pawns. It also takes part in castling.",
+  "text": "Se mueve cualquier número de casillas a lo largo de columnas y filas, y vale unos cinco peones. También participa en el enroque."
+ },
+ "bishop": {
+  "en": "It moves any number of squares along diagonals, so it never leaves the colour it stands on. It is worth about three pawns.",
+  "text": "Se mueve cualquier número de casillas a lo largo de las diagonales, por lo que nunca abandona el color en el que se encuentra. Vale aproximadamente tres peones."
+ },
+ "knight": {
+  "en": "It moves in an L: two squares in one direction and one to the side. It is the only piece that jumps over others, and every move changes the colour of its square. It is worth about three pawns.",
+  "text": "Se mueve en L: dos casillas en una dirección y una hacia un lado. Es la única pieza que salta por encima de otras, y cada movimiento cambia el color de su casilla. Vale aproximadamente tres peones."
+ },
+ "pawn": {
+  "en": "It moves one square forward, or two from its first square, and captures one square diagonally forward. It never goes back, so its moves shape the whole game.",
+  "text": "Avanza una casilla, o dos desde su casilla inicial, y captura una casilla en diagonal hacia adelante. Nunca retrocede, de modo que sus movimientos configuran toda la partida."
+ },
+ "exchange-values": {
+  "en": "A rough scale to judge exchanges: pawn 1, knight 3, bishop 3, rook 5, queen 9. The position decides in the end: an active knight can be better than a rook with no open file.",
+  "text": "Una escala aproximada para juzgar los cambios: peón 1, caballo 3, alfil 3, torre 5, dama 9. Al final decide la posición: un caballo activo puede ser mejor que una torre sin columna abierta."
+ },
+ "castling": {
+  "en": "The king moves two squares towards a rook and the rook jumps to its other side. Neither may have moved before, no piece may stand between them, and the king may not be in check, pass through an attacked square or land on one. Written O-O on the kingside and O-O-O on the queenside.",
+  "text": "El rey se mueve dos casillas hacia una torre y la torre salta al otro lado de él. Ninguno de los dos puede haberse movido antes, no puede haber ninguna pieza entre ellos y el rey no puede estar en jaque, ni atravesar una casilla atacada ni terminar en una. Se escribe O-O en el flanco de rey y O-O-O en el flanco de dama."
+ },
+ "en-passant": {
+  "en": "When a pawn advances two squares and lands beside an enemy pawn, that pawn may capture it as if it had advanced only one. The right lasts a single move.",
+  "text": "Cuando un peón avanza dos casillas y queda al lado de un peón enemigo, ese peón puede capturarlo como si hubiera avanzado solo una. El derecho dura una sola jugada."
+ },
+ "promotion": {
+  "en": "A pawn that reaches the last rank becomes a queen, rook, bishop or knight in the same move. It is nearly always a queen.",
+  "text": "Un peón que alcanza la última fila se convierte en dama, torre, alfil o caballo en la misma jugada. Casi siempre es dama."
+ },
+ "underpromotion": {
+  "en": "Promotion to a piece other than a queen, because a knight gives check or a queen would leave the rival without moves. Here the new knight checks and wins the queen.",
+  "text": "Coronar una pieza que no es la dama, porque un caballo da jaque o porque una dama dejaría al rival sin jugadas. Aquí el nuevo caballo da jaque y gana la dama."
+ },
+ "check": {
+  "en": "An attack on the king. It must be answered at once: moving the king, capturing the attacker or placing a piece in between.",
+  "text": "Ataque al rey. Debe responderse de inmediato: moviendo el rey, capturando a la pieza atacante o interponiendo una pieza."
+ },
+ "checkmate": {
+  "en": "Check that cannot be answered. It ends the game.",
+  "text": "Jaque que no se puede responder. Termina la partida."
+ },
+ "stalemate": {
+  "en": "The player to move is not in check and has no legal move. The game is a draw, which saves many lost endgames.",
+  "text": "El jugador al que le toca mover no está en jaque y no tiene ninguna jugada legal. La partida es tablas, lo que salva muchos finales perdidos."
+ },
+ "draw": {
+  "en": "A game without a winner, half a point for each. It comes by agreement, stalemate, repetition, the fifty-move rule or lack of material to mate.",
+  "text": "Una partida sin vencedor, medio punto para cada bando. Se produce por acuerdo, ahogado, repetición, regla de las cincuenta jugadas o falta de material para dar mate."
+ },
+ "threefold": {
+  "en": "If the same position appears three times with the same player to move and the same possible moves, that player may claim a draw. With five times the game ends by itself.",
+  "text": "Si la misma posición aparece tres veces con el mismo jugador en turno y las mismas jugadas posibles, ese jugador puede reclamar tablas. Con cinco veces, la partida termina por sí sola."
+ },
+ "fifty": {
+  "en": "A player may claim a draw if in the last fifty moves of each side no pawn has moved and nothing has been captured. After seventy-five the arbiter ends the game.",
+  "text": "Un jugador puede reclamar tablas si en las últimas cincuenta jugadas de cada bando ningún peón se ha movido y no se ha capturado nada. Pasadas setenta y cinco, el árbitro da por terminada la partida."
+ },
+ "perpetual": {
+  "en": "A series of checks that the king cannot escape. It saves games that were otherwise lost.",
+  "text": "Una serie de jaques de los que el rey no puede escapar. Salva partidas que de otro modo estaban perdidas."
+ },
+ "resign": {
+  "en": "To give up a game that cannot be saved. The king is not taken in chess: the loser resigns or is mated.",
+  "text": "Abandonar una partida que ya no se puede salvar. En el ajedrez no se captura al rey: quien pierde abandona o recibe jaque mate."
+ },
+ "touch-move": {
+  "en": "A player who deliberately touches a piece must move it, or capture it if it is the rival's. To put a piece right on its square one says \"j'adoube\" or \"I adjust\" first.",
+  "text": "El jugador que toca deliberadamente una pieza debe moverla, o capturarla si es del rival. Para colocar una pieza correctamente en su casilla se dice primero «compongo» o «j'adoube»."
+ },
+ "adoube": {
+  "en": "French for \"I adjust\". Said before touching a piece only to centre it on its square, so that the touch-move rule does not apply.",
+  "text": "Del francés «j'adoube» («ajusto»). Se dice antes de tocar una pieza únicamente para centrarla en su casilla, de modo que no se aplique la regla de pieza tocada, pieza movida."
+ },
+ "algebraic": {
+  "en": "The way of writing moves used today. Each square has a name, letter and number, and a move is the initial of the piece and the square it goes to: Nf3. Pawns have no initial: e4. A capture has an x, check a +, mate a #. When two equal pieces can go to the square, the file or the rank it came from is added: Nbd2, R1e2.",
+  "text": "La forma de escribir las jugadas que se usa hoy. Cada casilla tiene un nombre, letra y número, y una jugada se escribe con la inicial de la pieza y la casilla a la que va: Nf3. Los peones no llevan inicial: e4. Una captura lleva una x, el jaque un + y el mate un #. Cuando dos piezas iguales pueden ir a la casilla, se añade la columna o la fila de la que procede: Nbd2, R1e2."
+ },
+ "descriptive": {
+  "en": "The way of writing of most English and Spanish books until about 1980. Files bear the name of the piece that begins on them and each player counts the ranks from their own side, so every square has two names: White's e4 is P-K4 in English and P4R in Spanish, and Black's e5 is written the same.",
+  "text": "La forma de escribir de la mayoría de los libros ingleses y españoles hasta alrededor de 1980. Las columnas llevan el nombre de la pieza que se sitúa en ellas al inicio y cada jugador cuenta las filas desde su propio lado, de modo que cada casilla tiene dos nombres: el e4 de las blancas es P-K4 en inglés y P4R en español, y el e5 de las negras se escribe igual."
+ },
+ "figurine": {
+  "en": "Algebraic notation with a small drawing of the piece in place of its initial, so it reads the same in every language.",
+  "text": "La notación algebraica con un pequeño dibujo de la pieza en lugar de su inicial, de modo que se lee igual en todos los idiomas."
+ },
+ "long-algebraic": {
+  "en": "It writes both the square a piece leaves and the one it goes to: Ng1-f3. It is longer, and leaves no doubt.",
+  "text": "Anota tanto la casilla de la que sale la pieza como aquella a la que va: Ng1-f3. Es más larga y no deja lugar a dudas."
+ },
+ "icc": {
+  "en": "The notation of correspondence chess between countries, only with figures: files are also numbered, and 5254 is e2–e4.",
+  "text": "La notación del ajedrez por correspondencia entre países, solo con cifras: las columnas también se numeran, y 5254 equivale a e2–e4."
+ },
+ "fen": {
+  "en": "A line of text that describes one position: the pieces rank by rank, who is to move, the castling rights, the en passant square and the move counters. Programs use it to exchange positions.",
+  "text": "Una línea de texto que describe una posición: las piezas fila por fila, a quién le toca mover, los derechos de enroque, la casilla de captura al paso y los contadores de jugadas. Los programas la usan para intercambiar posiciones."
+ },
+ "pgn": {
+  "en": "The text format for whole games, with their players, event and date, moves, variations and comments. Any chess program reads it.",
+  "text": "El formato de texto para partidas completas, con sus jugadores, evento y fecha, jugadas, variantes y comentarios. Cualquier programa de ajedrez lo lee."
+ },
+ "signs": {
+  "en": "Marks after a move: ! good, !! brilliant, ? mistake, ?? blunder, !? interesting, ?! doubtful. For positions: = equal, += or ⩲ White is slightly better, ± White is better, +- White is winning, and the reverse for Black.",
+  "text": "Signos tras una jugada: ! buena, !! brillante, ? error, ?? error grave, !? interesante, ?! dudosa. Para las posiciones: = igualdad, += o ⩲ las blancas están ligeramente mejor, ± las blancas están mejor, +- las blancas ganan, y lo contrario para las negras."
+ },
+ "variation": {
+  "en": "A series of moves that could have been played instead of those of the game, or a named branch of an opening. A subvariation is a branch of a variation.",
+  "text": "Serie de jugadas que podrían haberse jugado en lugar de las de la partida, o una rama con nombre de una apertura. Una subvariante es una rama de una variante."
+ },
+ "fork": {
+  "en": "One piece attacks two or more at the same time. Knights are the masters of it, and pawns do it too.",
+  "text": "Una pieza ataca a dos o más a la vez. Los caballos son los maestros en esto, y los peones también lo hacen."
+ },
+ "pin": {
+  "en": "A piece cannot move, or should not, because it would uncover a more valuable one behind it. If the king is behind, the pin is absolute and the piece cannot legally leave the line.",
+  "text": "Una pieza no puede moverse, o no debe, porque descubriría otra más valiosa situada detrás. Si detrás está el rey, la clavada es absoluta y la pieza no puede abandonar legalmente la línea."
+ },
+ "skewer": {
+  "en": "A pin turned round: the valuable piece stands in front, must move, and the one behind is lost.",
+  "text": "Una clavada al revés; la pieza valiosa está delante, tiene que moverse y la de detrás se pierde."
+ },
+ "discovered": {
+  "en": "A piece moves away and opens the line of another behind it. If the opened line gives check, the piece that moves can do almost anything, since the check must be answered.",
+  "text": "Una pieza se aparta y abre la línea de otra situada detrás. Si la línea abierta da jaque, la pieza que se mueve puede hacer casi cualquier cosa, ya que el jaque debe responderse."
+ },
+ "double-check": {
+  "en": "A discovered check in which the piece that moves gives check too. Only a king move answers it.",
+  "text": "Un jaque descubierto en el que la pieza que se mueve también da jaque. Solo una jugada de rey puede responder a él."
+ },
+ "windmill": {
+  "en": "A rook and a bishop give direct and discovered checks in turn, and the rook takes something each time. Torre did it to Lasker in Moscow in 1925.",
+  "text": "Una torre y un alfil dan jaques directos y a la descubierta por turnos, y la torre captura algo cada vez. Torre se lo hizo a Lasker en Moscú en 1925."
+ },
+ "deflection": {
+  "en": "A defender is forced to leave the square or the line it was guarding. Here the black queen guards e8, and if it takes, the rook mates.",
+  "text": "Un defensor se ve obligado a abandonar la casilla o la línea que vigilaba. Aquí la dama negra vigila e8 y, si captura, la torre da mate."
+ },
+ "decoy": {
+  "en": "A sacrifice that draws a piece, often the king, to a square where it is worse. So Réti beat Tartakower in Vienna in 1910: the queen draws the king into a double check.",
+  "text": "Un sacrificio que atrae una pieza, a menudo el rey, a una casilla donde está peor. Así venció Réti a Tartakower en Viena en 1910: la dama atrae al rey a un jaque doble."
+ },
+ "overload": {
+  "en": "A piece has more than one task to defend. When it carries out one, it fails in the other.",
+  "text": "Una pieza tiene más de una tarea que defender. Cuando cumple una, falla en la otra."
+ },
+ "interference": {
+  "en": "A piece is placed between an enemy piece and what it was defending.",
+  "text": "Se coloca una pieza entre una pieza enemiga y lo que esta defendía."
+ },
+ "clearance": {
+  "en": "A piece leaves a square or a line, often with a sacrifice, so that another can use it.",
+  "text": "Una pieza abandona una casilla o una línea, a menudo con un sacrificio, para que otra pueda utilizarla."
+ },
+ "removing": {
+  "en": "The piece that defends is captured or driven away, and what it defended falls. Here only the knight guards h7.",
+  "text": "Se captura o se expulsa la pieza que defiende, y cae lo que defendía. Aquí solo el caballo protege h7."
+ },
+ "zwischenzug": {
+  "en": "In place of the move everyone expects, usually a recapture, another is played first with a threat that must be answered. The word is German for \"in-between move\".",
+  "text": "En lugar de la jugada que todos esperan, normalmente una recaptura, se juega primero otra con una amenaza que debe ser respondida. La palabra es alemana y significa «jugada intermedia»."
+ },
+ "desperado": {
+  "en": "A piece that is lost anyway sells itself as dearly as it can.",
+  "text": "Una pieza que está perdida de todos modos se vende lo más caro que puede."
+ },
+ "sacrifice": {
+  "en": "Material given up on purpose for something that is worth more: an attack, time, a mate. A real sacrifice cannot be calculated to the end; a sham one gets its price back at once.",
+  "text": "Material entregado a propósito a cambio de algo que vale más: un ataque, tiempo, un mate. Un sacrificio real no puede calcularse hasta el final; uno fingido recupera su precio de inmediato."
+ },
+ "combination": {
+  "en": "A forced series of moves, usually with a sacrifice, that leads to a clear gain.",
+  "text": "Una serie forzada de jugadas, generalmente con un sacrificio, que conduce a una ganancia clara."
+ },
+ "back-rank": {
+  "en": "A rook or queen mates on the last rank, where the king is shut in by its own pawns. A pawn move that gives the king a square prevents it.",
+  "text": "Una torre o una dama da mate en la última fila, donde el rey queda encerrado por sus propios peones. Un movimiento de peón que le abra una casilla al rey lo impide."
+ },
+ "smothered": {
+  "en": "A knight mates a king that its own pieces leave without air. The classic way gives up the queen first.",
+  "text": "Un caballo da mate a un rey al que sus propias piezas dejan sin aire. La forma clásica entrega primero la dama."
+ },
+ "arabian": {
+  "en": "Rook and knight mate a king in the corner: the knight defends the rook and takes away the free square.",
+  "text": "La torre y el caballo dan mate al rey en la esquina: el caballo defiende a la torre y le quita la casilla libre."
+ },
+ "anastasia": {
+  "en": "A knight on e7 and a rook or queen on the h-file mate a king at the edge. It takes its name from a novel by Wilhelm Heinse of 1803.",
+  "text": "Un caballo en e7 y una torre o una dama en la columna h dan mate a un rey en el borde. Toma su nombre de una novela de Wilhelm Heinse de 1803."
+ },
+ "boden": {
+  "en": "Two bishops on crossed diagonals mate a king that has castled long. It is named after the Englishman Samuel Boden.",
+  "text": "Dos alfiles en diagonales cruzadas dan mate a un rey que ha enrocado largo. Debe su nombre al inglés Samuel Boden."
+ },
+ "legal": {
+  "en": "White lets the queen be taken and mates with three minor pieces. Legal, Philidor's teacher, played it in Paris in the 18th century.",
+  "text": "Las blancas permiten que les tomen la dama y dan mate con tres piezas menores. Legal, maestro de Philidor, lo jugó en París en el siglo XVIII."
+ },
+ "scholars": {
+  "en": "Mate in four moves on f7. A careful answer to the first threat stops it, and then the early queen only loses time.",
+  "text": "Mate en cuatro jugadas en f7. Una respuesta cuidadosa a la primera amenaza lo detiene, y entonces la dama prematura solo pierde tiempo."
+ },
+ "fools": {
+  "en": "The shortest mate there is, in two moves, when White opens the king's own diagonal.",
+  "text": "El mate más corto que existe, en dos jugadas, cuando las blancas abren la diagonal del propio rey."
+ },
+ "greek-gift": {
+  "en": "The bishop is given up on h7 to bring out the castled king, and knight and queen go after it. Greco already showed it in the 17th century.",
+  "text": "Se entrega el alfil en h7 para desalojar al rey enrocado, y caballo y dama van a por él. Greco ya lo mostró en el siglo XVII."
+ },
+ "battery": {
+  "en": "Two pieces that work on the same line, one behind the other: queen and bishop on a diagonal, or two rooks on a file.",
+  "text": "Dos piezas que actúan sobre la misma línea, una detrás de la otra: dama y alfil en una diagonal, o dos torres en una columna."
+ },
+ "initiative": {
+  "en": "The side that makes the threats has it, and the other must answer. It is worth material, but it fades if it is not used.",
+  "text": "Tiene la iniciativa el bando que formula las amenazas, y el otro debe responder. Vale material, pero se desvanece si no se aprovecha."
+ },
+ "tempo": {
+  "en": "A move seen as a unit of time. One gains a tempo by developing with a threat and loses it by moving the same piece twice without need.",
+  "text": "Una jugada considerada como unidad de tiempo. Se gana un tiempo al desarrollar con amenaza y se pierde al mover dos veces la misma pieza sin necesidad."
+ },
+ "development": {
+  "en": "Bringing the pieces from their first squares to where they are of use. Falling behind is the usual cause of quick defeats.",
+  "text": "Llevar las piezas desde sus casillas iniciales hasta donde resultan útiles. Quedarse atrás en el desarrollo es la causa habitual de las derrotas rápidas."
+ },
+ "gambit": {
+  "en": "An opening that gives up a pawn, or more, for quick development or for the centre. The word comes from the Italian for tripping someone up.",
+  "text": "Una apertura que entrega un peón, o más, a cambio de un desarrollo rápido o del centro. La palabra proviene del italiano, donde significa hacer tropezar a alguien."
+ },
+ "fianchetto": {
+  "en": "A bishop is developed on the long diagonal from b2, g2, b7 or g7, behind a pawn moved one square. Without that bishop the squares around it become weak.",
+  "text": "Se desarrolla un alfil en la diagonal larga desde b2, g2, b7 o g7, detrás de un peón avanzado una casilla. Sin ese alfil, las casillas que lo rodean se debilitan."
+ },
+ "outpost": {
+  "en": "A square in enemy land that no enemy pawn can attack, defended by a pawn of one's own. A knight there is often worth a rook.",
+  "text": "Una casilla en territorio enemigo que ningún peón enemigo puede atacar, defendida por un peón propio. Un caballo allí suele valer una torre."
+ },
+ "weak-square": {
+  "en": "A square that can no longer be defended with pawns. The enemy settles pieces there.",
+  "text": "Casilla que ya no puede defenderse con peones. El enemigo instala allí sus piezas."
+ },
+ "bad-bishop": {
+  "en": "A bishop shut in by its own pawns, fixed on squares of its colour. The good bishop has its pawns on the other colour.",
+  "text": "Un alfil encerrado por sus propios peones, fijados en casillas de su color. El alfil bueno tiene sus peones en el color contrario."
+ },
+ "bishop-pair": {
+  "en": "Having both bishops against bishop and knight or two knights. It is an advantage in open positions, where they rule both colours.",
+  "text": "Tener los dos alfiles frente a alfil y caballo o a dos caballos. Es una ventaja en las posiciones abiertas, donde dominan ambos colores."
+ },
+ "opposite-bishops": {
+  "en": "Each side has one bishop and they move on different colours. Endgames are often drawn even with two extra pawns; with more pieces they favour the attacker.",
+  "text": "Cada bando tiene un alfil y se mueven por casillas de distinto color. Los finales suelen ser tablas incluso con dos peones de más; con más piezas favorecen al atacante."
+ },
+ "doubled": {
+  "en": "Two pawns of one side on the same file. They are hard to defend and to move, but they open files for the rooks.",
+  "text": "Dos peones del mismo bando en la misma columna. Son difíciles de defender y de mover, pero abren columnas para las torres."
+ },
+ "isolated": {
+  "en": "A pawn with none of its own on the files beside it, so only pieces can defend it. The one on d4 gives space and attack in the middlegame and is a weakness in the endgame.",
+  "text": "Un peón sin peones propios en las columnas contiguas, de modo que solo las piezas pueden defenderlo. El de d4 da espacio y ataque en el medio juego y es una debilidad en el final."
+ },
+ "backward": {
+  "en": "A pawn whose neighbours have gone ahead and which cannot advance without being lost. The square in front of it is a target.",
+  "text": "Un peón cuyos vecinos se han adelantado y que no puede avanzar sin perderse. La casilla situada delante de él es un objetivo."
+ },
+ "passed": {
+  "en": "A pawn that no enemy pawn can stop on its way to promotion. Nimzowitsch called it a criminal that should be kept under lock and key.",
+  "text": "Un peón que ningún peón enemigo puede detener en su camino hacia la coronación. Nimzowitsch lo llamó criminal y decía que debía mantenerse bajo llave."
+ },
+ "connected": {
+  "en": "Two passed pawns side by side that defend each other. On the sixth rank they usually beat a rook.",
+  "text": "Dos peones pasados contiguos, que se defienden entre sí. En la sexta fila suelen imponerse a una torre."
+ },
+ "majority": {
+  "en": "More pawns than the rival on one wing. Advanced well, it makes a passed pawn.",
+  "text": "Más peones que el rival en un flanco. Bien avanzada, crea un peón pasado."
+ },
+ "minority": {
+  "en": "Fewer pawns attack more, to leave a weak one among them. The model is b2–b4–b5 in the Exchange Variation of the Queen's Gambit.",
+  "text": "Menos peones atacan más, para dejar uno débil entre ellos. El modelo es b2–b4–b5 en la variante del cambio del gambito de dama."
+ },
+ "chain": {
+  "en": "Pawns that defend each other along a diagonal. It is attacked at its base, the only one without a pawn to defend it.",
+  "text": "Peones que se defenden entre sí a lo largo de una diagonal. Se ataca en su base, la única que no tiene un peón que la defienda."
+ },
+ "hanging-pawns": {
+  "en": "Two pawns side by side, usually on c and d, with no others on the neighbouring files. They command space, and need pieces to defend them.",
+  "text": "Dos peones contiguos, normalmente en c y d, sin otros en las columnas vecinas. Dominan espacio y necesitan piezas que los defiendan."
+ },
+ "blockade": {
+  "en": "A piece is placed right in front of a pawn to stop it. The knight does it best. The idea comes from Nimzowitsch.",
+  "text": "Se coloca una pieza justo delante de un peón para detenerlo. El caballo es el que mejor lo hace. La idea procede de Nimzowitsch."
+ },
+ "prophylaxis": {
+  "en": "Preventing what the rival wants before going on with one's own plan. Petrosian and Karpov were masters of it.",
+  "text": "Impedir lo que el rival pretende antes de seguir con el plan propio. Petrosian y Karpov fueron maestros en ello."
+ },
+ "overprotection": {
+  "en": "Defending an important point more times than needed. According to Nimzowitsch, the pieces that do it gain in strength.",
+  "text": "Defender un punto importante más veces de las necesarias. Según Nimzowitsch, las piezas que lo hacen ganan en fuerza."
+ },
+ "space": {
+  "en": "The squares behind one's own pawns. Whoever has more manoeuvres better; the other side is helped by exchanges.",
+  "text": "Las casillas situadas detrás de los peones propios. Quien dispone de más espacio maniobra mejor; al otro bando le favorecen los cambios."
+ },
+ "exchange": {
+  "en": "The difference between a rook and a minor piece. Giving a rook for a bishop or a knight on purpose is a positional exchange sacrifice, dear to Petrosian.",
+  "text": "La diferencia entre una torre y una pieza menor. Entregar a propósito una torre por un alfil o un caballo es un sacrificio posicional de calidad, muy del gusto de Petrosian."
+ },
+ "simplify": {
+  "en": "Exchanging pieces to go to an easier position, above all with extra material or under attack.",
+  "text": "La simplificación consiste en cambiar piezas para llegar a una posición más sencilla, sobre todo cuando se tiene material de más o se está bajo ataque."
+ },
+ "open-game": {
+  "en": "Open positions have few pawns in the centre and favour bishops and speed. In closed ones the pawns are locked, and knights and slow plans do better.",
+  "text": "Las posiciones abiertas tienen pocos peones en el centro y favorecen a los alfiles y la rapidez. En las cerradas, los peones están bloqueados, y los caballos y los planes lentos funcionan mejor."
+ },
+ "counterplay": {
+  "en": "The threats that the side under pressure makes for itself, instead of only defending.",
+  "text": "Las amenazas que se crea el bando presionado, en lugar de limitarse a defenderse."
+ },
+ "luft": {
+  "en": "German for \"air\": a pawn move in front of the castled king that gives it a square and prevents mate on the back rank.",
+  "text": "Alemán para «aire»: un movimiento de peón delante del rey enrocado que le da una casilla y evita el mate en la primera fila."
+ },
+ "en-prise": {
+  "en": "French for \"able to be taken\": said of a piece that is attacked and not well defended.",
+  "text": "Del francés: se dice de una pieza que está atacada y no bien defendida, y que por tanto se puede capturar."
+ },
+ "kingside": {
+  "en": "The halves of the board: files e to h, and a to d.",
+  "text": "Las mitades del tablero: las columnas e a h, y a a d."
+ },
+ "opposition": {
+  "en": "The kings face each other with one square between them, and the one that does not have to move has the advantage: the other must give way. Here Black to move loses and White to move only draws.",
+  "text": "Los reyes se enfrentan con una casilla entre ellos, y quien no tiene que mover lleva ventaja: el otro debe ceder el paso. Aquí, con las negras a mover, se pierde; con las blancas a mover, solo se hacen tablas."
+ },
+ "zugzwang": {
+  "en": "Any move makes the position worse, and yet one must move. It decides many pawn endgames. In the diagram whoever has to move loses the pawn, and the game with it. The word is German for \"compulsion to move\".",
+  "text": "Cualquier jugada empeora la posición y, sin embargo, hay que mover. Decide muchos finales de peones. En el diagrama, quien tenga que mover pierde el peón y, con él, la partida. La palabra es alemana y significa «obligación de mover»."
+ },
+ "square-rule": {
+  "en": "It tells whether a king catches a passed pawn. Draw a square from the pawn to the last rank: if the king gets into it, it arrives in time.",
+  "text": "Indica si un rey alcanza a un peón pasado. Traza un cuadrado desde el peón hasta la última fila: si el rey entra en él, llega a tiempo."
+ },
+ "triangulation": {
+  "en": "The king takes three moves to reach a square it could reach in two, so that the same position comes with the other side to move.",
+  "text": "El rey emplea tres jugadas en llegar a una casilla a la que podría llegar en dos, de modo que se obtiene la misma posición con el turno del otro bando."
+ },
+ "key-squares": {
+  "en": "Squares that win if the king reaches them. For a pawn on e4 they are d6, e6 and f6.",
+  "text": "Casillas que ganan si el rey llega a ellas. Para un peón en e4 son d6, e6 y f6."
+ },
+ "lucena": {
+  "en": "The basic win of rook and pawn against rook: the king is in front of the pawn on the seventh rank, and the rook on the fourth makes a bridge that shields it from checks.",
+  "text": "La victoria básica de torre y peón contra torre: el rey está delante del peón en la séptima fila, y la torre en la cuarta tiende un puente que lo protege de los jaques."
+ },
+ "philidor-position": {
+  "en": "The basic draw of rook against rook and pawn: the defender's rook holds the rank in front of the pawn until it advances, and then gives checks from behind.",
+  "text": "Las tablas básicas de torre contra torre y peón: la torre defensora se sitúa en la fila delante del peón hasta que este avanza, y luego da jaques desde detrás."
+ },
+ "reti": {
+  "en": "A king moves along a diagonal with two aims at once: to catch a pawn and to help its own. Richard Réti showed it in 1921 in a study that seems impossible.",
+  "text": "Un rey se desplaza por una diagonal con dos objetivos a la vez: capturar un peón y ayudar al suyo. Richard Réti lo demostró en 1921 en un estudio que parece imposible."
+ },
+ "rook-behind": {
+  "en": "Rooks belong behind passed pawns, one's own or the rival's: each step of the pawn gives them more room.",
+  "text": "Las torres van detrás de los peones pasados, propios o del rival: cada paso del peón les da más espacio."
+ },
+ "wrong-bishop": {
+  "en": "Bishop and rook's pawn do not win if the bishop does not control the promotion square and the enemy king reaches the corner.",
+  "text": "Alfil y peón de torre no ganan si el alfil no controla la casilla de coronación y el rey enemigo llega a la esquina."
+ },
+ "fortress": {
+  "en": "A position that cannot be broken into, whatever extra material the rival has.",
+  "text": "Una posición impenetrable, por mucho material extra que tenga el rival."
+ },
+ "basic-mates": {
+  "en": "Queen, rook, two bishops, or bishop and knight, always with the king, force mate against a bare king. Two knights cannot force it.",
+  "text": "La dama, la torre, los dos alfiles o alfil y caballo, siempre con el rey, fuerzan el mate contra un rey solo. Dos caballos no pueden forzarlo."
+ },
+ "study": {
+  "en": "A composed position with one way to win or draw, made for its beauty.",
+  "text": "Una posición compuesta con una única forma de ganar o hacer tablas, creada por su belleza."
+ },
+ "problem": {
+  "en": "A composed position in which one must mate in a given number of moves. The first move, or key, should be only one and hard to see.",
+  "text": "Una posición compuesta en la que hay que dar mate en un número determinado de jugadas. La primera jugada, o clave, debe ser única y difícil de ver."
+ },
+ "blunder": {
+  "en": "A move so bad that it changes the result.",
+  "text": "Una jugada tan mala que cambia el resultado."
+ },
+ "fingerfehler": {
+  "en": "German for \"finger slip\": the hand plays something other than what was thought.",
+  "text": "La mano juega algo distinto de lo que se había pensado. La palabra es alemana: «error del dedo»."
+ },
+ "patzer": {
+  "en": "A weak player, said with affection or without it. From a German word for bungling.",
+  "text": "Un jugador débil, dicho con cariño o sin él. De una palabra alemana que significa chapucero."
+ },
+ "kibitzer": {
+  "en": "Somebody who watches a game and comments on it, often unasked.",
+  "text": "Alguien que observa una partida y hace comentarios sobre ella, a menudo sin que nadie se lo pida."
+ },
+ "zeitnot": {
+  "en": "Having too many moves to make and too little time on the clock.",
+  "text": "Tener demasiadas jugadas por hacer y muy poco tiempo en el reloj."
+ },
+ "clock": {
+  "en": "Two clocks joined, of which only that of the player to move runs. Whoever runs out of time loses, unless the rival has nothing to mate with.",
+  "text": "Dos relojes unidos, de los que solo funciona el del jugador al que le toca mover. Quien se queda sin tiempo pierde, salvo que el rival no tenga con qué dar mate."
+ },
+ "increment": {
+  "en": "Seconds added to the clock with each move, so that nobody loses a won game for lack of time. Bobby Fischer patented a clock that did it.",
+  "text": "Segundos que se añaden al reloj con cada jugada, para que nadie pierda una partida ganada por falta de tiempo. Bobby Fischer patentó un reloj que lo hacía."
+ },
+ "time-controls": {
+  "en": "The kinds of play by time. For FIDE, blitz is ten minutes or less for each player, rapid is more than ten and less than sixty, and classical is longer. Bullet, of two minutes or less, is played on the internet.",
+  "text": "Las modalidades según el tiempo de juego. Para la FIDE, el relámpago es de diez minutos o menos por jugador, el rápido es de más de diez y menos de sesenta, y el clásico es más largo. El bullet, de dos minutos o menos, se juega en internet."
+ },
+ "elo": {
+  "en": "A number for the strength of a player, worked out from results against others. Arpad Elo devised it and FIDE took it up in 1970. With 200 points more one expects about three points of every four.",
+  "text": "Un número que mide la fuerza de un jugador, calculado a partir de sus resultados contra otros. Lo ideó Arpad Elo y la FIDE lo adoptó en 1970. Con 200 puntos más, se espera obtener unos tres puntos de cada cuatro."
+ },
+ "titles": {
+  "en": "FIDE grants for life, from the highest: grandmaster (GM), international master (IM), FIDE master (FM) and candidate master (CM), and the women's titles WGM, WIM, WFM and WCM. A grandmaster needs three norms and a rating of 2500.",
+  "text": "La FIDE otorga títulos vitalicios, de mayor a menor: gran maestro (GM), maestro internacional (IM), maestro FIDE (FM) y candidato a maestro (CM), además de los títulos femeninos WGM, WIM, WFM y WCM. Para obtener el título de gran maestro se necesitan tres normas y una puntuación Elo de 2500."
+ },
+ "round-robin": {
+  "en": "A tournament in which each player meets all the others, once or twice.",
+  "text": "Un torneo en el que cada jugador se enfrenta a todos los demás, una o dos veces."
+ },
+ "swiss": {
+  "en": "For many players and few rounds: in each round those with the same score meet, and nobody plays the same rival twice.",
+  "text": "Para muchos jugadores y pocas rondas: en cada ronda se enfrentan quienes tienen la misma puntuación, y nadie juega dos veces contra el mismo rival."
+ },
+ "tie-break": {
+  "en": "What decides between players with the same score: quick games, or a sum of the points of their rivals, as in the Buchholz and Sonneborn–Berger systems.",
+  "text": "Lo que decide entre jugadores con los mismos puntos: partidas rápidas, o la suma de los puntos de sus rivales, como en los sistemas Buchholz y Sonneborn–Berger."
+ },
+ "simul": {
+  "en": "One strong player meets many at once, going from board to board.",
+  "text": "Un jugador fuerte se enfrenta a muchos a la vez, yendo de tablero en tablero."
+ },
+ "blindfold": {
+  "en": "Playing without seeing the board, only with the moves said aloud. Philidor, Morphy, Pillsbury, Alekhine and Najdorf gave famous displays.",
+  "text": "Jugar sin ver el tablero, solo con las jugadas dichas en voz alta. Philidor, Morphy, Pillsbury, Alekhine y Najdorf ofrecieron exhibiciones famosas."
+ },
+ "correspondence": {
+  "en": "Chess with days for each move, by post in the past and on servers today.",
+  "text": "Ajedrez con días por jugada, por correo en el pasado y en servidores hoy en día."
+ },
+ "adjournment": {
+  "en": "Long games used to stop until another day. The player to move wrote the next move and sealed it in an envelope. It disappeared in the 1990s, because of computers.",
+  "text": "Las partidas largas solían interrumpirse hasta otro día. El jugador al que le tocaba mover escribía la jugada siguiente y la guardaba en un sobre cerrado. Desapareció en los años noventa, a causa de los ordenadores."
+ },
+ "theory": {
+  "en": "What is known of the openings from games and analysis. A good move that had never been played is a novelty.",
+  "text": "Lo que se conoce de las aperturas a partir de partidas y análisis. Una buena jugada que nunca se ha jugado es una novedad."
+ },
+ "eco": {
+  "en": "A letter from A to E and two figures that name each opening: the Najdorf is B90 to B99. It comes from the Yugoslav encyclopaedia of the 1970s.",
+  "text": "Una letra de la A a la E y dos cifras que nombran cada apertura: la Najdorf es de B90 a B99. Procede de la enciclopedia yugoslava de los años setenta."
+ },
+ "transposition": {
+  "en": "Reaching a known position with the moves in another order.",
+  "text": "Llegar a una posición conocida con las jugadas en otro orden."
+ },
+ "kriegspiel": {
+  "en": "A kind of chess in which each player sees only their own pieces, and an arbiter tells which moves are possible.",
+  "text": "Una modalidad del ajedrez en la que cada jugador ve solo sus propias piezas y un árbitro indica qué movimientos son posibles."
+ },
+ "chess960": {
+  "en": "Bobby Fischer's idea of 1996: the pieces of the first rank begin in one of 960 orders, the same for both, so openings learnt by heart are of no use.",
+  "text": "La idea de Bobby Fischer de 1996: las piezas de la primera fila comienzan en uno de 960 órdenes, el mismo para ambos jugadores, de modo que las aperturas aprendidas de memoria no sirven."
+ },
+ "engine": {
+  "en": "A program that calculates the best moves. Deep Blue beat Kasparov in 1997, and today no human matches Stockfish. Tablebases know the exact result of every position with seven pieces or fewer.",
+  "text": "Un programa que calcula las mejores jugadas. Deep Blue derrotó a Kasparov en 1997, y hoy ningún humano puede competir con Stockfish. Las tablas de finales conocen el resultado exacto de toda posición con siete piezas o menos."
+ },
+ "hypermodernism": {
+  "en": "The school of Réti, Nimzowitsch and Breyer in the 1920s: the centre can also be ruled from afar, with pieces, and the rival's pawns there become targets.",
+  "text": "La escuela de Réti, Nimzowitsch y Breyer en los años veinte: el centro también puede dominarse desde lejos, con piezas, y los peones del rival en él se convierten en objetivos."
+ },
+ "sitzfleisch": {
+  "en": "German for the patience to stay seated for hours, waiting for the rival to tire.",
+  "text": "La paciencia de permanecer sentado durante horas hasta que el rival se cansa. La palabra es alemana."
+ },
+ "open-games": {
+  "en": "Those that begin 1.e4 e5. The oldest: they were nearly all that was played until the end of the 19th century, and they lead to quick development and open lines.",
+  "text": "Los que comienzan con 1.e4 e5. Son los más antiguos: casi no se jugaba otra cosa hasta finales del siglo XIX, y conducen a un rápido desarrollo y a líneas abiertas."
+ },
+ "semi-open": {
+  "en": "Those in which Black answers 1.e4 with something other than 1...e5: Sicilian, French, Caro-Kann, Pirc and others.",
+  "text": "Aquellos en los que las negras responden a 1.e4 con algo distinto de 1...e5: la siciliana, la francesa, la Caro-Kann, la Pirc y otras."
+ },
+ "closed-games": {
+  "en": "Those that begin 1.d4 d5, and in a wide sense all those of 1.d4. The centre opens later than after 1.e4 e5.",
+  "text": "Los que comienzan 1.d4 d5 y, en sentido amplio, todos los de 1.d4. El centro se abre más tarde que tras 1.e4 e5."
+ },
+ "flank": {
+  "en": "White begins from the sides, with c4, Nf3, b3 or f4, and leaves the central pawns for later.",
+  "text": "Las blancas comienzan por los flancos, con c4, Nf3, b3 o f4, y dejan los peones centrales para más tarde."
+ },
+ "ruy-lopez": {
+  "en": "White puts pressure on the knight that defends e5. The priest Ruy López de Segura studied it in his book of 1561, and it is still the main test of 1...e5. Morphy's move 3...a6 is the usual answer.",
+  "text": "Las blancas presionan sobre el caballo que defiende e5. El clérigo Ruy López de Segura lo estudió en su libro de 1561, y sigue siendo la prueba principal de 1...e5. La jugada 3...a6 de Morphy es la respuesta habitual."
+ },
+ "marshall": {
+  "en": "Black gives a pawn in the Ruy Lopez for a lasting attack on the king. Frank Marshall played it against Capablanca in New York in 1918, and lost to a famous defence.",
+  "text": "Las negras entregan un peón en la apertura española a cambio de un ataque duradero contra el rey. Frank Marshall lo jugó contra Capablanca en Nueva York en 1918 y perdió ante una defensa famosa."
+ },
+ "berlin": {
+  "en": "A solid answer to the Ruy Lopez that often goes at once to an endgame without queens. Kramnik used it in 2000 to take the title from Kasparov, who did not win a single game.",
+  "text": "Una respuesta sólida a la apertura española que a menudo desemboca de inmediato en un final sin damas. Kramnik la empleó en 2000 para arrebatarle el título a Kasparov, que no ganó ni una sola partida."
+ },
+ "italian": {
+  "en": "The bishop aims at f7, Black's weakest point. It is one of the oldest openings that are known, played already by Greco, and it is popular again among the best players in its slow form with d3.",
+  "text": "El alfil apunta a f7, el punto más débil de las negras. Es una de las aperturas más antiguas que se conocen, ya la jugaba Greco, y vuelve a ser popular entre los mejores jugadores en su forma lenta con d3."
+ },
+ "evans": {
+  "en": "White gives the b-pawn to gain time and build a strong centre. The Welsh sea captain William Evans devised it in the 1820s. The Evergreen Game began this way.",
+  "text": "Las blancas entregan el peón b para ganar tiempo y construir un centro fuerte. El capitán de mar galés William Evans lo ideó en la década de 1820. La Siempreviva comenzó así."
+ },
+ "two-knights": {
+  "en": "Black attacks e4 instead of copying the bishop. White can go straight for f7 with 4.Ng5, and then Black gives a pawn for quick play.",
+  "text": "Las negras atacan e4 en lugar de copiar el alfil. Las blancas pueden ir directamente a por f7 con 4.Ng5, y entonces las negras entregan un peón a cambio de un juego rápido."
+ },
+ "fried-liver": {
+  "en": "White gives a knight on f7 and draws the black king to the middle of the board. The name is Italian.",
+  "text": "Las blancas entregan un caballo en f7 y atraen al rey negro al centro del tablero. El nombre es italiano."
+ },
+ "scotch": {
+  "en": "White opens the centre at once. It is named after a match by letters between Edinburgh and London that began in 1824. Kasparov brought it back in 1990.",
+  "text": "Las blancas abren el centro de inmediato. Debe su nombre a un match por correspondencia entre Edimburgo y Londres que comenzó en 1824. Kasparov lo recuperó en 1990."
+ },
+ "four-knights": {
+  "en": "Both sides bring out both knights first. Solid and symmetrical.",
+  "text": "Ambos bandos desarrollan primero sus dos caballos. Sólida y simétrica."
+ },
+ "petrov": {
+  "en": "Black does not defend e5 but attacks e4 in turn. It has a name for being safe. After 3.Nxe5 Black must play 3...d6 before taking on e4.",
+  "text": "Las negras no defienden e5, sino que atacan a su vez e4. Tiene fama de segura. Tras 3.Nxe5, las negras deben jugar 3...d6 antes de capturar en e4."
+ },
+ "philidor-defence": {
+  "en": "Solid, and a little cramped because it shuts in the king's bishop. Philidor recommended it in the 18th century.",
+  "text": "Sólida, aunque algo estrecha, pues encierra al alfil del rey. Philidor la recomendó en el siglo XVIII."
+ },
+ "kings-gambit": {
+  "en": "White gives a pawn to open the f-file and take the centre. It ruled the romantic 19th century, and the Immortal Game began with it.",
+  "text": "Las blancas entregan un peón para abrir la columna f y dominar el centro. Reinó en el siglo XIX romántico, y la partida inmortal comenzó con él."
+ },
+ "vienna": {
+  "en": "White develops the queen's knight first and keeps f4 in reserve.",
+  "text": "Las blancas desarrollan primero el caballo de dama y reservan f4."
+ },
+ "bishops-opening": {
+  "en": "The bishop comes out before the knight, often to reach the Italian Game while avoiding the Petrov.",
+  "text": "El alfil sale antes que el caballo, a menudo para llegar a la apertura italiana evitando la Petrov."
+ },
+ "danish": {
+  "en": "White gives two pawns for two bishops that aim at the black king.",
+  "text": "Las blancas entregan dos peones a cambio de dos alfiles que apuntan al rey negro."
+ },
+ "sicilian": {
+  "en": "The most played answer to 1.e4. Black fights for d4 with a side pawn, and the position stops being symmetrical from the first move, so both sides play to win.",
+  "text": "La respuesta más jugada a 1.e4. Las negras luchan por d4 con un peón de flanco, y la posición deja de ser simétrica desde la primera jugada, de modo que ambos bandos juegan a ganar."
+ },
+ "najdorf": {
+  "en": "The most famous line of the Sicilian. The small move 5...a6 takes b5 from the white pieces and prepares ...e5 or ...b5. It bears the name of Miguel Najdorf, and it was the weapon of Fischer and Kasparov.",
+  "text": "La línea más famosa de la siciliana. La pequeña jugada 5...a6 le quita b5 a las blancas y prepara ...e5 o ...b5. Lleva el nombre de Miguel Najdorf y fue el arma de Fischer y Kasparov."
+ },
+ "dragon": {
+  "en": "The black bishop goes to g7 and looks along the whole diagonal. With castling on opposite sides both attack, and one tempo decides.",
+  "text": "El alfil negro va a g7 y domina toda la diagonal. Con enroques en alas opuestas, ambos bandos atacan y un tiempo decide."
+ },
+ "scheveningen": {
+  "en": "Black keeps a small, flexible centre with pawns on d6 and e6. It is named after a Dutch seaside town where a tournament was played in 1923.",
+  "text": "Las negras mantienen un centro pequeño y flexible con peones en d6 y e6. Debe su nombre a una ciudad costera neerlandesa donde se celebró un torneo en 1923."
+ },
+ "sveshnikov": {
+  "en": "Black accepts a hole on d5 for active pieces. Yevgeny Sveshnikov showed in the 1970s that it was good, and Carlsen used it in his match of 2018.",
+  "text": "Las negras aceptan un agujero en d5 a cambio de piezas activas. Yevgeny Sveshnikov demostró en la década de 1970 que era buena, y Carlsen la empleó en su match de 2018."
+ },
+ "smith-morra": {
+  "en": "White gives a pawn against the Sicilian for open files and quick development.",
+  "text": "Las blancas entregan un peón contra la siciliana a cambio de columnas abiertas y un desarrollo rápido."
+ },
+ "french": {
+  "en": "Black builds a firm chain and attacks the white centre with ...c5. The price is the bishop on c8, shut in by its own pawn on e6. It owes its name to a match by letters between Paris and London, begun in 1834.",
+  "text": "Las negras construyen una cadena sólida y atacan el centro blanco con ...c5. El precio es el alfil de c8, encerrado por su propio peón de e6. Debe su nombre a un match por correspondencia entre París y Londres, iniciado en 1834."
+ },
+ "winawer": {
+  "en": "Black pins the knight on c3 and doubles White's pawns, in exchange for the dark-squared bishop. The sharpest line of the French.",
+  "text": "Las negras clavan el caballo de c3 y doblan los peones de las blancas, a cambio del alfil de casillas oscuras. La línea más aguda de la francesa."
+ },
+ "caro-kann": {
+  "en": "As solid as the French, but the bishop on c8 is free to come out. It is named after Horatio Caro and Marcus Kann, who studied it in 1886. Capablanca, Petrosian and Karpov played it.",
+  "text": "Tan sólida como la francesa, pero el alfil de c8 tiene libertad para salir. Lleva el nombre de Horatio Caro y Marcus Kann, que la estudiaron en 1886. Capablanca, Petrosian y Karpov la jugaron."
+ },
+ "pirc": {
+  "en": "Black lets White take the centre and attacks it afterwards from g7. The Modern Defence is the same idea with ...g6 on the first move.",
+  "text": "Las negras permiten que las blancas ocupen el centro y lo atacan después desde g7. La defensa moderna es la misma idea con ...g6 en la primera jugada."
+ },
+ "scandinavian": {
+  "en": "Black attacks e4 at once. The queen comes out early and loses a tempo, but the position is simple and healthy. It is already in a poem from Valencia of about 1475, the oldest game known with modern rules.",
+  "text": "Las negras atacan e4 de inmediato. La dama sale pronto y pierde un tiempo, pero la posición es sencilla y sólida. Ya aparece en un poema de Valencia de hacia 1475, la partida más antigua conocida con las reglas modernas."
+ },
+ "alekhine-defence": {
+  "en": "Black invites the white pawns forward in order to attack them later. Alekhine played it in Budapest in 1921.",
+  "text": "Las negras invitan a los peones blancos a avanzar para atacarlos después. Alekhine la empleó en Budapest en 1921."
+ },
+ "queens-gambit": {
+  "en": "White offers a pawn, which can be won back, to draw Black's pawn away from the centre. It is one of the oldest openings and still one of the soundest.",
+  "text": "Las blancas ofrecen un peón, que puede recuperarse, para apartar del centro el peón de las negras. Es una de las aperturas más antiguas y sigue siendo una de las más sólidas."
+ },
+ "qga": {
+  "en": "Black takes the pawn, gives up the centre and hits back with ...c5. Holding on to the pawn usually ends badly.",
+  "text": "Las negras capturan el peón, ceden el centro y contraatacan con ...c5. Aferrarse al peón suele acabar mal."
+ },
+ "qgd": {
+  "en": "Black holds d5 with ...e6. Solid, with the bishop on c8 as its only problem. In the match between Capablanca and Alekhine of 1927 it was played in 32 of the 34 games.",
+  "text": "Las negras defienden d5 con ...e6. Sólida, con el alfil de c8 como único problema. En el match entre Capablanca y Alekhine de 1927 se jugó en 32 de las 34 partidas."
+ },
+ "slav": {
+  "en": "Black holds d5 with ...c6 and does not shut in the bishop on c8.",
+  "text": "Las negras defienden d5 con ...c6 y no encierran a su alfil en c8."
+ },
+ "semi-slav": {
+  "en": "Pawns on both c6 and e6. It leads to some of the sharpest positions of all, such as the Botvinnik and the Meran variations.",
+  "text": "Peones en c6 y e6. Lleva a algunas de las posiciones más agudas de todas, como las variantes Botvinnik y Merano."
+ },
+ "tarrasch-defence": {
+  "en": "Black accepts an isolated pawn on d5 in return for free pieces. Siegbert Tarrasch held that it was the only correct answer to the Queen's Gambit.",
+  "text": "Las negras aceptan un peón aislado en d5 a cambio de tener piezas libres. Siegbert Tarrasch sostenía que era la única respuesta correcta al gambito de dama."
+ },
+ "albin": {
+  "en": "Black gives a pawn to plant another on d4. It hides one of the best known traps, that of Lasker.",
+  "text": "Las negras entregan un peón para plantar otro en d4. Esconde una de las celadas más conocidas, la de Lasker."
+ },
+ "catalan": {
+  "en": "A Queen's Gambit with the bishop on g2, from where it presses on the queenside. Tartakower gave it its name at the Barcelona tournament of 1929.",
+  "text": "Un gambito de dama con el alfil en g2, desde donde presiona sobre el flanco de dama. Tartakower le dio su nombre en el torneo de Barcelona de 1929."
+ },
+ "kings-indian": {
+  "en": "Black lets White build a big centre and then attacks it, often with a storm of pawns against the king. Bronstein, Fischer and Kasparov made it famous.",
+  "text": "Las negras dejan que las blancas construyan un centro amplio y luego lo atacan, a menudo con una tormenta de peones contra el rey. Bronstein, Fischer y Kasparov la hicieron famosa."
+ },
+ "nimzo-indian": {
+  "en": "Black pins the knight and so fights for e4 without moving a central pawn. It is one of the most respected answers to 1.d4.",
+  "text": "Las negras clavan el caballo blanco y así luchan por e4 sin mover un peón central. Es una de las respuestas más respetadas a 1.d4."
+ },
+ "queens-indian": {
+  "en": "The bishop on b7 watches e4. It is the companion of the Nimzo-Indian when White avoids it with 3.Nf3.",
+  "text": "El alfil de b7 vigila e4. Es el compañero de la defensa nimzoindia cuando las blancas la evitan con 3.Nf3."
+ },
+ "grunfeld": {
+  "en": "Black gives White the whole centre in order to attack it with pieces and ...c5. Ernst Grünfeld brought it into play in 1922. In the Game of the Century, Fischer played it at thirteen.",
+  "text": "Las negras ceden a las blancas todo el centro para atacarlo con piezas y ...c5. Ernst Grünfeld la puso en práctica en 1922. En la partida del siglo, Fischer la jugó a los trece años."
+ },
+ "benoni": {
+  "en": "An unbalanced structure: Black has more pawns on the queenside and White in the centre. Tal was fond of it.",
+  "text": "Una estructura desequilibrada: las negras tienen más peones en el flanco de dama y las blancas en el centro. A Tal le gustaba."
+ },
+ "benko": {
+  "en": "Black gives a pawn for two open files on the queenside. The pressure lasts into the endgame.",
+  "text": "Las negras entregan un peón a cambio de dos columnas abiertas en el flanco de dama. La presión se prolonga hasta el final."
+ },
+ "budapest": {
+  "en": "Black gives a pawn that is nearly always won back, with quick development.",
+  "text": "Las negras entregan un peón que casi siempre se recupera, con un desarrollo rápido."
+ },
+ "dutch": {
+  "en": "Black takes e4 under control from the first move at the cost of weakening the king a little. Its best known set-ups are the Stonewall and the Leningrad.",
+  "text": "Las negras controlan e4 desde la primera jugada a costa de debilitar un poco al rey. Sus planteamientos más conocidos son la Stonewall (muro de piedra) y la Leningrado."
+ },
+ "london": {
+  "en": "White brings the bishop to f4 and builds the same position against almost anything. It is easy to learn and popular at every level.",
+  "text": "Las blancas llevan el alfil a f4 y construyen la misma posición contra casi cualquier cosa. Es fácil de aprender y popular en todos los niveles."
+ },
+ "trompowsky": {
+  "en": "White goes at the knight on the second move and takes the game out of the books. It is named after the Brazilian Octávio Trompowsky.",
+  "text": "Las blancas van a por el caballo en la segunda jugada y sacan la partida de la teoría. Debe su nombre al brasileño Octávio Trompowsky."
+ },
+ "english": {
+  "en": "White fights for d5 from the side. Howard Staunton played it in 1843 against Saint-Amant, and from that comes its name.",
+  "text": "Las blancas luchan por d5 desde el flanco. Howard Staunton la jugó en 1843 contra Saint-Amant, y de ahí le viene el nombre."
+ },
+ "reti-opening": {
+  "en": "White attacks the centre from afar, without taking it. With this opening Réti beat Capablanca in New York in 1924, his first defeat in eight years.",
+  "text": "Las blancas atacan el centro desde lejos, sin ocuparlo. Con esta apertura, Réti derrotó a Capablanca en Nueva York en 1924, su primera derrota en ocho años."
+ },
+ "bird": {
+  "en": "The Dutch Defence with a move more. Henry Bird played it for decades.",
+  "text": "La defensa holandesa con una jugada más. Henry Bird la jugó durante décadas."
+ },
+ "elephant-trap": {
+  "en": "In the Queen's Gambit Declined White believes that the pinned knight on f6 cannot move and wins a pawn. It can: the bishop on b4 gives check and Black ends up a piece ahead.",
+  "text": "En el gambito de dama rehusado, las blancas creen que el caballo clavado en f6 no puede moverse y ganan un peón. Sí puede: el alfil de b4 da jaque y las negras acaban con una pieza de más."
+ },
+ "lasker-trap": {
+  "en": "In the Albin Countergambit a natural capture by White allows a pawn to reach f2 and promote to a knight with check.",
+  "text": "En el contragambito Albin, una captura natural de las blancas permite que un peón llegue a f2 y corone a caballo con jaque."
+ },
+ "noahs-ark": {
+  "en": "In the Ruy Lopez the black pawns shut in the white bishop on b3 and win it. As old as the Ark, they used to say.",
+  "text": "En la apertura española, los peones negros encierran al alfil blanco en b3 y lo ganan. Tan vieja como el Arca, solían decir."
+ },
+ "blackburne-shilling": {
+  "en": "White takes the pawn on e5 that Black leaves on purpose, and is mated in the middle of the board. They say that Blackburne won his shillings with it.",
+  "text": "Las blancas capturan el peón de e5 que las negras dejan a propósito, y reciben mate en mitad del tablero. Dicen que Blackburne se ganaba así sus chelines."
+ },
+ "siberian": {
+  "en": "In the Smith–Morra Gambit Black threatens mate on h2 and, if White does not see it, wins the queen.",
+  "text": "En el gambito Morra, las negras amenazan mate en h2 y, si las blancas no lo ven, ganan la dama."
+ },
+ "rubinstein-trap": {
+  "en": "In the Orthodox Defence White wins a pawn with a small combination on d5, because the black queen has nowhere to go. Rubinstein fell into it twice, in 1928 and 1930.",
+  "text": "En la defensa ortodoxa, las blancas ganan un peón con una pequeña combinación en d5, porque la dama negra no tiene adónde ir. Rubinstein cayó en ella dos veces, en 1928 y 1930."
+ },
+ "mortimer": {
+  "en": "In the Berlin Defence White takes the pawn on e5 and loses a piece: Black attacks knight and bishop, and if the knight leaves, a check on a5 picks up the other.",
+  "text": "En la defensa berlinesa, las blancas capturan el peón de e5 y pierden una pieza: las negras atacan caballo y alfil, y si el caballo se marcha, un jaque en a5 se lleva la otra."
+ },
+ "immortal": {
+  "en": "Anderssen gave both rooks, a bishop and the queen, and mated with three minor pieces. It was a friendly game, played in London in 1851 beside the first international tournament.",
+  "text": "Anderssen entregó ambas torres, un alfil y la dama, y dio mate con tres piezas menores. Fue una partida amistosa, jugada en Londres en 1851, al margen del primer torneo internacional."
+ },
+ "evergreen": {
+  "en": "An Evans Gambit that ends with a queen sacrifice and a mate by two bishops. Steinitz called it \"the evergreen in Anderssen's laurel crown\".",
+  "text": "Un gambito Evans que termina con un sacrificio de dama y un mate con dos alfiles. Steinitz lo llamó «la Siempreviva en la corona de laurel de Anderssen»."
+ },
+ "opera": {
+  "en": "Morphy played it in a box of the Paris opera against two noblemen who consulted. It is the best lesson there is on development: every piece takes part.",
+  "text": "Morphy la jugó en un palco de la ópera de París contra dos nobles que consultaban entre sí. Es la mejor lección que existe sobre el desarrollo: todas las piezas participan."
+ },
+ "reti-tartakower": {
+  "en": "Mate in eleven moves with a double check, the shortest of the famous games.",
+  "text": "Mate en once jugadas con jaque doble, la más breve de las partidas famosas."
+ },
+ "lasker-bauer": {
+  "en": "The first famous game in which both bishops are given up on h7 and g7 to undress the castled king.",
+  "text": "La primera partida famosa en la que se sacrifican ambos alfiles en h7 y g7 para desproteger al rey enrocado."
+ },
+ "century": {
+  "en": "Bobby Fischer, thirteen years old, gave up his queen and a windmill took everything else. The name comes from Hans Kmoch.",
+  "text": "Bobby Fischer, con trece años, entregó su dama y un molino se llevó todo lo demás. El nombre proviene de Hans Kmoch."
+ },
+ "kasparov-topalov": {
+  "en": "A rook given on d4 drags the black king across the whole board to the first rank.",
+  "text": "Una torre entregada en d4 arrastra al rey negro por todo el tablero hasta la primera fila."
+ },
+ "world-championship": {
+  "en": "The match for the title of best player in the world. The first that both players agreed to call so was that of Steinitz and Zukertort in 1886. Until 1946 the champion chose the rival and the terms. When Alekhine died as champion, FIDE took charge: in 1948 it held a tournament of five players, and from then on a cycle of qualifying events decides who may challenge. Between 1993 and 2006 there were two champions at once, because Kasparov and Short left FIDE to play on their own; the match between Kramnik and Topalov in Elista joined the titles again.",
+  "text": "El match por el título de mejor jugador del mundo. El primero que ambos jugadores aceptaron llamar así fue el de Steinitz y Zukertort en 1886. Hasta 1946 el campeón elegía al rival y las condiciones. Al morir Alekhine como campeón, la FIDE se hizo cargo: en 1948 celebró un torneo de cinco jugadores, y a partir de entonces un ciclo de competiciones clasificatorias decide quién puede desafiar. Entre 1993 y 2006 hubo dos campeones a la vez, porque Kasparov y Short abandonaron la FIDE para jugar por su cuenta; el match entre Kramnik y Topalov en Elista unió de nuevo los títulos."
+ },
+ "candidates": {
+  "en": "The last step before the title match: whoever wins it challenges the champion. The first was played in Budapest in 1950. From 1965 to the 1990s it was a series of knockout matches, and since 2013 it has been a tournament of eight players who meet each other twice, fourteen rounds in all. The places are won in the World Cup, in other tournaments of the cycle and by rating. After the tournament of Curaçao in 1962 Fischer accused the Soviet players of agreeing draws among themselves, and FIDE changed over to matches.",
+  "text": "El último paso antes del duelo por el título: quien lo gane desafía al campeón. El primero se disputó en Budapest en 1950. De 1965 a los años noventa fue una serie de matches eliminatorios, y desde 2013 es un torneo de ocho jugadores que se enfrentan entre sí dos veces, catorce rondas en total. Las plazas se ganan en la Copa del Mundo, en otros torneos del ciclo y por rating. Tras el torneo de Curazao de 1962, Fischer acusó a los jugadores soviéticos de pactar tablas entre ellos, y la FIDE pasó a los matches."
+ },
+ "interzonal": {
+  "en": "From 1948 to 1993, the event that qualified players for the Candidates. Those who did best in the zones into which FIDE divides the world met there.",
+  "text": "De 1948 a 1993, el torneo que clasificaba a los jugadores para el de Candidatos. Allí se reunían quienes mejor resultado obtenían en las zonas en que la FIDE divide el mundo."
+ },
+ "fide": {
+  "en": "The world federation, founded in Paris on 20 July 1924. It sets the laws of the game, gives the titles, keeps the ratings and organises the world championship. Its motto is \"Gens una sumus\", we are one people.",
+  "text": "La federación mundial, fundada en París el 20 de julio de 1924. Establece las leyes del juego, otorga los títulos, mantiene las listas de Elo y organiza el campeonato del mundo. Su lema es «Gens una sumus», somos un solo pueblo."
+ },
+ "olympiad": {
+  "en": "The world championship for national teams, every two years. The first official one was played in London in 1927.",
+  "text": "El campeonato mundial por equipos nacionales, cada dos años. La primera olimpiada de ajedrez oficial se disputó en Londres en 1927."
+ },
+ "womens-championship": {
+  "en": "It has been played since 1927, when Vera Menchik won it in London. Menchik kept the title until her death in an air raid in 1944.",
+  "text": "Se disputa desde 1927, cuando Vera Menchik lo ganó en Londres. Menchik conservó el título hasta su muerte en un bombardeo aéreo en 1944."
+ },
+ "philidor": {
+  "en": "French composer and the best player of the 18th century. \"The pawns are the soul of chess\", he wrote in his book of 1749, the first to explain how to handle them.",
+  "text": "Compositor francés y el mejor jugador del siglo XVIII. «Los peones son el alma del ajedrez», escribió en su libro de 1749, el primero que explicó cómo manejarlos."
+ },
+ "anderssen": {
+  "en": "A teacher of mathematics from Breslau who won the first international tournament, London 1851. The Immortal and the Evergreen are Anderssen's.",
+  "text": "Un profesor de matemáticas de Breslau que ganó el primer torneo internacional, Londres 1851. La Inmortal y la Siempreviva son de Anderssen."
+ },
+ "morphy": {
+  "en": "From New Orleans. In 1858 Morphy crossed the ocean, beat the best of Europe, Anderssen among them, and left serious chess at about 22. Nobody before had understood development and open lines so well.",
+  "text": "De Nueva Orleans. En 1858 Morphy cruzó el océano, venció a los mejores de Europa, Anderssen entre ellos, y abandonó el ajedrez en serio con unos 22 años. Nadie antes había comprendido tan bien el desarrollo y las líneas abiertas."
+ },
+ "steinitz": {
+  "en": "The first official champion and the founder of positional play: an attack is right only when the position justifies it, and small advantages are gathered one by one. Born in Prague, Steinitz played for Austria and later for the United States.",
+  "text": "El primer campeón oficial y el fundador del juego posicional: un ataque solo es correcto cuando la posición lo justifica, y las pequeñas ventajas se acumulan una a una. Nacido en Praga, Steinitz jugó para Austria y más tarde para Estados Unidos."
+ },
+ "lasker": {
+  "en": "Champion for 27 years, longer than anyone. A mathematician and philosopher, Lasker saw chess as a struggle between two people and was a master of difficult defence. Among his books are Common Sense in Chess and Lasker's Manual of Chess.",
+  "text": "Campeón durante 27 años, más que nadie. Matemático y filósofo, Lasker concebía el ajedrez como una lucha entre dos personas y era un maestro de la defensa difícil. Entre sus libros figuran *El sentido común en ajedrez* y *Manual de ajedrez*."
+ },
+ "capablanca": {
+  "en": "The great Cuban player learned the moves at four. Simple, clear play and a perfect endgame. Capablanca went eight years, from 1916 to 1924, without losing a game, and took the title from Lasker without a defeat.",
+  "text": "El gran jugador cubano aprendió a mover las piezas a los cuatro años. Juego sencillo, claro, y un final perfecto. Capablanca estuvo ocho años, de 1916 a 1924, sin perder una partida, y arrebató el título a Lasker sin sufrir una derrota."
+ },
+ "alekhine": {
+  "en": "Deep combinations and an immense capacity for work. Alekhine beat Capablanca in 1927 in a match of 34 games, lost the title to Euwe, won it back, and is the only champion to have died holding it.",
+  "text": "Combinaciones profundas y una inmensa capacidad de trabajo. Alekhine derrotó a Capablanca en 1927 en un encuentro de 34 partidas, perdió el título frente a Euwe, lo recuperó y es el único campeón que murió conservándolo."
+ },
+ "euwe": {
+  "en": "A Dutch teacher of mathematics who surprised the world by beating Alekhine in 1935. Euwe was a great writer on chess and the president of FIDE from 1970 to 1978.",
+  "text": "Un profesor neerlandés de matemáticas que sorprendió al mundo al derrotar a Alekhine en 1935. Euwe fue un gran escritor sobre ajedrez y presidente de la FIDE de 1970 a 1978."
+ },
+ "botvinnik": {
+  "en": "An electrical engineer who made preparation a science and founded the Soviet school. Botvinnik lost the title twice and won it back twice in the return match. Karpov, Kasparov and Kramnik studied in his school.",
+  "text": "Un ingeniero eléctrico que convirtió la preparación en una ciencia y fundó la escuela soviética. Botvinnik perdió el título dos veces y lo recuperó otras dos en el match de revancha. Karpov, Kasparov y Kramnik se formaron en su escuela."
+ },
+ "smyslov": {
+  "en": "Harmony above all, and wonderful endgames. Smyslov, who also sang opera, played three matches for the title with Botvinnik, and reached the final of the Candidates again at the age of 62.",
+  "text": "Armonía ante todo, y unos finales maravillosos. Smyslov, que también cantaba ópera, disputó tres matches por el título contra Botvinnik y volvió a alcanzar la final del Torneo de Candidatos a los 62 años."
+ },
+ "tal": {
+  "en": "\"The Magician of Riga\". Tal's sacrifices could not always be proved right, but nobody could refute them at the board. Champion at 23, the youngest until then.",
+  "text": "«El mago de Riga». Los sacrificios de Tal no siempre podían demostrarse correctos, pero nadie podía refutarlos en el tablero. Campeón a los 23 años, el más joven hasta entonces."
+ },
+ "petrosian": {
+  "en": "Nobody was harder to beat. Petrosian saw the rival's ideas before the rival did, and made the exchange sacrifice an ordinary weapon.",
+  "text": "Nadie era más difícil de batir. Petrosian veía las ideas del rival antes que el propio rival, e hizo del sacrificio de calidad un arma corriente."
+ },
+ "spassky": {
+  "en": "A complete player, equally good in every kind of position. Spassky lost the title to Fischer in Reykjavík in 1972, in the most famous match in history, and applauded one of the winner's games.",
+  "text": "Un jugador completo, igual de bueno en cualquier tipo de posición. Spassky perdió el título ante Fischer en Reikiavik en 1972, en el match más famoso de la historia, y aplaudió una de las partidas del vencedor."
+ },
+ "fischer": {
+  "en": "Champion of the United States at fourteen. On the way to the title Fischer beat Taimanov 6–0 and Larsen 6–0, and then Spassky. In 1975 Fischer did not defend the title because FIDE did not accept every condition.",
+  "text": "Campeón de Estados Unidos a los catorce años. Camino del título, Fischer derrotó a Taimanov por 6–0 y a Larsen por 6–0, y después a Spassky. En 1975 Fischer no defendió el título porque la FIDE no aceptó todas sus condiciones."
+ },
+ "karpov": {
+  "en": "Took the title when Fischer did not play, and then proved it was deserved by winning more tournaments than anyone. A quiet style that leaves the rival without moves. Karpov's five matches with Kasparov are the longest duel in the history of the title.",
+  "text": "Se hizo con el título cuando Fischer no jugó y luego demostró que lo merecía ganando más torneos que nadie. Un estilo tranquilo que deja al rival sin jugadas. Los cinco enfrentamientos entre Karpov y Kasparov constituyen el duelo más largo de la historia del título."
+ },
+ "kasparov": {
+  "en": "Champion at 22 and number one in the world for almost twenty years. Attack, energy and very deep opening preparation. In 1997 Kasparov lost a match to the computer Deep Blue.",
+  "text": "Campeón a los 22 años y número uno del mundo durante casi veinte años. Ataque, energía y una preparación de aperturas muy profunda. En 1997, Kasparov perdió un match contra el ordenador Deep Blue."
+ },
+ "kramnik": {
+  "en": "Beat Kasparov in 2000 with the wall of the Berlin Defence, and in 2006 joined the two titles again by beating Topalov.",
+  "text": "Venció a Kasparov en 2000 con el muro de la defensa berlinesa y en 2006 volvió a unificar los dos títulos al derrotar a Topalov."
+ },
+ "khalifman": {
+  "en": "Won the FIDE knockout championship of Las Vegas.",
+  "text": "Ganó el campeonato de la FIDE de Las Vegas, disputado por eliminación directa."
+ },
+ "ponomariov": {
+  "en": "Won the FIDE knockout championship at eighteen, beating Ivanchuk in the final.",
+  "text": "Se proclamó campeón del torneo eliminatorio de la FIDE a los dieciocho años, tras derrotar a Ivanchuk en la final."
+ },
+ "kasimdzhanov": {
+  "en": "Won the FIDE knockout championship of Tripoli, and later helped Anand to prepare the matches for the title.",
+  "text": "Ganó el campeonato de la FIDE por eliminatorias de Trípoli y más tarde ayudó a Anand a preparar los matches por el título."
+ },
+ "topalov": {
+  "en": "Won the FIDE championship of San Luis without losing a game. Topalov lost the match of 2006 to Kramnik and that of 2010 to Anand.",
+  "text": "Ganó el campeonato de la FIDE de San Luis sin perder ninguna partida. Topalov perdió el encuentro de 2006 frente a Kramnik y el de 2010 frente a Anand."
+ },
+ "anand": {
+  "en": "The first champion from Asia, and the origin of the great boom of chess in India. Very fast, and the only one to win the title in a knockout, in a tournament and in matches.",
+  "text": "El primer campeón de Asia y el origen del gran auge del ajedrez en la India. Muy rápido, y el único que ganó el título en un torneo eliminatorio, en un torneo y en encuentros."
+ },
+ "carlsen": {
+  "en": "The Norwegian player with the highest rating ever reached, 2882. Carlsen squeezes positions that others would call drawn. After five matches for the title, chose not to defend it in 2023.",
+  "text": "El jugador noruego alcanzó la puntuación más alta de la historia, 2882. Carlsen exprime posiciones que otros considerarían tablas. Tras cinco encuentros por el título, decidió no defenderlo en 2023."
+ },
+ "ding": {
+  "en": "The first Chinese player to win the title, on tie-breaks against Nepomniachtchi in Astana.",
+  "text": "El primer jugador chino en ganar el título, por desempate frente a Nepomniachtchi en Astaná."
+ },
+ "gukesh": {
+  "en": "The youngest champion of all: Gukesh won the title at eighteen, in the last game of the match against Ding in Singapore.",
+  "text": "El campeón más joven de todos: Gukesh conquistó el título a los dieciocho años, en la última partida del duelo contra Ding en Singapur."
+ },
+ "sindarov": {
+  "en": "From Uzbekistan. Won the World Cup of 2025, then the Candidates of 2026 with ten points out of fourteen, and at the end of that year took the title from Gukesh in Geneva.",
+  "text": "De Uzbekistán. Ganó la Copa del Mundo de 2025, luego el Torneo de Candidatos de 2026 con diez puntos de catorce y, a finales de ese año, arrebató el título a Gukesh en Ginebra."
+ }
+}

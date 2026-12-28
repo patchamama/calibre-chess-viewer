@@ -89,7 +89,7 @@ The text format for whole games, with their players, event and date, moves, vari
 Marks after a move: ! good, !! brilliant, ? mistake, ?? blunder, !? interesting, ?! doubtful. For positions: = equal, += or ⩲ White is slightly better, ± White is better, +- White is winning, and the reverse for Black.
 @variation | notation | variation; line | variante; línea | Variante
 A series of moves that could have been played instead of those of the game, or a named branch of an opening. A subvariation is a branch of a variation.
-@fork | tactics | fork; double attack | doble; ataque doble; horquilla | Gabel; Doppelangriff
+@fork | tactics | fork; double attack | ataque doble; doble ataque; horquilla | Gabel; Doppelangriff
 One piece attacks two or more at the same time. Knights are the masters of it, and pawns do it too.
 board: r3k3/ppp2ppp/8/3N4/8/8/PPP2PPP/4K3 w - - 0 1
 play: Nxc7+ Kd7 Nxa8
@@ -114,8 +114,8 @@ board: r4n1k/pp3pR1/5B1p/8/8/8/5PPP/6K1 w - - 0 1
 play: Rxf7+ Kg8 Rg7+ Kh8 Rxb7+ Kg8 Rg7+ Kh8 Rxa7+ Kg8 Rxa8
 @deflection | tactics | deflection | desviación | Ablenkung
 A defender is forced to leave the square or the line it was guarding. Here the black queen guards e8, and if it takes, the rook mates.
-board: 6k1/rp1q1ppp/8/p7/8/8/2Q2PPP/4R1K1 w - - 0 1
-play: Qa4 Qxa4 Re8#
+board: 6k1/rp1q1ppp/p1n4B/8/Q7/8/5PPP/4R1K1 w - - 0 1
+play: Qg4 Qxg4 Re8#
 claim: mate
 @decoy | tactics | decoy; attraction | atracción | Hinlenkung
 A sacrifice that draws a piece, often the king, to a square where it is worse. So Réti beat Tartakower in Vienna in 1910: the queen draws the king into a double check.
@@ -319,8 +319,6 @@ The kinds of play by time. For FIDE, blitz is ten minutes or less for each playe
 A number for the strength of a player, worked out from results against others. Arpad Elo devised it and FIDE took it up in 1970. With 200 points more one expects about three points of every four.
 @titles | play | grandmaster; international master; FIDE titles | gran maestro; maestro internacional; títulos de la FIDE | Großmeister; Internationaler Meister; FIDE-Titel
 FIDE grants for life, from the highest: grandmaster (GM), international master (IM), FIDE master (FM) and candidate master (CM), and the women's titles WGM, WIM, WFM and WCM. A grandmaster needs three norms and a rating of 2500.
-@fide | play | FIDE | FIDE | FIDE; Weltschachbund
-The International Chess Federation, founded in Paris in 1924. It writes the rules, runs the ratings and titles, and since 1948 the World Championship.
 @round-robin | play | round-robin; all-play-all | todos contra todos; sistema de liga; round robin | Rundenturnier; jeder gegen jeden
 A tournament in which each player meets all the others, once or twice.
 @swiss | play | Swiss system | sistema suizo | Schweizer System
@@ -347,7 +345,7 @@ A kind of chess in which each player sees only their own pieces, and an arbiter 
 Bobby Fischer's idea of 1996: the pieces of the first rank begin in one of 960 orders, the same for both, so openings learnt by heart are of no use.
 @engine | play | chess engine; Stockfish; tablebase | motor de ajedrez; módulo; tablas de finales | Schachprogramm; Engine; Endspieldatenbank
 A program that calculates the best moves. Deep Blue beat Kasparov in 1997, and today no human matches Stockfish. Tablebases know the exact result of every position with seven pieces or fewer.
-@immortality | play | hypermodernism | hipermodernismo; escuela hipermoderna | Hypermodernismus; hypermoderne Schule
+@hypermodernism | play | hypermodernism | hipermodernismo; escuela hipermoderna | Hypermodernismus; hypermoderne Schule
 The school of Réti, Nimzowitsch and Breyer in the 1920s: the centre can also be ruled from afar, with pieces, and the rival's pawns there become targets.
 @sitzfleisch | play | sitzfleisch | sitzfleisch | Sitzfleisch
 German for the patience to stay seated for hours, waiting for the rival to tire.

@@ -8,9 +8,9 @@ import { Progress, useTaking } from './Progress'
 import { Language, Modes, Skins } from './Choose'
 import type { Change, Options } from './useOptions'
 
-interface Props { onBook: (book: FreeBook) => void; onGoOn: () => void; busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; options: Options; onOptions: Change }
+interface Props { onBook: (book: FreeBook) => void; onGoOn: () => void; busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; onDictionary: () => void; options: Options; onOptions: Change }
 
-export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, onOpen, onTake, onRemove, onSettings, options, onOptions }: Props) {
+export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, onOpen, onTake, onRemove, onSettings, onDictionary, options, onOptions }: Props) {
   const [free, setFree] = useState(() => location.hash === '#free')
   const taking = useTaking()
   const input = useRef<HTMLInputElement>(null)
@@ -31,6 +31,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
           <button type="button" className="main" disabled={busy} onClick={() => input.current?.click()}>{busy ? t.adding : t.open}</button>
           <button type="button" disabled={busy} onClick={onSample}>{t.sample}</button>
           <button type="button" aria-expanded={free} onClick={() => setFree(!free)}>{t.free}</button>
+          <button type="button" onClick={onDictionary}>{t.dictionary}</button>
           <button type="button" onClick={onSettings}>{t.settings}</button>
           <span>{t.drop}</span>
         </div>
