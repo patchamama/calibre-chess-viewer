@@ -1,10 +1,10 @@
 import { gzipSync, strToU8 } from 'fflate'
 import { readFileSync } from 'node:fs'
-import { expect, describe, it } from 'vitest'
+import { afterEach, expect, describe, it, vi } from 'vitest'
 import { Epub } from '../src/server/epub'
 import { renderBook } from '../src/server/render'
 import { catalogueFrom, numberOf, searchCatalogue } from '../src/shell/gutenberg'
-import { queryOf } from '../src/shell/library'
+import { addressOf, ByHand, queryOf } from '../src/shell/library'
 
 describe('the search in the Archive', () => {
   it('is of chess unless another subject is asked for', () => {
@@ -38,6 +38,23 @@ describe('the catalogue of Project Gutenberg', () => {
     expect(searchCatalogue(c, '', '', 'any', 1, 3)).toMatchObject({ total: 4, books: [{ id: 'pg5614', title: 'Chess Strategy', author: 'Lasker, Edward', lang: 'en' }] })
     expect(numberOf({ id: 'pg5614' })).toBe('5614')
     expect(numberOf({ id: 'pg10672', file: 'free/pg10672.epub' })).toBe(null)
+  })
+})
+
+describe('a book of Project Gutenberg, taken from its copy in the Archive', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const archive = (ids: string[], files: string[]) => vi.stubGlobal('fetch', vi.fn(async (u: string) => String(u).startsWith('free/') ? new Response('', { status: 404 })
+    : Response.json(String(u).includes('/metadata/') ? { result: files.map((name) => ({ name, size: '7' })) } : { response: { docs: ids.map((identifier) => ({ identifier })) } })))
+  const book = { id: 'pg2000', title: 'Don Quijote', author: '', year: '', lang: 'es', cover: '' }
+  const ask = () => addressOf(book, new AbortController().signal)
+  it('is taken when it has an EPUB', async () => {
+    archive(['x32000gut', 'donquijote02000gut'], ['pg2000.epub', 'pg2000-images.epub'])
+    expect(await ask()).toMatchObject({ url: 'https://archive.org/cors/donquijote02000gut/pg2000-images.epub', size: 7 })
+  })
+  it('is taken by hand at once when its copy has no EPUB, and not asked for again and again', async () => {
+    archive(['donquijote02000gut'], ['pg2000.txt'])
+    await expect(ask()).rejects.toBeInstanceOf(ByHand)
+    await expect(ask()).rejects.toMatchObject({ link: 'https://www.gutenberg.org/ebooks/2000.epub3.images' })
   })
 })
 

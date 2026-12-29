@@ -91,6 +91,8 @@ export async function addressOf(book: FreeBook, signal: AbortSignal): Promise<{ 
   const epubs = result.filter((f) => /\.epub$/i.test(f.name))
   // The one with its pictures, for the diagrams.
   const file = epubs.find((f) => /images\.epub$/i.test(f.name)) ?? epubs[0]
+  // A third of its copies of the Project have only the text: to ask again would not help.
+  if (!file && number) throw new ByHand(epubLink(number))
   if (!file) throw new Error('archive.org: EPUB?')
   const path = `${id}/${file.name.split('/').map(encodeURIComponent).join('/')}`
   return { url: `https://archive.org/cors/${path}`, link: `https://archive.org/download/${path}`, size: Number(file.size) || 0 }
