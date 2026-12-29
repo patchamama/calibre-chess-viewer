@@ -15,6 +15,15 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      # They are not kept in the repository. Without them the search asks the Internet Archive, so the page is published all the same.
+      - name: Catalogue of Project Gutenberg
+        run: node scripts/gutenberg-catalog.mjs
+        continue-on-error: true
+        timeout-minutes: 5
+      - name: Free books beside the page
+        run: node scripts/free-books.mjs
+        continue-on-error: true
+        timeout-minutes: 5
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

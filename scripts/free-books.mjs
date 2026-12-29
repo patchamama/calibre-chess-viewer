@@ -21,12 +21,14 @@ const SCANS = [
 const to = new URL('../public/free/', import.meta.url)
 mkdirSync(to, { recursive: true })
 const list = []
+// Written after each book: a slow site does not lose those that already came.
+const add = (book) => { list.push(book); writeFileSync(new URL('books.json', to), JSON.stringify(list, null, 1)) }
 for (const { n, ...book } of BOOKS) {
   const answer = await fetch(`https://www.gutenberg.org/ebooks/${n}.epub3.images`, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; reader)' } })
   const bytes = new Uint8Array(await answer.arrayBuffer())
   if (!answer.ok || !unzipSync(bytes, { filter: (f) => f.name === 'META-INF/container.xml' })['META-INF/container.xml']) { console.error(`${n}: ${answer.status}`); continue }
   writeFileSync(new URL(`pg${n}.epub`, to), bytes)
-  list.push({ id: `pg${n}`, ...book, lang: 'en', cover: `https://www.gutenberg.org/cache/epub/${n}/pg${n}.cover.medium.jpg`, file: `free/pg${n}.epub` })
+  add({ id: `pg${n}`, ...book, lang: 'en', cover: `https://www.gutenberg.org/cache/epub/${n}/pg${n}.cover.medium.jpg`, file: `free/pg${n}.epub` })
   console.log(n, book.title, Math.round(bytes.length / 1024), 'KB')
 }
 for (const book of SCANS) {
@@ -36,7 +38,6 @@ for (const book of SCANS) {
   if (!answer?.ok) { console.error(`${book.id}: ${answer?.status}`); continue }
   const bytes = new Uint8Array(await answer.arrayBuffer())
   writeFileSync(new URL(`${book.id}.epub`, to), bytes)
-  list.push({ ...book, cover: `https://archive.org/services/img/${book.id}`, file: `free/${book.id}.epub` })
+  add({ ...book, cover: `https://archive.org/services/img/${book.id}`, file: `free/${book.id}.epub` })
   console.log(book.title, Math.round(bytes.length / 1024), 'KB')
 }
-writeFileSync(new URL('books.json', to), JSON.stringify(list, null, 1))
