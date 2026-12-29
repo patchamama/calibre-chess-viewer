@@ -28,6 +28,8 @@ It all happens in your browser: nothing is installed and your books are not uplo
 
 No chess book yet? **Free books** searches the Internet Archive and the catalogue of Project Gutenberg (about 78,000 books).
 
+If your GitHub account has a repository called `chessreader-resources`, **My library on GitHub** lists the books of its folder `books/epub`. It asks for a token, which needs only to read the contents of that repository, and keeps it in your browser.
+
 ## What it does
 
 | | |
@@ -64,7 +66,7 @@ Classic, sketch, and the styles of Windows 95, Lichess and Chess.com. The sixth 
 ## Your books and your data
 
 - Books, notes and settings stay in your browser. There is no account and no server that keeps them.
-- The page goes out to the network only for what you ask: a search of free books, a game sent to Lichess, or the voice or language service that you set up. That service receives the text it has to read.
+- The page goes out to the network only for what you ask: a search of free books, your library on GitHub, a game sent to Lichess, or the voice or language service that you set up. That service receives the text it has to read.
 - The other side of it: your notes are not synchronised between devices.
 
 ## Limits

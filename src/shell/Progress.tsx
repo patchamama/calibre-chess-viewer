@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { t } from '../i18n'
 import { taking as job, type Taking } from './download'
 
-export const useTaking = () => useSyncExternalStore(job.subscribe, job.now)
+export const useTaking = () => useSyncExternalStore(job.subscribe, job.now, job.now)
 
 /** How much of a book has come, and what to do with it. */
 export const Progress = ({ taking: { book, come, whole, stopped, why, link }, onGoOn }: { taking: Taking; onGoOn: () => void }) => stopped === 'failed' ? (

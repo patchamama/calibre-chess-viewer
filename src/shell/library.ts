@@ -1,8 +1,9 @@
 import { t } from '../i18n'
+import type { Own } from './ownLibrary'
 import { catalogue, epubLink, numberOf, searchCatalogue } from './gutenberg'
 
 /** Free books, of chess or not, that a page can read: copies beside this page, and the Internet Archive, which lets any page take its files. */
-export interface FreeBook { id: string; title: string; author: string; year: string; lang: string; cover: string; /** A copy beside this page. */ file?: string; old?: boolean; /** Read by a machine from a scan. */ scan?: boolean }
+export interface FreeBook { id: string; title: string; author: string; year: string; lang: string; cover: string; /** A copy beside this page. */ file?: string; old?: boolean; /** Read by a machine from a scan. */ scan?: boolean; /** It is of the reader's own library on GitHub (ownLibrary.ts). */ mine?: Own }
 export const LANGS = ['', 'en', 'es', 'de', 'fr', 'it', 'pt', 'ru'] as const
 export const PAGE = 24
 const CODES: Record<string, string> = { en: 'eng OR English OR en', es: 'spa OR Spanish OR es', de: 'ger OR German OR de', fr: 'fre OR French OR fr', it: 'ita OR Italian OR it', pt: 'por OR Portuguese OR pt', ru: 'rus OR Russian OR ru' }

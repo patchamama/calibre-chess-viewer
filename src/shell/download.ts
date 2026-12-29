@@ -1,4 +1,5 @@
 import { addressOf, ByHand, type FreeBook } from './library'
+import { Denied, takeMine } from './ownLibrary'
 
 /** The book that is being taken. It is kept as it comes, so a page that was closed goes on with it when it opens again. */
 export interface Taking { book: FreeBook; come: number; whole: number; /** It waits to try again, or it gave up. */ stopped: 'waiting' | 'failed' | null; why: string; /** Where the reader can take it by hand. */ link?: string }
@@ -13,12 +14,13 @@ const WAITS = [2, 5, 10, 20, 40, 60]
 const PART = 1 << 19
 
 /** Takes one file into `keep`, from where it was left when the server can do it (206); otherwise from its beginning. */
-export async function take(url: string, size: number, keep: Keep, had: Uint8Array[], progress: (come: number, whole: number) => void, signal: AbortSignal): Promise<Uint8Array> {
+export async function take(url: string, size: number, keep: Keep, had: Uint8Array[], progress: (come: number, whole: number) => void, signal: AbortSignal, headers: Record<string, string> = {}): Promise<Uint8Array> {
   let parts = had
   let come = parts.reduce((n, p) => n + p.length, 0)
-  const answer = await fetch(url, { signal, ...(come ? { headers: { Range: `bytes=${come}-` } } : {}) })
+  const answer = await fetch(url, { signal, headers: { ...headers, ...(come ? { Range: `bytes=${come}-` } : {}) } })
   const range = /bytes (\d+)-\d+\/(\d+)/.exec(answer.headers.get('content-range') ?? '')
-  if (answer.status === 416) { await keep.empty(false); return take(url, size, keep, [], progress, signal) }
+  if (answer.status === 416) { await keep.empty(false); return take(url, size, keep, [], progress, signal, headers) }
+  if (headers.Authorization && [401, 403, 404].includes(answer.status)) throw new Denied(`GitHub: ${answer.status}`)
   if (!answer.ok) throw new Error(`${new URL(url, location.href).hostname}: ${answer.status}`)
   if (come && !(answer.status === 206 && Number(range?.[1] ?? come) === come)) { await keep.empty(false); parts = []; come = 0 }
   else parts = [...parts]
@@ -73,9 +75,9 @@ export function downloads(keep: Keep, wait = (s: number, signal: AbortSignal) =>
     for (let turn = 0; ; turn++) {
       let moved = false
       try {
-        const { url, size } = await addressOf(book, signal)
-        const had = (await keep.read().catch(() => null))?.parts ?? []
-        const bytes = await take(url, size, keep, had, (come, whole) => { moved = true; if (!signal.aborted) { beat(); say({ book, come, whole, stopped: null, why: '' }) } }, signal)
+        const progress = (come: number, whole: number) => { moved = true; if (!signal.aborted) { beat(); say({ book, come, whole, stopped: null, why: '' }) } }
+        const beside = async () => { const { url, size } = await addressOf(book, signal); return take(url, size, keep, (await keep.read().catch(() => null))?.parts ?? [], progress, signal) }
+        const bytes = await (book.mine ? takeMine(book.mine, progress, signal) : beside())
         if (signal.aborted) return
         await done(bytes, `${book.title.replace(/\.epub$/i, '')}.epub`)
         await keep.empty(true).catch(() => {})
@@ -86,7 +88,7 @@ export function downloads(keep: Keep, wait = (s: number, signal: AbortSignal) =>
         if (moved) turn = 0
         const why = (e as Error).message
         if (e instanceof ByHand) { await keep.empty(true).catch(() => {}); say({ ...now!, stopped: 'failed', why, link: e.link }); return }
-        if (turn >= WAITS.length) { say({ ...now!, stopped: 'failed', why }); return }
+        if (turn >= WAITS.length || e instanceof Denied) { say({ ...now!, stopped: 'failed', why }); return }
         say({ ...now!, stopped: 'waiting', why })
         await wait(WAITS[turn], signal)
         if (signal.aborted) return

@@ -3,6 +3,7 @@ import { t } from '../i18n'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
 import { Free } from './Free'
+import { Mine } from './Mine'
 import type { FreeBook } from './library'
 import { Progress, useTaking } from './Progress'
 import { ChooseBar } from './Choose'
@@ -40,6 +41,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
         {books?.length === 0 && <p>{t.empty}</p>}
         <ul className="cards">{books?.map((b) => <Book key={b.id} book={b} onOpen={(as) => onOpen(b, as)} onTake={() => onTake(b)} onRemove={() => onRemove(b)} />)}</ul>
       </section>
+      <Mine onBook={onBook} onGoOn={onGoOn} />
       <footer>{t.credits} <a href="https://github.com/patchamama/calibre-chess-viewer">{t.source}</a> <a href="https://calibre-ebook.com">calibre</a> <span>v{VERSION}</span></footer>
     </main>
   )
