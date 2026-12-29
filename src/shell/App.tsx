@@ -23,7 +23,8 @@ import { taking as job } from './download'
 import { useTaking } from './Progress'
 import type { FreeBook } from './library'
 import { diagramLook, styleFrom, useDiagrams } from './useDiagrams'
-import { useOptions, type Change, type Options } from './useOptions'
+import { FIRST, useOptions, type Change, type Options } from './useOptions'
+import { SMALL, STACKED, useScreen } from './screen'
 
 /** `#epub=<address>`: a book of this same site, opened by a link. An address of another site is not read. */
 export function epubInHash(hash: string, here: string): string | null {
@@ -122,6 +123,11 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
   const [chosen, setChosen] = useState<Chosen | null>(null)
   const [shown, setShown] = useState(true)
   const steer = useRef<Steer | null>(null)
+  const stacked = useScreen(STACKED)
+  const small = useScreen(SMALL)
+  // A phone has no room for a window over the text.
+  const beside = shown && (small || !options.floating)
+  const share = stacked ? 'tall' : 'split'
   const [term, setTerm] = useState<string | null>(null)
   const [large, setLarge] = useState<{ file: Blob; name: string } | null>(null)
   const [setting, setSetting] = useState(false)
@@ -191,11 +197,11 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
   const show = useCallback((game: number, node: string | null) => send({ chessViewer: 'show', game, node }), [send])
 
   return (
-    <div className={shown && !options.floating ? 'reader beside' : 'reader alone'} style={{ '--split': options.split } as CSSProperties}>
+    <div className={beside ? 'reader beside' : 'reader alone'} style={{ '--split': options[share] } as CSSProperties}>
       <Rough />
       <iframe ref={frame} title={t.title} src={`read/index.html?v=${VERSION}#book_id=${id}&fmt=EPUB&library_id=books&mode=read_book`} allow="fullscreen; clipboard-write" />
-      {shown && !options.floating && <Divider split={options.split} onChange={(split) => onOptions({ split })} />}
-      {shown && <Panel steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
+      {beside && <Divider key={share} split={options[share]} first={FIRST[share]} stacked={stacked} onChange={(part) => onOptions({ [share]: part })} />}
+      {shown && <Panel small={small} steer={steer} onAsking={asking} page={page} chosen={chosen} diagrams={diagrams} options={options} onOptions={onOptions} onGames={(first) => { setWritten({ games: null, first }); send({ chessViewer: 'pgn', book: title }) }} onSettings={() => setSetting(true)} onShow={show} onHide={() => setShown(false)} />}
       {!shown && <button type="button" className="show-board" onClick={() => setShown(true)}>{t.show}</button>}
       {large && <Picture file={large.file} name={large.name} onClose={() => { setLarge(null); toText() }} />}
       {term && <Dictionary tongue={tongue} entry={term} onClose={() => { setTerm(null); toText() }} />}

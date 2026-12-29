@@ -5,7 +5,7 @@ import { VERSION } from '../version'
 import { Free } from './Free'
 import type { FreeBook } from './library'
 import { Progress, useTaking } from './Progress'
-import { Language, Modes, Skins } from './Choose'
+import { ChooseBar } from './Choose'
 import type { Change, Options } from './useOptions'
 
 interface Props { onBook: (book: FreeBook) => void; onGoOn: () => void; busy: boolean; error: string | null; change: number; onFile: (f: File) => void; onSample: () => void; onOpen: (b: BookCard, as?: 'read' | 'aloud' | 'video') => void; onTake: (b: BookCard) => void; onRemove: (b: BookCard) => void; onSettings: () => void; onDictionary: () => void; options: Options; onOptions: Change }
@@ -18,12 +18,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
   useEffect(() => { let on = true; listBooks().then((b) => on && setBooks(b), () => on && setBooks([])); return () => { on = false } }, [change])
   return (
     <main className="shelf">
-      <div className="choose">
-        <span aria-hidden="true">{t.look}</span>
-        <Skins options={options} onChange={onOptions} />
-        <Modes options={options} onChange={onOptions} />
-        <Language />
-      </div>
+      <ChooseBar options={options} onChange={onOptions} />
       <header>
         <h1>{t.lead}</h1>
         <p>{t.how} {t.private}</p>
@@ -33,7 +28,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
           <button type="button" aria-expanded={free} onClick={() => setFree(!free)}>{t.free}</button>
           <button type="button" onClick={onDictionary}>{t.dictionary}</button>
           <button type="button" onClick={onSettings}>{t.settings}</button>
-          <span>{t.drop}</span>
+          <span className="drop">{t.drop}</span>
         </div>
         <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
         {taking && <p className="coming" role="status">{taking.stopped !== 'failed' && <strong>{t.coming}</strong>} {taking.book.title} <Progress taking={taking} onGoOn={onGoOn} /></p>}

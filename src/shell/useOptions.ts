@@ -29,6 +29,8 @@ export interface Options {
   across: boolean
   /** The part of the page that the board takes, 0.2 to 0.75. */
   split: number
+  /** The same when the board is under the text, on a phone. */
+  tall: number
   floating: boolean
   place: { x: number; y: number; width: number; height: number }
   /** How the moves of variations and of the main line are written, and with which letters. */
@@ -46,7 +48,7 @@ export interface Options {
   /** The words of the dictionary are numbered in the text. */
   terms: Level
 }
-export const FIRST: Options = { terms: 'off', skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, halve: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
+export const FIRST: Options = { terms: 'off', skin: 'custom', custom: FIRST_CUSTOM, mode: 'auto', skinText: true, own: false, light: '#f0d9b5', dark: '#b58863', names: true, bar: true, best: true, depth: 20, captured: true, castling: true, across: false, split: 0.36, tall: 0.6, floating: false, place: { x: 24, y: 64, width: 380, height: 620 }, lines: 'italic', main: 'bold', marks: true, halve: true, letters: 'asis', old: 'printed', mini: FIRST_MINI }
 export const DEPTHS = [10, 14, 18, 20, 22, 25, 30]
 
 const within = (n: unknown, low: number, high: number, or: number) => (typeof n === 'number' && Number.isFinite(n) ? Math.min(high, Math.max(low, n)) : or)
@@ -70,6 +72,7 @@ export function optionsFrom(kept: string | null): Options {
   if (DEPTHS.includes(said.depth as number)) out.depth = said.depth!
   out.mini = miniFrom(said.mini)
   out.split = within(said.split, 0.2, 0.75, FIRST.split)
+  out.tall = within(said.tall, 0.2, 0.8, FIRST.tall)
   out.custom = customFrom(said.custom)
   // Kept before there was a look of one's own: the new first look and the bold main line take the place of the old first ones.
   if (kept && !said.custom) { if (out.skin === 'classic') out.skin = 'custom'; if (out.main === 'asis') out.main = 'bold' }

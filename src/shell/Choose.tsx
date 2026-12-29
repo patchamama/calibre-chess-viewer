@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { keepLang, lang, LANGS, t } from '../i18n'
 import { OLD_STYLES } from '../chess/notation'
 import { FIRST_CUSTOM, fontOf, SKINS, type Mode, type Palette, type Skin } from '../chess/looks'
@@ -14,6 +14,25 @@ export function Skins({ options, onChange }: { options: Options; onChange: Chang
           <span className="sample" aria-hidden="true"><i /><i /><i /><i /></span>{t.skins[s]}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** The look, the light and the language on the front page. On a phone the looks are behind a button that tells which one is on. */
+export function ChooseBar({ options, onChange }: { options: Options; onChange: Change }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="choose" data-open={open || undefined}>
+      <span className="word" aria-hidden="true">{t.look}</span>
+      <button type="button" className="now" aria-expanded={open} aria-controls="looks" aria-label={`${t.look}: ${t.skins[options.skin]}`} data-look={options.skin} onClick={() => setOpen(!open)}>
+        <span className="sample" aria-hidden="true"><i /><i /><i /><i /></span>{t.skins[options.skin]}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      <div className="looks" id="looks">
+        <Skins options={options} onChange={onChange} />
+        <Modes options={options} onChange={onChange} />
+      </div>
+      <Language />
     </div>
   )
 }
