@@ -212,12 +212,15 @@ progress { accent-color: var(--dark); max-width: 100%; }
 .version { position: fixed; left: 4px; bottom: 2px; z-index: 5; font: 10px/1 var(--ui); color: var(--ink); opacity: 0.6; pointer-events: none; }
 
 .free { border-bottom: 1px solid var(--edge); }
-:is(.free, .mine) p { max-width: 70ch; }
-:is(.free, .mine) form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-:is(.free, .mine) form input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
+:is(.free, .own-library) p { max-width: 70ch; }
+:is(.free, .own-library) form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:is(.free, .own-library) form input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--page); color: var(--ink); }
 .free .pages { display: flex; gap: 0.6rem; align-items: center; margin: 1.2rem 0; }
-.shelf details.mine { padding: 1rem clamp(1.25rem, 6vw, 5rem) 1.5rem; }
-.mine summary { font-weight: 600; cursor: pointer; padding: 0.5rem 0; }
+.shelf details.own-library { padding: 1rem clamp(1.25rem, 6vw, 5rem) 1.5rem; }
+.own-library ol { padding-left: 1.3rem; }
+.own-library li { margin: 1rem 0; }
+.own-library a.button { display: inline-block; padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.own-library summary { font-weight: 600; cursor: pointer; padding: 0.5rem 0; }
 .free .places a { margin-right: 0.9rem; }
 .spin { display: inline-block; width: 1em; height: 1em; border: 2.5px solid var(--edge); border-top-color: var(--ink); border-radius: 50%; vertical-align: -0.15em; animation: turn 0.8s linear infinite; }
 @keyframes turn { to { transform: rotate(1turn); } }

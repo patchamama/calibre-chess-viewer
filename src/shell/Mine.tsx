@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { t } from '../i18n'
 import type { FreeBook } from './library'
-import { Denied, LIBRARY, listMine, TOKEN, TOKEN_PAGE } from './ownLibrary'
+import { Denied, LIBRARY, listMine, TOKEN, TOKEN_PAGE, tokenIn } from './ownLibrary'
 import { Progress, useTaking } from './Progress'
 
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -27,20 +27,35 @@ export function Mine({ onBook, onGoOn }: { onBook: (book: FreeBook) => void; onG
   const leave = () => { localStorage.removeItem(TOKEN); setToken(''); setFound(null); setError('') }
   const wanted = plain(words).split(/\s+/).filter(Boolean)
   const books = found?.books?.filter((b) => { const s = plain(`${b.title} ${b.author}`); return wanted.every((w) => s.includes(w)) })
+  const give = (value: string) => { setError(''); setToken(value.trim()); setTyped('') }
+  const paste = async () => {
+    const value = tokenIn(await navigator.clipboard.readText().catch(() => ''))
+    if (value) give(value); else setError(t.mineNoToken)
+  }
   if (!token) return (
-    <details className="mine" open={!!error || undefined}>
+    <details className="own-library" open={!!error || undefined}>
       <summary>{t.mine}</summary>
       <p>{t.mineWhat(LIBRARY)}</p>
-      <form onSubmit={(e) => { e.preventDefault(); setError(''); setToken(typed.trim()); setTyped('') }}>
-        <input type="password" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={t.mineToken} aria-label={t.mineToken} />
-        <button type="submit" className="main" disabled={!typed.trim()}>{t.mineEnter}</button>
-      </form>
-      {error && <p role="alert" className="error">{error}</p>}
-      <p><a href={TOKEN_PAGE} target="_blank" rel="noreferrer">{t.mineGet}</a>. {t.mineOnly(LIBRARY)} {t.tokenKept}</p>
+      <ol>
+        <li>
+          <a className="button main" href={TOKEN_PAGE} target="_blank" rel="noreferrer">{t.mineGet}</a>
+          <p>{t.mineOnly(LIBRARY)}</p>
+        </li>
+        <li>
+          <form onSubmit={(e) => { e.preventDefault(); give(typed) }}>
+            <input type="password" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={t.mineToken} aria-label={t.mineToken}
+              onPaste={(e) => { const value = tokenIn(e.clipboardData.getData('text')); if (value) { e.preventDefault(); give(value) } }} />
+            {/* Only pages with https may read what was copied. */}
+            {typed.trim() || !navigator.clipboard?.readText ? <button type="submit" className="main" disabled={!typed.trim()}>{t.mineEnter}</button> : <button type="button" className="main" onClick={paste}>{t.minePaste}</button>}
+          </form>
+          {error && <p role="alert" className="error">{error}</p>}
+          <p>{t.mineBack} {t.tokenKept}</p>
+        </li>
+      </ol>
     </details>
   )
   return (
-    <section className="mine" aria-labelledby="mine">
+    <section className="own-library" aria-labelledby="mine">
       <h2 id="mine">{t.mine}</h2>
       <p>{found && <>{found.login}/{LIBRARY}. </>}<button type="button" onClick={leave}>{t.mineLeave}</button></p>
       {error && <p role="alert" className="error">{error}</p>}

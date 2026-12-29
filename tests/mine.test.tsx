@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { Denied, listMine, takeMine, TOKEN } from '../src/shell/ownLibrary'
+import { Denied, listMine, takeMine, TOKEN, TOKEN_PAGE, tokenIn } from '../src/shell/ownLibrary'
 import { downloads } from '../src/shell/download'
 import { Mine } from '../src/shell/Mine'
 
@@ -64,10 +64,20 @@ it('takes a book of the account to the shelf, and gives up at once when it may n
   expect(job.now()?.stopped).toBe('failed')
   expect(wait).not.toHaveBeenCalled()
 })
+it('opens the form of GitHub filled in, to read only, and knows a token in what was copied', () => {
+  const page = new URL(TOKEN_PAGE)
+  expect(page.origin + page.pathname).toBe('https://github.com/settings/personal-access-tokens/new')
+  expect(page.searchParams.get('contents')).toBe('read')
+  expect(page.searchParams.get('name')!.length).toBeLessThanOrEqual(40)
+  expect([...page.searchParams.values()]).not.toContain('write')
+  expect(tokenIn(` github_pat_${'a1B_'.repeat(8)}\n`)).toBe(`github_pat_${'a1B_'.repeat(8)}`)
+  expect(tokenIn('1.e4 e5 2.Nf3')).toBe('')
+})
 it('shows no list, only the way in, to who has not given a token', () => {
   localStorage.clear()
   const html = renderToStaticMarkup(createElement(Mine, { onBook: vi.fn(), onGoOn: vi.fn() }))
   expect(html).toContain('type="password"')
+  expect(html).toContain('href="https://github.com/settings/personal-access-tokens/new')
   expect(html).not.toContain('class="cards"')
   expect(fetch).not.toHaveBeenCalled()
 })

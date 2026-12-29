@@ -5,7 +5,10 @@ import type { FreeBook } from './library'
 export const LIBRARY = 'chessreader-resources'
 /** Where the token is kept in this browser. */
 export const TOKEN = 'github'
-export const TOKEN_PAGE = `https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('Chess viewer')}&contents=read`
+/** The form of GitHub, filled in: all but the repository, which it does not let a link choose. */
+export const TOKEN_PAGE = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: 'Calibre Chess Viewer', description: `Reads the books of ${LIBRARY}. Choose only that repository.`, expires_in: '365', contents: 'read' })}`
+/** A token of GitHub in what was copied, or nothing. */
+export const tokenIn = (text: string) => /\b(github_pat|gh[a-z])_\w{20,}/.exec(text)?.[0] ?? ''
 const API = 'https://api.github.com'
 const FOLDER = 'books/epub'
 

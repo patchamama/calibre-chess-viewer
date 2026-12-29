@@ -28,7 +28,7 @@ It all happens in your browser: nothing is installed and your books are not uplo
 
 No chess book yet? **Free books** searches the Internet Archive and the catalogue of Project Gutenberg (about 78,000 books).
 
-If your GitHub account has a repository called `chessreader-resources`, **My library on GitHub** lists the books of its folder `books/epub`. It asks for a token, which needs only to read the contents of that repository, and keeps it in your browser.
+If your GitHub account has a repository called `chessreader-resources`, **My library on GitHub** lists the books of its folder `books/epub`. It asks for a token, and a button opens the form of GitHub already filled in to make it: only to read, and only that repository. The token is kept in your browser.
 
 ## What it does
 
