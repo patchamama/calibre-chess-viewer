@@ -72,17 +72,20 @@ export class ByHand extends Error { constructor(readonly link: string) { super(t
 
 /** Where the file of a book is: for this page (`url`), and to be copied (`link`), since the Archive has another address for each. */
 export async function addressOf(book: FreeBook, signal: AbortSignal): Promise<{ url: string; link: string; size: number }> {
-  if (book.file) return { url: book.file, link: new URL(book.file, location.href).href, size: 0 }
+  const beside = (file: string) => ({ url: file, link: new URL(file, location.href).href, size: 0 })
+  if (book.file) return beside(book.file)
   let found = book.id
   const number = numberOf(book)
+  const mine = number && (await booksHere()).find((b) => b.id === book.id)?.file
+  if (mine) return beside(mine)
   if (number) {
     if ((await catalogue())?.relay) return { url: `free/gutenberg.php?id=${number}`, link: epubLink(number), size: 0 }
     // The site of the Project does not let a page take its files; the Archive keeps a copy of many of them.
     const copy = await fetch(`https://archive.org/advancedsearch.php?${new URLSearchParams({ q: `identifier:*${number}gut AND collection:gutenberg`, 'fl[]': 'identifier', rows: '20', output: 'json' })}`, { signal })
     const { response } = await copy.json() as { response: { docs: { identifier: string }[] } }
-    const mine = response.docs.find((d) => new RegExp(`(^|\\D)0*${number}gut$`).test(d.identifier))
-    if (!mine) throw new ByHand(epubLink(number))
-    found = mine.identifier
+    const kept = response.docs.find((d) => new RegExp(`(^|\\D)0*${number}gut$`).test(d.identifier))
+    if (!kept) throw new ByHand(epubLink(number))
+    found = kept.identifier
   }
   const id = encodeURIComponent(found)
   const answer = await fetch(`https://archive.org/metadata/${id}/files`, { signal })

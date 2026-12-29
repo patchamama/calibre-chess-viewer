@@ -51,6 +51,10 @@ describe('a book of Project Gutenberg, taken from its copy in the Archive', () =
     archive(['x32000gut', 'donquijote02000gut'], ['pg2000.epub', 'pg2000-images.epub'])
     expect(await ask()).toMatchObject({ url: 'https://archive.org/cors/donquijote02000gut/pg2000-images.epub', size: 7 })
   })
+  it('is the copy beside this page when there is one', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => u === 'free/books.json' ? Response.json([{ ...book, file: 'free/pg2000.epub' }]) : new Response('', { status: 404 })))
+    expect(await ask()).toMatchObject({ url: 'free/pg2000.epub' })
+  })
   it('is taken by hand at once when its copy has no EPUB, and not asked for again and again', async () => {
     archive(['donquijote02000gut'], ['pg2000.txt'])
     await expect(ask()).rejects.toBeInstanceOf(ByHand)

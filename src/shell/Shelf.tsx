@@ -36,10 +36,10 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
           <span>{t.drop}</span>
         </div>
         <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
-        {taking && <p className="coming" role="status"><strong>{taking.stopped === 'failed' ? t.cut : t.coming}</strong> {taking.book.title} <Progress taking={taking} />{taking.stopped === 'failed' && <> {taking.link ? <a className="button" href={taking.link} target="_blank" rel="noreferrer">{t.takeThere}</a> : <button type="button" className="main" onClick={onGoOn}>{t.goOn}</button>} <small>{taking.why}</small></>}</p>}
+        {taking && <p className="coming" role="status">{taking.stopped !== 'failed' && <strong>{t.coming}</strong>} {taking.book.title} <Progress taking={taking} onGoOn={onGoOn} /></p>}
         {error && <p role="alert" className="error">{error}</p>}
       </header>
-      {free && <Free onBook={onBook} />}
+      {free && <Free onGoOn={onGoOn} onBook={onBook} />}
       <section aria-labelledby="books">
         <h2 id="books">{t.shelf}</h2>
         {books?.length === 0 && <p>{t.empty}</p>}

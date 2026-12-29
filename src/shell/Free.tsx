@@ -12,7 +12,7 @@ const PLACES = [['Project Gutenberg', 'https://www.gutenberg.org/ebooks/search/?
 const nameOf = (l: string) => { if (l in LETTER_NAMES) return LETTER_NAMES[l as keyof typeof LETTER_NAMES]; try { const n = new Intl.DisplayNames([l], { type: 'language' }).of(l) ?? l; return n[0].toUpperCase() + n.slice(1) } catch { return l } }
 
 /** Free books, by pages: of chess at first, or of any other subject. The chosen one goes to the shelf and opens. */
-export function Free({ onBook }: { onBook: (book: FreeBook) => void }) {
+export function Free({ onBook, onGoOn }: { onBook: (book: FreeBook) => void; onGoOn: () => void }) {
   const [words, setWords] = useState('')
   const [asked, setAsked] = useState({ words: '', lang: '', page: 0, kind: 'chess' as Kind, source: '' as Source })
   const [here, setHere] = useState<FreeBook[]>([])
@@ -40,7 +40,7 @@ export function Free({ onBook }: { onBook: (book: FreeBook) => void }) {
         <small>{[b.author, b.year].filter(Boolean).join(', ')}</small>
         {(b.old || b.scan) && <small className="tag">{[b.old && t.oldTag, b.scan && t.scanTag].filter(Boolean).join('. ')}</small>}
         <div className="acts">
-          {taking?.book.id === b.id ? <Progress taking={taking} />
+          {taking?.book.id === b.id ? <Progress taking={taking} onGoOn={onGoOn} />
             : <button type="button" className="main" disabled={!!taking && taking.stopped !== 'failed'} onClick={() => onBook(b)} aria-label={`${t.readIt}: ${b.title}`}>{t.readIt}</button>}
           <Link book={b} />
         </div>

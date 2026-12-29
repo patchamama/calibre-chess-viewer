@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { t } from '../i18n'
-import { addressOf, type FreeBook } from './library'
+import { addressOf, ByHand, type FreeBook } from './library'
 
 /** Copies what a field shows. Pages without https have no clipboard: there the field itself does it. */
 export async function copyFrom(field: HTMLInputElement): Promise<boolean> {
@@ -16,7 +16,7 @@ export function Link({ book }: { book: FreeBook }) {
   const open = async () => {
     if (url !== null || said) { setUrl(null); setSaid(''); return }
     setSaid(t.looking)
-    try { setUrl((await addressOf(book, new AbortController().signal)).link); setSaid('') } catch (e) { setSaid(`${t.freeError} (${(e as Error).message})`) }
+    try { setUrl((await addressOf(book, new AbortController().signal)).link); setSaid('') } catch (e) { if (e instanceof ByHand) { setUrl(e.link); setSaid('') } else setSaid(`${t.freeError} (${(e as Error).message})`) }
   }
   return <>
     <button type="button" className="icon" aria-expanded={url !== null} onClick={open} aria-label={`${t.linkOf}: ${book.title}`} title={t.linkOf}>
