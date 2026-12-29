@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { t } from '../i18n'
 import type { FreeBook } from './library'
-import { Denied, LIBRARY, listMine, TOKEN, TOKEN_PAGE, tokenIn } from './ownLibrary'
+import { Denied, LIBRARY, listLent, listMine, TOKEN, TOKEN_PAGE, tokenIn } from './ownLibrary'
 import { Progress, useTaking } from './Progress'
 
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -15,8 +15,12 @@ export function Mine({ onBook, onGoOn }: { onBook: (book: FreeBook) => void; onG
   const [words, setWords] = useState('')
   const taking = useTaking()
   useEffect(() => {
-    if (!token) return
     const c = new AbortController()
+    if (!token) {
+      // Inside an app that knows the account there is nothing to give.
+      void listLent(c.signal).then((f) => { if (f && !c.signal.aborted) setFound(f) })
+      return () => c.abort()
+    }
     listMine(token, c.signal).then((f) => { localStorage.setItem(TOKEN, token); setFound(f) }, (e) => {
       if (c.signal.aborted) return
       setError(e instanceof Denied ? t.mineDenied : `${t.freeError} (${(e as Error).message})`)
@@ -32,7 +36,7 @@ export function Mine({ onBook, onGoOn }: { onBook: (book: FreeBook) => void; onG
     const value = tokenIn(await navigator.clipboard.readText().catch(() => ''))
     if (value) give(value); else setError(t.mineNoToken)
   }
-  if (!token) return (
+  if (!token && !found) return (
     <details className="own-library" open={!!error || undefined}>
       <summary>{t.mine}</summary>
       <p>{t.mineWhat(LIBRARY)}</p>
@@ -57,7 +61,7 @@ export function Mine({ onBook, onGoOn }: { onBook: (book: FreeBook) => void; onG
   return (
     <section className="own-library" aria-labelledby="mine">
       <h2 id="mine">{t.mine}</h2>
-      <p>{found && <>{found.login}/{LIBRARY}. </>}<button type="button" onClick={leave}>{t.mineLeave}</button></p>
+      <p>{found && <>{found.login}/{LIBRARY}. </>}{token && <button type="button" onClick={leave}>{t.mineLeave}</button>}</p>
       {error && <p role="alert" className="error">{error}</p>}
       {!found && !error && <p className="looking"><span className="spin" aria-hidden="true" /> {t.looking}</p>}
       {found && !found.books && <p role="status">{t.mineNone(found.login, LIBRARY)}</p>}

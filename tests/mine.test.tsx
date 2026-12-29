@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { Denied, listMine, takeMine, TOKEN, TOKEN_PAGE, tokenIn } from '../src/shell/ownLibrary'
+import { Denied, listLent, listMine, takeMine, TOKEN, TOKEN_PAGE, tokenIn } from '../src/shell/ownLibrary'
 import { downloads } from '../src/shell/download'
 import { Mine } from '../src/shell/Mine'
 
@@ -63,6 +63,29 @@ it('takes a book of the account to the shelf, and gives up at once when it may n
   await job.start(one, done)
   expect(job.now()?.stopped).toBe('failed')
   expect(wait).not.toHaveBeenCalled()
+})
+it('reads the books that the app around the page lends, without any token', async () => {
+  localStorage.clear()
+  const wanted: string[] = []
+  const files: Record<string, number[]> = { 'epub/one.epub': [7, 8, 9], 'manifest.json': [...new TextEncoder().encode('[{"id":"one","title":"One","author":"Ann","lang":"en"}]')] }
+  const parent = { postMessage: (q: { app: string; path: string; list: boolean }, _: string, [port]: MessagePort[]) => {
+    wanted.push(`${q.app} ${q.path}`)
+    port.postMessage(q.list ? { list: { repo: 'ann/chessreader-resources', files: [{ path: 'one.epub', size: 3 }] } } : files[q.path] ? { file: new Uint8Array(files[q.path]).buffer } : { code: 404 })
+  } }
+  expect(await listLent(none)).toBeNull()
+  vi.stubGlobal('parent', parent)
+  const found = (await listLent(none))!
+  expect([found.login, found.books[0].title, found.books[0].author]).toEqual(['ann', 'One', 'Ann'])
+  const come: number[] = []
+  expect([...await takeMine(found.books[0].mine!, (c) => come.push(c), none)]).toEqual([7, 8, 9])
+  expect(come).toEqual([3])
+  delete files['epub/one.epub']
+  await expect(takeMine(found.books[0].mine!, () => {}, none)).rejects.toBeInstanceOf(Denied)
+  expect(wanted[0]).toBe('library epub')
+  expect(fetch).not.toHaveBeenCalled()
+  // A page that shows the viewer and knows nothing of this.
+  vi.stubGlobal('parent', { postMessage: () => {} })
+  expect(await listLent(none, 20)).toBeNull()
 })
 it('opens the form of GitHub filled in, to read only, and knows a token in what was copied', () => {
   const page = new URL(TOKEN_PAGE)

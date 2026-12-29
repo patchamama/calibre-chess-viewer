@@ -13,7 +13,7 @@ const API = 'https://api.github.com'
 const FOLDER = 'books/epub'
 
 /** What the repository keeps of a book: one file, or the parts of one that is too large for GitHub. */
-export interface Own { repo: string; files: { name: string; size: number }[] }
+export interface Own { repo: string; files: { name: string; size: number }[]; /** The program around this page reads it; there is no token here. */ lent?: true }
 /** The token is not good, or may not read this: to ask again would not help. */
 export class Denied extends Error {}
 
@@ -34,9 +34,12 @@ export async function listMine(token: string, signal: AbortSignal): Promise<{ lo
   const repo = `${user.login}/${LIBRARY}`
   const [files, told] = await Promise.all([
     ask<{ name: string; size: number }[]>(token, `repos/${repo}/contents/${FOLDER}`, signal),
-    ask<{ id: string; title: string; author: string | null; lang: string }[]>(token, `repos/${repo}/contents/books/manifest.json`, signal, 'application/vnd.github.raw+json'),
+    ask<NonNullable<Told>>(token, `repos/${repo}/contents/books/manifest.json`, signal, 'application/vnd.github.raw+json'),
   ])
-  if (!files) return { login: user.login, books: null }
+  return { login: user.login, books: files && booksOf(repo, files, told) }
+}
+type Told = { id: string; title: string; author: string | null; lang: string }[] | null
+function booksOf(repo: string, files: Own['files'], told: Told, lent?: true): FreeBook[] {
   const own = new Map<string, Own['files']>()
   for (const { name, size } of files) {
     const id = /^(.+)\.epub(\.\d+)?$/i.exec(name)?.[1]
@@ -45,24 +48,53 @@ export async function listMine(token: string, signal: AbortSignal): Promise<{ lo
   const books = [...own].map(([id, parts]): FreeBook => {
     const b = told?.find((x) => x.id === id)
     const words = id.replace(/[-_]+/g, ' ')
-    return { id: `own-${id}`, title: b?.title || words[0].toUpperCase() + words.slice(1), author: b?.author ?? '', year: '', lang: b?.lang ?? '', cover: '', mine: { repo, files: parts.sort((x, y) => (x.name < y.name ? -1 : 1)) } }
+    return { id: `own-${id}`, title: b?.title || words[0].toUpperCase() + words.slice(1), author: b?.author ?? '', year: '', lang: b?.lang ?? '', cover: '', mine: { repo, files: parts.sort((x, y) => (x.name < y.name ? -1 : 1)), ...(lent && { lent }) } }
   })
-  return { login: user.login, books: books.sort((x, y) => x.title.localeCompare(y.title)) }
+  return books.sort((x, y) => x.title.localeCompare(y.title))
+}
+
+interface Lent { list?: { repo: string; files: { path: string; size: number }[] }; file?: ArrayBuffer; code?: number }
+/** Asks the program that shows this page in a frame for a file, or a list, of the folder it lends. The key of the account stays there. */
+function lent(path: string, list: boolean, signal: AbortSignal, patience = 0): Promise<Lent> {
+  return new Promise((resolve, reject) => {
+    const { port1, port2 } = new MessageChannel()
+    const timer = patience ? setTimeout(() => end(() => reject(new Error('nobody answers'))), patience) : 0
+    const stop = () => end(() => reject(new DOMException('', 'AbortError')))
+    const end = (then: () => void) => { clearTimeout(timer); signal.removeEventListener('abort', stop); port1.close(); then() }
+    signal.addEventListener('abort', stop)
+    port1.onmessage = (e: MessageEvent<Lent>) => end(() => {
+      const { code } = e.data
+      if (code === undefined) resolve(e.data)
+      else reject([401, 403, 404].includes(code) ? new Denied(`GitHub: ${code}`) : new Error(`GitHub: ${code}`))
+    })
+    window.parent.postMessage({ app: 'library', path, list }, '*', [port2])
+  })
+}
+/** The books that the program around this page lends, or null when there is none. */
+export async function listLent(signal: AbortSignal, patience = 20_000): Promise<{ login: string; books: FreeBook[] } | null> {
+  if (window.parent === window) return null
+  try {
+    const { list } = await lent('epub', true, signal, patience)
+    if (!list) return null
+    const told = await lent('manifest.json', false, signal, patience).then((a) => JSON.parse(new TextDecoder().decode(a.file)) as Told, () => null)
+    return { login: list.repo.split('/')[0], books: booksOf(list.repo, list.files.map((f) => ({ name: f.path, size: f.size })), told, true) }
+  } catch { return null }
 }
 
 const NOT_KEPT = { read: async () => null, begin: async () => {}, add: async () => {}, empty: async () => {} }
 /** The bytes of a book, always from the beginning: GitHub does not let a page ask for the rest of a file. */
-export async function takeMine({ repo, files }: Own, progress: (come: number, whole: number) => void, signal: AbortSignal): Promise<Uint8Array> {
+export async function takeMine({ repo, files, lent: fromHost }: Own, progress: (come: number, whole: number) => void, signal: AbortSignal): Promise<Uint8Array> {
   const token = localStorage.getItem(TOKEN)
-  if (!token) throw new Denied('GitHub: 401')
+  if (!token && !fromHost) throw new Denied('GitHub: 401')
   const whole = files.reduce((n, f) => n + f.size, 0)
   const all = new Uint8Array(whole)
   let at = 0
   for (const f of files) {
-    const part = await take(`${API}/repos/${repo}/contents/${FOLDER}/${encodeURIComponent(f.name)}`, f.size, NOT_KEPT, [], (come) => progress(at + come, whole), signal, headers(token, 'application/vnd.github.raw+json'))
+    const part = fromHost ? new Uint8Array((await lent(`epub/${f.name}`, false, signal)).file!) : await take(`${API}/repos/${repo}/contents/${FOLDER}/${encodeURIComponent(f.name)}`, f.size, NOT_KEPT, [], (come) => progress(at + come, whole), signal, headers(token!, 'application/vnd.github.raw+json'))
     if (part.length !== f.size) throw new Error(`${f.name}: ${part.length} / ${f.size}`)
     all.set(part, at)
     at += part.length
+    if (fromHost) progress(at, whole)
   }
   return all
 }
