@@ -20,6 +20,8 @@ import { Settings } from './Settings'
 import { VERSION } from '../version'
 import { useTitle } from './title'
 import { taking as job } from './download'
+import { lentBook } from './ownLibrary'
+import { ENDING } from '../convert/toEpub'
 import { useTaking } from './Progress'
 import type { FreeBook } from './library'
 import { diagramLook, styleFrom, useDiagrams } from './useDiagrams'
@@ -32,7 +34,7 @@ export function epubInHash(hash: string, here: string): string | null {
   if (!given) return null
   try {
     const url = new URL(decodeURIComponent(given), here)
-    return url.origin === new URL(here).origin && /\.epub$/i.test(url.pathname) ? url.href : null
+    return url.origin === new URL(here).origin && /\.(epub|mobi|azw3?|prc|fb2)$/i.test(url.pathname) ? url.href : null
   } catch { return null }
 }
 
@@ -72,10 +74,17 @@ export function App() {
   const addFile = useCallback((file: File) => add(async () => new Uint8Array(await file.arrayBuffer()), file.name), [add])
   const done = useCallback((bytes: Uint8Array, name: string) => add(async () => bytes, name), [add])
   const addFree = useCallback((book: FreeBook) => { setError(null); void job.start(book, done) }, [done])
-  const addFrom = useCallback((url: string, name: string) => addFree({ id: url, title: name.replace(/\.epub$/i, ''), author: '', year: '', lang: '', cover: '', file: url }), [addFree])
+  const addFrom = useCallback((url: string, name: string) => addFree({ id: url, title: name.replace(ENDING, ''), author: '', year: '', lang: '', cover: '', file: url }), [addFree])
   const goOn = useCallback(() => { void job.resume(done) }, [done])
   // What was left half taken when the page was closed goes on by itself.
-  useEffect(() => { if (!epubInHash(location.hash, location.href)) goOn() }, [goOn])
+  useEffect(() => { if (!epubInHash(location.hash, location.href) && location.hash !== '#lent') goOn() }, [goOn])
+  // A book of the program that shows this page in a frame: it takes the place of this address, so that going back leaves the frame.
+  useEffect(() => {
+    if (location.hash !== '#lent') return
+    history.replaceState(null, '', location.pathname + location.search)
+    setBusy(true)
+    lentBook().then(({ bytes, name }) => addBook(bytes, name)).then(({ id }) => location.replace(`#book=${id}&lent`), (e) => setError((e as Error).message)).finally(() => { setBusy(false); setChange((n) => n + 1) })
+  }, [])
   const addSample = () => addFrom('sample.epub', 'sample.epub')
   useEffect(() => {
     const go = () => {
@@ -121,7 +130,8 @@ function Reader({ id, aloud, mode, options, onOptions, voice, onVoice }: { id: n
   const frame = useRef<HTMLIFrameElement>(null)
   const [page, setPage] = useState<Extract<FromText, { chessViewer: 'games' }> | null>(null)
   const [chosen, setChosen] = useState<Chosen | null>(null)
-  const [shown, setShown] = useState(true)
+  // A book that another program lends may be of anything: the board waits for a move to be pressed, or for its button.
+  const [shown, setShown] = useState(() => !location.hash.endsWith('&lent'))
   const steer = useRef<Steer | null>(null)
   const stacked = useScreen(STACKED)
   const small = useScreen(SMALL)

@@ -4,7 +4,7 @@
 
 **Read your chess books with a board that follows the text.**
 
-Open an EPUB, press any move or diagram, and the board goes there.<br>
+Open an EPUB, MOBI, AZW3 or FB2, press any move or diagram, and the board goes there.<br>
 It all happens in your browser: nothing is installed and your books are not uploaded.
 
 [![Version](https://img.shields.io/github/v/tag/patchamama/calibre-chess-viewer?label=version&color=1b5272)](https://github.com/patchamama/calibre-chess-viewer/releases)
@@ -23,7 +23,7 @@ It all happens in your browser: nothing is installed and your books are not uplo
 ## Start in a minute
 
 1. Open [the viewer](https://patchamama.github.io/calibre-chess-viewer/).
-2. Press **Open an EPUB**, or **Try the sample book** if you have none at hand.
+2. Press **Open a book**, or **Try the sample book** if you have none at hand.
 3. Press a move in the text, and go on with <kbd>←</kbd> and <kbd>→</kbd>.
 
 No chess book yet? **Free books** searches the Internet Archive and the catalogue of Project Gutenberg (about 78,000 books).
@@ -41,6 +41,18 @@ If your GitHub account has a repository called `chessreader-resources`, **My lib
 | **Reads aloud** | In the text, or as a videobook that plays by itself with the board. With the voices of the device or of a service of your own. |
 | **Explains the words** | A dictionary of 531 entries in English, Spanish and German: rules, tactics, openings, champions and players. |
 | **Lets you take the book away** | As EPUB or Markdown with the new diagrams, or as an audiobook in MP3 or MP4. |
+
+## Formats
+
+| Format | How it is opened |
+| --- | --- |
+| EPUB | As it is |
+| MOBI, PRC, AZW, AZW3 | Turned into EPUB in the browser, with its pictures, links and contents |
+| FB2, FB2.ZIP, FBZ | The same, with its notes |
+| CBZ | One page for each picture |
+| HTMLZ, HTML, TXT | As one text. A loose HTML loses the pictures that are not in the file |
+
+Nothing is sent anywhere. **Download** gives the book back as EPUB.
 
 It is also a complete e-book reader, the one of [calibre](https://calibre-ebook.com): contents, search, fonts, bookmarks, highlights and the place where you stopped.
 
@@ -71,10 +83,19 @@ Classic, sketch, and the styles of Windows 95, Lichess and Chess.com. The sixth 
 
 ## Limits
 
-- Only EPUB without DRM. Convert other formats with calibre first.
+- Books without DRM only. PDF, Word, LIT, CHM, DjVu and CBR are not opened: convert them with calibre first.
 - A scanned book in the old notation is followed only in part: a move that the scanner misread stays as printed.
 - A diagram with unusual pieces can be misread. **Set up position** corrects it.
 - Project Gutenberg does not let a page take its files. When the Internet Archive has no copy, the viewer gives you the link, and you open the file.
+
+## In a frame of another program
+
+A page can show one of its books here. It opens `…/calibre-chess-viewer/#lent` in a frame, and the viewer asks for the book:
+
+1. The viewer sends `{ app: 'book' }` to the page around it, with a `MessagePort`.
+2. The page answers on that port with `{ file: ArrayBuffer, name: 'book.mobi' }`.
+
+Check `event.source` before answering. The board of these books stays hidden until a move is pressed.
 
 ## For developers
 
@@ -141,5 +162,6 @@ GPL-3.0, as calibre is.
 - The viewer is calibre's, © Kovid Goyal (`vendor/calibre/COPYRIGHT`). Its source is in [kovidgoyal/calibre, v9.5.0](https://github.com/kovidgoyal/calibre/tree/v9.5.0/src/pyj).
 - The recogniser of games comes from ChessReader (GPL-3.0).
 - [Stockfish](https://github.com/nmrugg/stockfish.js) 18 (GPL-3.0), pieces by Colin M.L. Burnett (GPL), [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause).
+- MOBI, AZW3 and FB2 are read by [foliate-js](https://github.com/johnfactotum/foliate-js), © John Factotum (MIT).
 - `public/sample.epub` is written for this project; its game was played in 1858.
 - Photographs of players come from Wikimedia Commons. Each one has its licence and a link to its source under it, with the author when it is known.

@@ -1,6 +1,6 @@
 {
   "name": "calibre-chess-viewer",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "The e-book viewer of calibre as a page that needs no server, with a chess board that follows the text",
   "license": "GPL-3.0-only",
   "private": true,
@@ -17,6 +17,7 @@
   "dependencies": {
     "chess.js": "1.4",
     "fflate": "^0.8.4",
+    "foliate-js": "^1.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "stockfish": "^18.0.7"

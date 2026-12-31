@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n'
+import { ACCEPT } from '../convert/toEpub'
 import { getBook, listBooks, type BookCard } from '../server/store'
 import { VERSION } from '../version'
 import { Free } from './Free'
@@ -23,6 +24,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
       <header>
         <h1>{t.lead}</h1>
         <p>{t.how} {t.private}</p>
+        <p><small>{t.formats}</small></p>
         <div className="actions">
           <button type="button" className="main" disabled={busy} onClick={() => input.current?.click()}>{busy ? t.adding : t.open}</button>
           <button type="button" disabled={busy} onClick={onSample}>{t.sample}</button>
@@ -31,7 +33,7 @@ export function Shelf({ onBook, onGoOn, busy, error, change, onFile, onSample, o
           <button type="button" onClick={onSettings}>{t.settings}</button>
           <span className="drop">{t.drop}</span>
         </div>
-        <input ref={input} type="file" accept=".epub,application/epub+zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
+        <input ref={input} type="file" accept={ACCEPT} hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile(f) }} />
         {taking && <p className="coming" role="status">{taking.stopped !== 'failed' && <strong>{t.coming}</strong>} {taking.book.title} <Progress taking={taking} onGoOn={onGoOn} /></p>}
         {error && <p role="alert" className="error">{error}</p>}
       </header>

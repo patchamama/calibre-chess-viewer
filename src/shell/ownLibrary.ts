@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { take } from './download'
 import type { FreeBook } from './library'
 
@@ -53,9 +54,9 @@ function booksOf(repo: string, files: Own['files'], told: Told, lent?: true): Fr
   return books.sort((x, y) => x.title.localeCompare(y.title))
 }
 
-interface Lent { list?: { repo: string; files: { path: string; size: number }[] }; file?: ArrayBuffer; code?: number }
+interface Lent { /** With a book asked for by `lentBook`. */ name?: string; list?: { repo: string; files: { path: string; size: number }[] }; file?: ArrayBuffer; code?: number }
 /** Asks the program that shows this page in a frame for a file, or a list, of the folder it lends. The key of the account stays there. */
-function lent(path: string, list: boolean, signal: AbortSignal, patience = 0): Promise<Lent> {
+function lent(path: string, list: boolean, signal: AbortSignal, patience = 0, app = 'library'): Promise<Lent> {
   return new Promise((resolve, reject) => {
     const { port1, port2 } = new MessageChannel()
     const timer = patience ? setTimeout(() => end(() => reject(new Error('nobody answers'))), patience) : 0
@@ -67,8 +68,15 @@ function lent(path: string, list: boolean, signal: AbortSignal, patience = 0): P
       if (code === undefined) resolve(e.data)
       else reject([401, 403, 404].includes(code) ? new Denied(`GitHub: ${code}`) : new Error(`GitHub: ${code}`))
     })
-    window.parent.postMessage({ app: 'library', path, list }, '*', [port2])
+    window.parent.postMessage({ app, path, list }, '*', [port2])
   })
+}
+/** `#lent`: the program around this page has a book open, and this page shows it. It is asked for; nothing is taken that comes unasked. */
+export async function lentBook(patience = 120_000): Promise<{ bytes: Uint8Array; name: string }> {
+  if (window.parent === window) throw new Error(t.noAnswer)
+  const { file, name } = await lent('', false, new AbortController().signal, patience, 'book').catch(() => ({}) as Lent)
+  if (!file) throw new Error(t.noAnswer)
+  return { bytes: new Uint8Array(file), name: name || 'book' }
 }
 /** The books that the program around this page lends, or null when there is none. */
 export async function listLent(signal: AbortSignal, patience = 20_000): Promise<{ login: string; books: FreeBook[] } | null> {

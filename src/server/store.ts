@@ -1,6 +1,7 @@
 import type { Old } from '../book/oldNotation'
 import type { Opinion } from '../chess/protocol'
 import type { Reading } from '../content/redraw'
+import { ENDING, toEpub } from '../convert/toEpub'
 import { Epub } from './epub'
 
 /** The books the reader has opened, kept in the browser (IndexedDB). Nothing is sent anywhere. */
@@ -48,15 +49,16 @@ export const listBooks = async (): Promise<BookCard[]> => (await run<Stored[]>([
 export const getBook = (id: number) => run<Stored | undefined>(['books'], 'readonly', (t) => t.objectStore('books').get(id))
 export const getFile = (id: number) => run<Uint8Array | undefined>(['files'], 'readonly', (t) => t.objectStore('files').get(id))
 
-/** Keeps an EPUB and returns its card. The same file is kept once. */
+/** Keeps a book, as an EPUB, and returns its card. The same file is kept once. */
 export async function addBook(bytes: Uint8Array, file: string): Promise<BookCard> {
-  const book = new Epub(bytes)
   const hash = await digest(bytes)
   const had = (await listBooks()).find((b) => b.hash === hash)
   if (had) return had
+  bytes = await toEpub(bytes, file)
+  const book = new Epub(bytes)
   const cover = book.cover()
   const card: Omit<Stored, 'id'> = {
-    title: book.meta('title')[0] ?? file.replace(/\.epub$/i, ''), author: book.meta('creator').join(' & '), lang: book.meta('language')[0]?.slice(0, 2).toLowerCase() ?? '',
+    title: book.meta('title')[0] ?? file.replace(ENDING, ''), author: book.meta('creator').join(' & '), lang: book.meta('language')[0]?.slice(0, 2).toLowerCase() ?? '',
     file, size: bytes.length, added: Date.now(), hash, cover: cover ? new Blob([book.files[cover] as BlobPart], { type: book.types.get(cover) }) : null,
   }
   const id = Number(await run(['books'], 'readwrite', (t) => t.objectStore('books').add(card)))
